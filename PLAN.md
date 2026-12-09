@@ -7,7 +7,7 @@ Umbrales marcados (*) son propuestas mías: ajústalos al aprobar.
 | **0 Fundaciones** ✅ | Monorepo TS, CLAUDE.md, agentes/skills, núcleo + dominios, BD, API mínima, norma versionada | Norma en `data/normas/` con sha256 registrado ✅; `vitest` y `tsc` en verde ✅ |
 | **1 Ingesta** ✅ PDF (Word/Excel pendientes) | PDF/Word/Excel → páginas, secciones, IDs, cajas | N° de páginas extraídas = N° real (100%); cada marcador conocido del fixture se halla en su página (100%); misma entrada ⇒ mismos IDs (2 corridas idénticas); PDF sin texto ⇒ error explícito. *Detección de tablas movida a fase 9.* |
 | **2 Verificador de citas** ✅ | Módulo determinista + tests | 0 falsos aceptados en ≥30 casos adversariales (cifra alterada, página equivocada, paráfrasis, cita truncada); ≥98% aceptados en casos legítimos (guion de fin de línea, ligaduras, comillas) |
-| **3 Marco de referencia** | RAN 21-13 → requisitos | 100% de requisitos con cita textual verificada contra el PDF de la norma; 100% de secciones/párrafos de la norma asignados a ≥1 requisito o marcados «no exigible» con razón; tú revisas una muestra de 20 (*): ≥95% correctos |
+| **3 Marco de referencia** ✅ (falta tu muestra) | RAN 21-13 → requisitos | 100% de requisitos con cita textual verificada contra el PDF de la norma; 100% de secciones/párrafos de la norma asignados a ≥1 requisito o marcados «no exigible» con razón; tú revisas una muestra de 20 (*): ≥95% correctos |
 | **4 Fixture ficticio** | PDF de «Banco Austral Demo» con defectos sembrados + `verdad.yaml` | ≥10 defectos sembrados (*): incumplimientos, omisiones, inconsistencia tabla/cifra, supuesto no declarado; cada uno con página y texto exactos |
 | **5 Comparador** | Veredicto por requisito | 100% de requisitos con veredicto; 100% de «Sí/Sí con obs.» con ≥1 evidencia verificada; «No» con búsqueda documentada; recall sobre defectos sembrados ≥80% y precisión ≥80% (*), medido contra `verdad.yaml` |
 | **6 Hallazgos + supuestos + QA** | Borradores, supuestos, informe QA | 0 hallazgos sin evidencia verificada; severidad solo de tu escala (sin escala ⇒ «pendiente», probado); QA detecta 100% de las 5 citas corruptas inyectadas a propósito |
@@ -21,7 +21,10 @@ Cada fase cierra con: tests en verde, commit, actualización de `CLAUDE.md` (est
 - Fase 2: 20/20 casos legítimos aceptados; 0/32 adversariales aceptados.
 - Fase 1: fixture 4/4 páginas, 100% de líneas en su página, IDs idénticos en 2 corridas, PDF sin texto rechazado; RAN real: 31/31 páginas con texto, 3/3 citas reales verificadas, cifra alterada rechazada, capítulos I–V y anexos 1–3 detectados.
 
+- Fase 3: 137 requisitos, 137/137 citas verificadas contra el PDF, 31/31 páginas cubiertas (Anexo 1 «no exigible» con razón, supuesto S-01), 5/5 familias con requisitos; el auditor detecta 8/8 tipos de error sembrados. Revisión: `docs/requisitos-cmf-ran-21-13.md`.
+
 ## Pendiente del usuario
+0. **Revisar la muestra de 20 requisitos** (fase 3) y confirmar S-01 (Anexo 1 fuera de alcance).
 1. **Escala de severidad** (`dominios/cmf-ran-21-13/escala_severidad.yaml`) — antes de fase 6.
 2. **Plantilla Word** del informe — antes de fase 7.
 3. **Plantilla del plan de pruebas** — o aprobar un borrador propuesto.
