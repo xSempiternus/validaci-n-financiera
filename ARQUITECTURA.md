@@ -11,7 +11,10 @@ flowchart LR
   API --> ORQ[Orquestador · opus]
   ORQ --> ING[Ingesta · sonnet]
   ORQ --> NOR[Normativa · opus]
-  ORQ --> CMP[Comparador · opus]
+  ORQ --> BUS[Búsqueda de pasajes · código + sonnet]
+  BUS --> CMP[Comparador: 5 especialistas · opus]
+  ORQ --> COH[Coherencia interna · código + sonnet]
+  COH --> VER
   ORQ --> HAL[Hallazgos · opus]
   ORQ --> QA[QA auditor · opus]
   ORQ --> INF[Informe · sonnet]
@@ -38,6 +41,25 @@ flowchart LR
 | Visor: `pdf.js` con capa de resaltado desde cajas guardadas | Clic en hallazgo/requisito → página exacta con cita resaltada. |
 | Next.js + Tailwind (se mantiene tu sugerencia) | Sin objeción; tablas densas con TanStack Table. |
 | Veredicto no se guarda sin evidencia verificada | Un «Sí» o «Sí, con observaciones» exige ≥1 evidencia verificada. Un «No» exige registrar qué se buscó y dónde (ausencia documentada). |
+
+## 2b. Especialistas y reparto opus / sonnet / código
+Vista interactiva (diagrama + monitor simulado): `docs/arquitectura.html`.
+
+| Agente | Modelo | Tarea |
+|---|---|---|
+| Orquestador | opus | Plan de pruebas, reparto, detiene el flujo antes del informe |
+| Normativa | opus | Norma → requisitos con cita literal, cobertura total |
+| Especialistas (5) | opus | IAPE y objetivo de capital (PAC) · pruebas de tensión y escenarios · metodología y modelos · calidad de datos · gobernanza, riesgos materiales y documentación |
+| Hallazgos | opus | Redacción y severidad con la escala entregada |
+| QA auditor | opus | Respaldo de citas y consistencia entre especialistas; solo reporta |
+| Ingesta | sonnet + código | Extracción en código; sonnet revisa completitud |
+| Búsqueda de pasajes | código + sonnet | Búsqueda léxica + reordenamiento; reduce lo que lee opus; no decide |
+| Coherencia interna | código + sonnet | Extrae cifras de tablas/gráficos; compara código; materialidad la juzga el especialista |
+| Informe | sonnet + código | Llena Excel y Word con hallazgos aprobados |
+| Verificador de citas | código | Exacta / normalizada / fallida |
+
+Analogía: subsistemas débilmente acoplados con la misma condición de borde (esquema de salida, criterio de veredicto, verificador). El acoplamiento entre familias lo revisan orquestador y QA.
+Riesgo: más especialistas = más costo y criterios dispares. Se valida con A/B en el fixture (5 especialistas vs. 1 comparador); si no mejoran recall/precisión, se fusionan. Familias provisorias hasta leer el RAN 21-13 oficial.
 
 ## 3. Verificación de citas (núcleo del sistema)
 Entrada: `(documento_id, página, cita)`. Normalización aplicada a ambos lados: Unicode NFKC, ligaduras, comillas/guiones tipográficos, unión de palabras cortadas por guion de fin de línea, colapso de espacios y saltos. Resultado:
@@ -71,7 +93,7 @@ IDs de ingesta estables: `hash(documento)+pagina+orden` → misma entrada, mismo
 `POST /documentos` · `GET /documentos/{id}/paginas/{n}` · `POST /normas/{id}/requisitos` · `POST /encargos/{id}/comparar` · `GET /encargos/{id}/matriz?cumple=&seccion=` · `GET/PATCH /hallazgos` · `POST /hallazgos/{id}/aprobar` · `GET /encargos/{id}/plan` · `POST /encargos/{id}/exportar/{xlsx|docx}` (bloquea si hay hallazgos en borrador sin decidir).
 
 ## 7. Frontend (vistas)
-1 Visor lado a lado (pdf.js ×2, resalta cita) · 2 Matriz coloreada con filtros · 3 Hallazgos (editar/aprobar) · 4 Tablero del plan · 5 Exportación. Azul marino, tablas densas, sin gráficos decorativos.
+1 Visor lado a lado (pdf.js ×2, resalta cita) · 2 Matriz coloreada con filtros · 3 Hallazgos (editar/aprobar) · 4 Tablero del plan · 5 Exportación · **6 Monitor de corrida**: diagrama con nodos activos, tabla por agente (estado, progreso, citas ok/fallidas), conteo de veredictos y bitácora en vivo vía SSE desde FastAPI (eventos de la tabla `corrida`). Azul marino, tablas densas, sin gráficos decorativos.
 
 ## 8. Privacidad: tensión que hay que resolver
 «Todo local» choca con usar agentes: el texto del documento viaja al modelo. Propuesta:
