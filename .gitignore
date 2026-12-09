@@ -1,0 +1,10 @@
+data/clientes/*
+!data/clientes/.gitkeep
+*.sqlite3
+*.db
+__pycache__/
+.venv/
+node_modules/
+.next/
+.env
+outputs/
