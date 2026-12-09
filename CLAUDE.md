@@ -16,10 +16,10 @@ Consultor de riesgo (validación independiente de modelos, banca chilena), físi
 10. **QA real**: probar con casos conocidos antes de decir que funciona; informar fallos tal cual.
 
 ## Modelos
-El más barato que resuelva sin perder rigor. Opus: juicio experto o conclusión que va al informe (orquestador, normativa, comparador, hallazgos, QA, réplica). Sonnet: ingesta e informe.
+El más barato que resuelva sin perder rigor. Opus: juicio experto o conclusión que va al informe (orquestador, normativa, 5 especialistas, hallazgos, QA, réplica). Sonnet: ingesta, búsqueda de pasajes, coherencia (extracción) e informe. Código: verificador de citas, comparación numérica, exportes.
 
 ## Agentes (`.claude/agents/`) y skills (`.claude/skills/`)
-orquestador · ingesta · normativa · comparador · hallazgos · qa-auditor · informe · replica-cuantitativa (fase posterior).
+orquestador · ingesta · normativa · busqueda-pasajes · esp-iape-pac · esp-tension · esp-metodologia · esp-datos · esp-gobernanza · coherencia · hallazgos · qa-auditor · informe · replica-cuantitativa (fase posterior).
 Skills: validacion-documentos, normativa-cmf, redaccion-hallazgos, qa-citas.
 
 ## Estructura
@@ -37,5 +37,6 @@ Python 3.13, pytest. Commits por etapa, mensaje en español. Cada llamada a agen
 
 ## Estado del proyecto
 - [x] Fase de diseño: ARQUITECTURA.md, PLAN.md, agentes, skills, estructura (**pendiente de tu aprobación**).
-- [ ] Fase 0 Fundaciones — bloqueada: repo remoto no creado (ver abajo) y cmfchile.cl no accesible desde el entorno.
+- [x] Repo remoto: github.com/xSempiternus/validaci-n-financiera (renombrar pendiente).
+- [ ] Fase 0 Fundaciones — bloqueada: cmfchile.cl no accesible desde el entorno (o subir PDF).
 - [ ] Fases 1–9 — no iniciadas.
