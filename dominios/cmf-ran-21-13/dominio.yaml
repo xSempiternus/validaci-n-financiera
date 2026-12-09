@@ -1,0 +1,21 @@
+# Paquete de dominio piloto. Lo que no está confirmado queda en null: no completar de memoria.
+id: cmf-ran-21-13
+nombre: "CMF · RAN capítulo 21-13: Evaluación de la suficiencia de patrimonio efectivo de los bancos (contexto: riesgo de crédito)"
+marco:
+  tipo: norma
+  emisor: CMF
+  referencia: "Recopilación Actualizada de Normas, capítulo 21-13"
+  archivo: data/normas/ran-21-13.pdf   # entregado por el usuario el 2026-12-09; 31 páginas
+  # Cada hoja trae su circular: 17 hojas Circular N°2.365 / 08.07.2025 (Res. N°6801) y 14 hojas Circular N°2.270 / 11.09.2020 (Res. N°4116).
+  # Vigencia contra el sitio CMF: por confirmar (sin acceso a cmfchile.cl desde el entorno).
+  version: "Circular N°2.365 / 08.07.2025 (más reciente en el archivo)"
+  sha256: bfaf6fc61b25ba80b77abf9c258d15bc1650489f195d67d8bb2d5d1361e5c121
+especialistas:
+  - { id: iape-pac, nombre: "IAPE y objetivo de capital (PAC)", prompt: especialistas/iape-pac.md }
+  - { id: tension, nombre: "Pruebas de tensión y escenarios", prompt: especialistas/tension.md }
+  - { id: metodologia, nombre: "Metodología y modelos", prompt: especialistas/metodologia.md }
+  - { id: datos, nombre: "Calidad de datos", prompt: especialistas/datos.md }
+  - { id: gobernanza, nombre: "Gobernanza, riesgos materiales y documentación", prompt: especialistas/gobernanza.md }
+escala_severidad: null   # la entrega el usuario; sin escala, severidad = «pendiente»
+plantilla_plan: null
+plantilla_informe: null

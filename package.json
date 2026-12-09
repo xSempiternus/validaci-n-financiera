@@ -1,0 +1,31 @@
+{
+  "name": "validacion-financiera",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.9.0",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "fixture": "tsx packages/ingesta/scripts/generar-fixture-ingesta.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.18.0",
+    "@vf/core": "workspace:*",
+    "@vf/db": "workspace:*",
+    "@vf/ingesta": "workspace:*",
+    "@vf/verificador": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  }
+}
