@@ -1,0 +1,8 @@
+# Copiar esta carpeta para crear un dominio nuevo (p. ej. validacion-software, salud, startup).
+id: nuevo-dominio
+nombre: "Nombre descriptivo"
+marco: { tipo: norma, emisor: null, referencia: null, archivo: null, version: null, sha256: null }
+especialistas: []
+escala_severidad: null
+plantilla_plan: null
+plantilla_informe: null
