@@ -17,9 +17,11 @@ export const Requisito = z.object({
   id: z.string().min(1),
   dominio: z.string().min(1),
   seccion: z.string().min(1),
-  texto: z.string().min(1),
-  queRevisar: z.string().min(1),
   familia: z.string().min(1),
+  /** Columna «Resumen» de la matriz: redacción del agente. */
+  resumen: z.string().min(1),
+  /** Columna «Qué revisar» de la matriz. */
+  queRevisar: z.string().min(1),
   /** Evidencia en el propio marco de referencia (página y cita literal). */
   evidenciaMarco: z.lazy(() => EvidenciaEntrada),
 });

@@ -20,6 +20,9 @@ importers:
       '@vf/ingesta':
         specifier: workspace:*
         version: link:packages/ingesta
+      '@vf/marco':
+        specifier: workspace:*
+        version: link:packages/marco
       '@vf/verificador':
         specifier: workspace:*
         version: link:packages/verificador
@@ -65,6 +68,8 @@ importers:
   packages/db: {}
 
   packages/ingesta: {}
+
+  packages/marco: {}
 
   packages/verificador: {}
 

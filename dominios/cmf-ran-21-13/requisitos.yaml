@@ -1,0 +1,945 @@
+# Requisitos del RAN capítulo 21-13 (PDF data/normas/ran-21-13.pdf, sha256 bfaf6fc6…).
+# Extraídos por el agente marco-referencia (opus). Cada `cita` es texto literal de la `pagina` indicada
+# y se verifica por código (packages/marco). `resumen` y `revisar` son redacción del agente.
+# Familias: iape-pac · tension · metodologia · datos · gobernanza.
+
+cobertura:
+  - { seccion: "I. Objetivo interno de patrimonio efectivo", paginas: [1, 2], estado: cubierta }
+  - { seccion: "II. Criterios del proceso de autoevaluación", paginas: [2, 3], estado: cubierta }
+  - { seccion: "II.1 Modelo de negocio y estrategia", paginas: [3, 3], estado: cubierta }
+  - { seccion: "II.2 Riesgos materiales y perfil de riesgo inherente", paginas: [3, 4], estado: cubierta }
+  - { seccion: "II.3 Marco de apetito por riesgo", paginas: [4, 4], estado: cubierta }
+  - { seccion: "II.4.1 Responsabilidad del Directorio sobre el capital", paginas: [4, 5], estado: cubierta }
+  - { seccion: "II.4.2.1 Principios de gestión y control de riesgos", paginas: [5, 5], estado: cubierta }
+  - { seccion: "II.4.2.2 Aspectos específicos de cada riesgo", paginas: [5, 6], estado: cubierta }
+  - { seccion: "II.5.1 Cuantificación de requerimientos de capital", paginas: [6, 6], estado: cubierta }
+  - { seccion: "II.5.2 Planificación de capital", paginas: [6, 7], estado: cubierta }
+  - { seccion: "II.5.3 Pruebas de tensión", paginas: [7, 9], estado: cubierta }
+  - { seccion: "II.6 Control interno", paginas: [9, 9], estado: cubierta }
+  - { seccion: "III. IAPE: requisitos generales", paginas: [10, 10], estado: cubierta }
+  - { seccion: "III.1 Resumen ejecutivo", paginas: [10, 10], estado: cubierta }
+  - { seccion: "III.2 Modelo de negocio", paginas: [10, 10], estado: cubierta }
+  - { seccion: "III.3 Perfil de riesgo inherente", paginas: [11, 11], estado: cubierta }
+  - { seccion: "III.4 Apetito por riesgo, objetivo interno y plan de negocio", paginas: [11, 11], estado: cubierta }
+  - { seccion: "III.5 Gobierno corporativo, gestión y control de riesgos", paginas: [11, 12], estado: cubierta }
+  - { seccion: "III.6 Análisis de fortaleza patrimonial", paginas: [12, 14], estado: cubierta }
+  - { seccion: "III.7 Programa de actuación futura", paginas: [14, 14], estado: cubierta }
+  - { seccion: "IV. Revisión por la Comisión", paginas: [14, 15], estado: cubierta,
+      nota: "La sección describe facultades de la CMF; solo el deber del banco de informar el cargo del art. 66 quinquies es exigible al banco." }
+  - { seccion: "V. Disposiciones transitorias", paginas: [15, 15], estado: no exigible,
+      razon: "No impone obligaciones de contenido: fija fechas de entrada en vigor. Se usa para marcar requisitos con vigencia diferida (ver supuesto S-02)." }
+  - { seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", paginas: [16, 27], estado: no exigible,
+      razon: "Metodología estándar de RMLB, fuera del alcance del dominio piloto (riesgo de crédito). La obligación de medir RMLB queda cubierta en II.5.1 y III.6. Ver supuesto S-01." }
+  - { seccion: "Anexo 2 · Principios de pruebas de tensión", paginas: [28, 28], estado: cubierta }
+  - { seccion: "Anexo 3 · Cuadro resumen del IAPE", paginas: [29, 31], estado: cubierta }
+
+supuestos:
+  - id: S-01
+    etapa: marco de referencia
+    queFalta: "Definición del alcance del encargo respecto del Anexo 1 (RMLB)."
+    supuestoUsado: "El dominio piloto es riesgo de crédito; el Anexo 1 no genera requisitos propios."
+    porQue: "El usuario definió el contexto como riesgo de crédito; el Anexo 1 es la metodología estándar de riesgo de tasa del libro de banca."
+    alternativa: "Incluir el Anexo 1 como familia adicional (riesgo de mercado) con sus requisitos de cálculo."
+    efecto: "12 páginas (16 a 27) quedan sin requisitos propios; confirmar con el usuario."
+  - id: S-02
+    etapa: marco de referencia
+    queFalta: "Fecha de corte del IAPE revisado en cada encargo."
+    supuestoUsado: "Los requisitos marcados con vigencia diferida aplican desde el IAPE de abril de 2027 (sección V, p. 15)."
+    porQue: "La sección V difiere la nueva definición de objetivo interno, el perfil de riesgo inherente y el límite de 70 páginas."
+    alternativa: "Evaluar todos los requisitos sin distinguir vigencia."
+    efecto: "Para un IAPE anterior a abril de 2027 esos requisitos deben evaluarse como «No aplica» o con la redacción previa de la norma."
+
+observacionesMarco:
+  - id: OM-01
+    pagina: 4
+    cita: "se utilizará la escala descrita en el numeral 4 de la sección III de este Capítulo"
+    observacion: "La escala Alto / Medio-alto / Medio-bajo / Bajo está en el numeral 3 de la sección III (p. 11); el numeral 4 es el marco de apetito por riesgo. Referencia interna aparentemente desfasada."
+    contraste: { pagina: 11, cita: "Análisis y valoración del perfil de cada riesgo material y del riesgo global de la entidad en las siguientes categorías" }
+  - id: OM-02
+    pagina: 10
+    cita: "excepto la sección 1 (conclusiones) y la sección 6 (programa de actuación futura)"
+    observacion: "En la estructura del IAPE el programa de actuación futura es el numeral 7 (p. 14); el 6 es el análisis de fortaleza patrimonial."
+    contraste: { pagina: 14, cita: "7. Programa de actuación futura" }
+  - id: OM-03
+    pagina: 3
+    cita: "El IAPE es responsabilidad de cada banco, por lo que debe decidir respecto de la extensión y profundidad del análisis"
+    observacion: "El párrafo comienza al final de la hoja 2 y se repite completo en la hoja 3 del PDF entregado (duplicación de texto en la hoja)."
+    contraste: { pagina: 2, cita: "El IAPE es responsabilidad de cada banco, por lo que debe decidir" }
+
+requisitos:
+  # ---------- I. Objetivo interno ----------
+  - id: I-01
+    seccion: "I. Objetivo interno de patrimonio efectivo"
+    familia: iape-pac
+    pagina: 1
+    cita: "deberán llevar a cabo un proceso de autoevaluación de capital, por medio del cual revisarán y valorarán sus riesgos relevantes"
+    resumen: "Proceso de autoevaluación de capital que valora los riesgos relevantes y estima resguardos para todos los riesgos materiales, más una holgura."
+    revisar: "Que exista un proceso formal que, tras cumplir el art. 66, estime el capital para riesgos materiales y una holgura explícita."
+  - id: I-02
+    seccion: "I. Objetivo interno de patrimonio efectivo"
+    familia: iape-pac
+    pagina: 1
+    cita: "deberá realizarse para todas las operaciones del banco a nivel consolidado global y también a nivel consolidado local"
+    resumen: "El objetivo interno se mide a nivel consolidado global y consolidado local (Chile)."
+    revisar: "Que el documento calcule el objetivo interno en ambos niveles de consolidación."
+  - id: I-03
+    seccion: "I. Objetivo interno de patrimonio efectivo"
+    familia: iape-pac
+    pagina: 1
+    cita: "debe formularse en términos de activos ponderados por riesgo"
+    resumen: "El objetivo interno se expresa en términos de activos ponderados por riesgo (APR)."
+    revisar: "Que el objetivo interno esté expresado como porcentaje de APR."
+  - id: I-04
+    seccion: "I. Objetivo interno de patrimonio efectivo"
+    familia: iape-pac
+    pagina: 1
+    cita: "Los requisitos de capital, establecidos de acuerdo con los artículos 66 y 66 quáter, que corresponden a 8%"
+    resumen: "Componente a): requisitos de los arts. 66 y 66 quáter (8% más cargo sistémico si aplica)."
+    revisar: "Que el objetivo interno incluya el 8% y, si el banco es sistémico, el cargo adicional."
+  - id: I-05
+    seccion: "I. Objetivo interno de patrimonio efectivo"
+    familia: iape-pac
+    pagina: 1
+    cita: "El capital requerido para cubrir los riesgos no cubiertos en pilar 1, de acuerdo con lo estimado por el banco"
+    resumen: "Componente b): capital para riesgos no cubiertos en pilar 1, al menos el cargo del art. 66 quinquies."
+    revisar: "Que se estime capital para riesgos fuera de pilar 1 y que no sea inferior al cargo exigido por el art. 66 quinquies."
+  - id: I-06
+    seccion: "I. Objetivo interno de patrimonio efectivo"
+    familia: iape-pac
+    pagina: 2
+    cita: "Los colchones legales del artículo 66 bis y 66 ter."
+    resumen: "Componente c): colchones de conservación y contracíclico."
+    revisar: "Que el objetivo interno sume los colchones de los arts. 66 bis y 66 ter."
+  - id: I-07
+    seccion: "I. Objetivo interno de patrimonio efectivo"
+    familia: iape-pac
+    pagina: 2
+    cita: "Un colchón adicional de capital básico voluntario cuyo propósito es garantizar que el nivel de capital básico en el objetivo interno de patrimonio efectivo sea suficiente para absorber las pérdidas generadas por la materialización de un escenario de tensión severo"
+    resumen: "Componente d): colchón voluntario de capital básico para absorber un escenario de tensión severo sin incumplir mínimos legales (vigencia diferida, S-02)."
+    revisar: "Que el componente d) se calibre con la prueba de tensión severa; si es nulo, que se justifique que c) basta."
+  - id: I-08
+    seccion: "I. Objetivo interno de patrimonio efectivo"
+    familia: iape-pac
+    pagina: 2
+    cita: "todas las componentes del objetivo interno de patrimonio efectivo deben establecerse respecto del horizonte prospectivo de 3 años"
+    resumen: "Todos los componentes del objetivo interno se fijan con horizonte prospectivo de 3 años."
+    revisar: "Que cada componente (a–d) esté proyectado a 3 años."
+
+  # ---------- II. Introducción ----------
+  - id: II-01
+    seccion: "II. Criterios del proceso de autoevaluación"
+    familia: iape-pac
+    pagina: 2
+    cita: "identificarán, medirán y agregarán sus riesgos, y determinarán el patrimonio efectivo necesario para cubrirlos en un horizonte de corto y mediano plazo (al menos tres años)"
+    resumen: "El IAPE identifica, mide y agrega riesgos y determina el patrimonio necesario a corto y mediano plazo (≥ 3 años)."
+    revisar: "Que el proceso cubra identificación, medición y agregación con horizonte mínimo de 3 años."
+  - id: II-02
+    seccion: "II. Criterios del proceso de autoevaluación"
+    familia: gobernanza
+    pagina: 2
+    cita: "Cada banco deberá calificar su perfil de riesgo inherente, sus mitigadores (gobierno corporativo, gestión y control de riesgos) y su fortaleza patrimonial"
+    resumen: "El banco califica riesgo inherente, mitigadores y fortaleza patrimonial."
+    revisar: "Que existan las tres calificaciones con criterios explícitos."
+  - id: II-03
+    seccion: "II. Criterios del proceso de autoevaluación"
+    familia: iape-pac
+    pagina: 2
+    cita: "la calidad del patrimonio efectivo disponible (porcentaje de capital ordinario de nivel 1 sobre el total), bajo escenarios normales y de tensión"
+    resumen: "La planificación de capital considera riesgos, entorno, gobierno, plan estratégico y calidad del patrimonio, en escenarios normales y de tensión."
+    revisar: "Que la planificación incorpore la calidad del capital (CET1/total) en ambos tipos de escenario."
+  - id: II-04
+    seccion: "II. Criterios del proceso de autoevaluación"
+    familia: iape-pac
+    pagina: 2
+    cita: "cada banco calculará las necesidades de patrimonio efectivo (CET1, T1 y T2)"
+    resumen: "Necesidades de patrimonio por nivel (CET1, T1, T2) con la holgura que defina el directorio."
+    revisar: "Que las necesidades estén desagregadas por nivel y que la holgura esté definida por el directorio."
+  - id: II-05
+    seccion: "II. Criterios del proceso de autoevaluación"
+    familia: gobernanza
+    pagina: 3
+    cita: "debe estar integrado al proceso de planificación estratégica y su directorio o quien haga sus veces deberá conocerlo y aprobarlo"
+    resumen: "El IAPE se integra a la planificación estratégica y lo aprueba el directorio."
+    revisar: "Evidencia de integración con la planificación estratégica y de aprobación del directorio."
+  - id: II-06
+    seccion: "II. Criterios del proceso de autoevaluación"
+    familia: metodologia
+    pagina: 3
+    cita: "de manera proporcional al grado de sofisticación de las actividades de la institución"
+    resumen: "Extensión y profundidad del análisis proporcionales a la sofisticación del banco y a sus enfoques de APR."
+    revisar: "Que la profundidad del análisis esté justificada respecto de la complejidad del banco."
+  - id: II-07
+    seccion: "II. Criterios del proceso de autoevaluación"
+    familia: iape-pac
+    pagina: 3
+    cita: "Un proceso riguroso de autoevaluación de patrimonio efectivo debe contemplar definiciones en, al menos, los siguientes elementos"
+    resumen: "El proceso define al menos: modelo de negocio, riesgos materiales, apetito, gobierno, fortaleza patrimonial y control interno."
+    revisar: "Que el documento contenga los seis elementos."
+
+  # ---------- II.1 ----------
+  - id: II.1-01
+    seccion: "II.1 Modelo de negocio y estrategia"
+    familia: iape-pac
+    pagina: 3
+    cita: "Las entidades deben contar con un plan estratégico a mediano plazo, considerando un horizonte de al menos 3 años."
+    resumen: "Plan estratégico de mediano plazo con horizonte ≥ 3 años."
+    revisar: "Existencia del plan y su horizonte."
+  - id: II.1-02
+    seccion: "II.1 Modelo de negocio y estrategia"
+    familia: gobernanza
+    pagina: 3
+    cita: "El directorio debe aprobar el plan estratégico y cualquier cambio relevante efectuado al mismo"
+    resumen: "El directorio aprueba el plan estratégico y sus cambios relevantes."
+    revisar: "Actas o referencias de aprobación del plan y de sus cambios."
+  - id: II.1-03
+    seccion: "II.1 Modelo de negocio y estrategia"
+    familia: iape-pac
+    pagina: 3
+    cita: "el banco deberá realizar proyecciones de los parámetros financieros de las principales líneas de negocio y mercados"
+    resumen: "Proyecciones financieras de las principales líneas de negocio y mercados."
+    revisar: "Que existan proyecciones por línea de negocio y mercado."
+  - id: II.1-04
+    seccion: "II.1 Modelo de negocio y estrategia"
+    familia: iape-pac
+    pagina: 3
+    cita: "la base para proyectar consumos de capital y para evaluar la suficiencia de patrimonio efectivo"
+    resumen: "El plan estratégico es la base para proyectar consumos de capital."
+    revisar: "Trazabilidad entre el plan estratégico y la proyección de consumos de capital."
+
+  # ---------- II.2 ----------
+  - id: II.2-01
+    seccion: "II.2 Riesgos materiales y perfil de riesgo inherente"
+    familia: gobernanza
+    pagina: 3
+    cita: "entidades deberán establecer un inventario de riesgos a los que se está o estaría expuesto"
+    resumen: "Inventario de riesgos y determinación de los materiales, con proceso periódico de identificación."
+    revisar: "Inventario completo, criterio de materialidad y periodicidad del proceso."
+  - id: II.2-02
+    seccion: "II.2 Riesgos materiales y perfil de riesgo inherente"
+    familia: gobernanza
+    pagina: 3
+    cita: "Para cada uno de estos riesgos materiales se deberá valorizar su perfil de riesgo inherente."
+    resumen: "Valoración del perfil de riesgo inherente de cada riesgo material (vigencia diferida, S-02)."
+    revisar: "Que cada riesgo material tenga su valoración de riesgo inherente."
+  - id: II.2-03
+    seccion: "II.2 Riesgos materiales y perfil de riesgo inherente"
+    familia: metodologia
+    pagina: 3
+    cita: "por lo que se debe seguir un enfoque bruto en su medición"
+    resumen: "El riesgo inherente se mide en bruto, sin controles ni mitigación."
+    revisar: "Que la medición del riesgo inherente no descuente controles o mitigadores."
+  - id: II.2-04
+    seccion: "II.2 Riesgos materiales y perfil de riesgo inherente"
+    familia: metodologia
+    pagina: 4
+    cita: "La valoración se apoyará en datos cuantitativos siempre que sea posible"
+    resumen: "La valoración combina exposición y calidad, con índices o parámetros cuantitativos propios."
+    revisar: "Que se usen métricas cuantitativas de exposición y calidad por riesgo."
+  - id: II.2-05
+    seccion: "II.2 Riesgos materiales y perfil de riesgo inherente"
+    familia: gobernanza
+    pagina: 4
+    cita: "se utilizará la escala descrita en el numeral 4 de la sección III de este Capítulo"
+    resumen: "El perfil de riesgo inherente usa la escala de la norma (Alto, Medio-alto, Medio-bajo, Bajo). Ver OM-01."
+    revisar: "Que se use exactamente esa escala de cuatro niveles."
+  - id: II.2-06
+    seccion: "II.2 Riesgos materiales y perfil de riesgo inherente"
+    familia: gobernanza
+    pagina: 4
+    cita: "El banco deberá identificar y mantener documentada la lista de los riesgos que no considere materiales"
+    resumen: "Lista documentada de riesgos no materiales con justificación breve de cada uno."
+    revisar: "Existencia de la lista y de la justificación por riesgo."
+
+  # ---------- II.3 ----------
+  - id: II.3-01
+    seccion: "II.3 Marco de apetito por riesgo"
+    familia: gobernanza
+    pagina: 4
+    cita: "Las entidades deberán definir su marco de apetito por riesgo, en línea con sus objetivos estratégicos."
+    resumen: "Marco de apetito por riesgo alineado con los objetivos estratégicos."
+    revisar: "Existencia del marco y su alineación declarada con la estrategia."
+  - id: II.3-02
+    seccion: "II.3 Marco de apetito por riesgo"
+    familia: gobernanza
+    pagina: 4
+    cita: "El marco de apetito por riesgo deberá ser aprobado por el directorio"
+    resumen: "El directorio aprueba el marco de apetito por riesgo."
+    revisar: "Evidencia de aprobación."
+  - id: II.3-03
+    seccion: "II.3 Marco de apetito por riesgo"
+    familia: gobernanza
+    pagina: 4
+    cita: "deberá considerar umbrales para cada uno de los riesgos materiales asumidos por la entidad, así como procedimientos adecuados para mantener dichos umbrales actualizados"
+    resumen: "Umbrales por riesgo material y procedimiento para actualizarlos."
+    revisar: "Que cada riesgo material tenga umbral y que exista procedimiento de actualización."
+  - id: II.3-04
+    seccion: "II.3 Marco de apetito por riesgo"
+    familia: iape-pac
+    pagina: 4
+    cita: "deberá existir coherencia entre los elementos antes señalados y la planificación de capital"
+    resumen: "Coherencia entre apetito, capacidad, objetivos, objetivo interno, plan de negocio y planificación de capital."
+    revisar: "Que las cifras del apetito sean consistentes con el objetivo interno y el plan de capital."
+
+  # ---------- II.4.1 ----------
+  - id: II.4.1-01
+    seccion: "II.4.1 Responsabilidad del Directorio sobre el capital"
+    familia: gobernanza
+    pagina: 4
+    cita: "Los lineamientos generales para la administración del capital en función del perfil de riesgo asumido por el banco"
+    resumen: "El directorio aprueba los lineamientos de administración del capital según el perfil de riesgo."
+    revisar: "Aprobación formal de los lineamientos."
+  - id: II.4.1-02
+    seccion: "II.4.1 Responsabilidad del Directorio sobre el capital"
+    familia: metodologia
+    pagina: 4
+    cita: "Los modelos y/o metodologías utilizadas en la administración del capital."
+    resumen: "El directorio aprueba los modelos y metodologías de administración del capital."
+    revisar: "Que los modelos usados estén identificados y aprobados por el directorio."
+  - id: II.4.1-03
+    seccion: "II.4.1 Responsabilidad del Directorio sobre el capital"
+    familia: iape-pac
+    pagina: 4
+    cita: "El objetivo interno de capital, que debe considerar su composición, las distintas fuentes internas y externas del mismo"
+    resumen: "El directorio aprueba el objetivo interno, con composición, fuentes, requerimientos y política de dividendos."
+    revisar: "Aprobación del objetivo interno y presencia de esos elementos."
+  - id: II.4.1-04
+    seccion: "II.4.1 Responsabilidad del Directorio sobre el capital"
+    familia: tension
+    pagina: 4
+    cita: "Contar con una política de gestión de capital que incluya un procedimiento para la realización de ejercicios de tensión"
+    resumen: "Política de gestión de capital con procedimiento de pruebas de tensión y roles definidos (directorio, parámetros, riesgos, gestión de capital)."
+    revisar: "Que el procedimiento asigne los cuatro roles que nombra la norma."
+  - id: II.4.1-05
+    seccion: "II.4.1 Responsabilidad del Directorio sobre el capital"
+    familia: gobernanza
+    pagina: 5
+    cita: "Los mecanismos de información periódica que le permitan"
+    resumen: "Reportes periódicos al directorio: cumplimiento del plan de capital, evolución de riesgos y resultados de pruebas de tensión."
+    revisar: "Que los reportes cubran los tres contenidos (a, b, c)."
+
+  # ---------- II.4.2.1 ----------
+  - id: II.4.2.1-01
+    seccion: "II.4.2.1 Principios de gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 5
+    cita: "Se espera que el Directorio apruebe los principios generales de gestión de los riesgos y las políticas internas para su aplicación."
+    resumen: "El directorio aprueba principios y políticas de gestión de riesgos."
+    revisar: "Evidencia de aprobación."
+  - id: II.4.2.1-02
+    seccion: "II.4.2.1 Principios de gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 5
+    cita: "establecer los canales de información y la frecuencia de presentación de información periódica al Directorio"
+    resumen: "Canales y frecuencia de información de riesgos al directorio."
+    revisar: "Que estén definidos canales y frecuencia."
+  - id: II.4.2.1-03
+    seccion: "II.4.2.1 Principios de gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 5
+    cita: "las funciones y responsabilidades del área de gestión y control global de riesgos, y su integración en el organigrama de la entidad"
+    resumen: "Funciones del área de control global de riesgos y su lugar en el organigrama."
+    revisar: "Descripción de funciones e integración organizacional."
+
+  # ---------- II.4.2.2 ----------
+  - id: II.4.2.2-01
+    seccion: "II.4.2.2 Aspectos específicos de cada riesgo"
+    familia: gobernanza
+    pagina: 5
+    cita: "defina los límites de exposición máxima fijados para cada riesgo"
+    resumen: "Límites de exposición por riesgo material, coherentes con el apetito, más políticas de mitigación y concentración."
+    revisar: "Límites por riesgo material y su consistencia con el apetito."
+  - id: II.4.2.2-02
+    seccion: "II.4.2.2 Aspectos específicos de cada riesgo"
+    familia: gobernanza
+    pagina: 5
+    cita: "indicar la forma de aplicación práctica de estas políticas en el proceso de toma de decisiones"
+    resumen: "Aplicación práctica de las políticas de riesgo en las decisiones."
+    revisar: "Ejemplos o procedimientos que muestren el uso de las políticas."
+  - id: II.4.2.2-03
+    seccion: "II.4.2.2 Aspectos específicos de cada riesgo"
+    familia: gobernanza
+    pagina: 5
+    cita: "detallar la estructura jerárquica establecida para la gestión de cada riesgo material en sus tres facetas: admisión, medición y control"
+    resumen: "Estructura jerárquica por riesgo material (admisión, medición, control), delegaciones y separación de funciones."
+    revisar: "Estructura, límites de autorización y separación de funciones."
+  - id: II.4.2.2-04
+    seccion: "II.4.2.2 Aspectos específicos de cada riesgo"
+    familia: metodologia
+    pagina: 6
+    cita: "herramientas y procedimientos de gestión de los distintos riesgos materiales indicando la metodología de medición o evaluación"
+    resumen: "Herramientas documentadas por riesgo: metodología de medición, admisión, reporte, control y sistemas."
+    revisar: "Que cada riesgo material tenga metodología y sistemas documentados."
+  - id: II.4.2.2-05
+    seccion: "II.4.2.2 Aspectos específicos de cada riesgo"
+    familia: gobernanza
+    pagina: 6
+    cita: "La entidad debe establecer y documentar los informes de gestión utilizados"
+    resumen: "Informes de gestión documentados con destinatarios, en especial los dirigidos al directorio."
+    revisar: "Lista de informes, periodicidad y destinatarios."
+  - id: II.4.2.2-06
+    seccion: "II.4.2.2 Aspectos específicos de cada riesgo"
+    familia: gobernanza
+    pagina: 6
+    cita: "documentar los sistemas y procedimientos de seguimiento y recuperación de activos deteriorados y de deudas no cobradas"
+    resumen: "Seguimiento y recuperación de activos deteriorados (clave en riesgo de crédito)."
+    revisar: "Procedimientos de cobranza y recuperación documentados."
+
+  # ---------- II.5.1 ----------
+  - id: II.5.1-01
+    seccion: "II.5.1 Cuantificación de requerimientos de capital"
+    familia: metodologia
+    pagina: 6
+    cita: "expresándolo tanto en valores nominales como en términos de los activos ponderados por riesgo de la institución"
+    resumen: "Capital necesario expresado en valores nominales y en términos de APR."
+    revisar: "Que ambas expresiones estén presentes y sean consistentes."
+  - id: II.5.1-02
+    seccion: "II.5.1 Cuantificación de requerimientos de capital"
+    familia: iape-pac
+    pagina: 6
+    cita: "deben considerar su planificación de capital a mediano plazo, incorporando escenarios de tensión"
+    resumen: "La fortaleza patrimonial considera la planificación de mediano plazo con escenarios de tensión."
+    revisar: "Vínculo explícito entre fortaleza patrimonial y escenarios de tensión."
+  - id: II.5.1-03
+    seccion: "II.5.1 Cuantificación de requerimientos de capital"
+    familia: metodologia
+    pagina: 6
+    cita: "Los bancos deberán contar con metodologías para medir todos sus riesgos materiales."
+    resumen: "Metodologías para todos los riesgos materiales: crédito, mercado, operacional, concentración, RMLB y otros."
+    revisar: "Que cada riesgo material tenga metodología de medición."
+  - id: II.5.1-04
+    seccion: "II.5.1 Cuantificación de requerimientos de capital"
+    familia: metodologia
+    pagina: 6
+    cita: "desarrollar metodologías propias que permitan calificarlos y ordenarlos de acuerdo con su impacto en la institución"
+    resumen: "Metodologías propias para riesgos de difícil cuantificación (estratégico, reputacional)."
+    revisar: "Que existan criterios de calificación para esos riesgos."
+  - id: II.5.1-05
+    seccion: "II.5.1 Cuantificación de requerimientos de capital"
+    familia: metodologia
+    pagina: 6
+    cita: "Los bancos deberán traducir la medición de sus riesgos materiales en consumos de capital, acorde con su objetivo interno."
+    resumen: "La medición de cada riesgo material se traduce en consumo de capital."
+    revisar: "Que exista el paso de medición de riesgo a capital para cada riesgo."
+  - id: II.5.1-06
+    seccion: "II.5.1 Cuantificación de requerimientos de capital"
+    familia: metodologia
+    pagina: 6
+    cita: "deben ser proporcionales al alcance y la complejidad de las actividades de toma de riesgos"
+    resumen: "Técnicas de cuantificación proporcionales a la complejidad; gestión según el Capítulo 1-13."
+    revisar: "Justificación de la proporcionalidad de las técnicas."
+  - id: II.5.1-07
+    seccion: "II.5.1 Cuantificación de requerimientos de capital"
+    familia: metodologia
+    pagina: 6
+    cita: "calcular sus necesidades totales de capital mediante la simple adición del capital necesario para cubrir cada uno de sus riesgos de manera independiente"
+    resumen: "Necesidades totales calculables por suma simple de los riesgos individuales."
+    revisar: "Que el total sea reproducible como suma simple (sin diversificación no declarada)."
+
+  # ---------- II.5.2 ----------
+  - id: II.5.2-01
+    seccion: "II.5.2 Planificación de capital"
+    familia: iape-pac
+    pagina: 7
+    cita: "El plan estratégico debe describir claramente las necesidades de capital de la institución en relación con el crecimiento proyectado del balance"
+    resumen: "El plan describe necesidades de capital según crecimiento, escenarios, fusiones, tolerancia al riesgo y acceso a capital externo."
+    revisar: "Presencia de esos determinantes en el plan."
+  - id: II.5.2-02
+    seccion: "II.5.2 Planificación de capital"
+    familia: iape-pac
+    pagina: 7
+    cita: "debe ser la base para proyectar las necesidades de capital por riesgo de crédito, mercado, operacional y otros riesgos materiales"
+    resumen: "El objetivo interno por nivel (CET1, T1, T2) es la base de las proyecciones de capital por riesgo."
+    revisar: "Que las proyecciones partan del objetivo interno por nivel."
+  - id: II.5.2-03
+    seccion: "II.5.2 Planificación de capital"
+    familia: iape-pac
+    pagina: 7
+    cita: "se deberán estimar las fuentes y consumos de capital en el período considerado en su planificación, que no podrá ser inferior a tres años"
+    resumen: "Fuentes y consumos de capital estimados para ≥ 3 años."
+    revisar: "Tabla de fuentes y consumos por año, con horizonte ≥ 3 años."
+  - id: II.5.2-04
+    seccion: "II.5.2 Planificación de capital"
+    familia: iape-pac
+    pagina: 7
+    cita: "Con este fin se proyectarán, entre otros"
+    resumen: "Se proyectan utilidades capitalizadas, dividendos, emisiones de acciones e híbridos, y consumos por crecimiento, perfil, otros riesgos y fusiones."
+    revisar: "Que cada partida (a–e) esté proyectada."
+  - id: II.5.2-05
+    seccion: "II.5.2 Planificación de capital"
+    familia: iape-pac
+    pagina: 7
+    cita: "se informará sobre la cobertura de las exigencias regulatorias futuras conforme a la planificación de capital prevista"
+    resumen: "Cobertura de exigencias regulatorias futuras según el plan de capital."
+    revisar: "Análisis de cumplimiento regulatorio futuro."
+
+  # ---------- II.5.3 ----------
+  - id: II.5.3-01
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 7
+    cita: "cuenta el impacto del ciclo económico y de otros factores coyunturales externos sobre la fortaleza patrimonial de la entidad"
+    resumen: "El proceso considera el ciclo económico y factores externos, proporcional al perfil de riesgo."
+    revisar: "Que los escenarios incorporen variables del ciclo y factores externos."
+  - id: II.5.3-02
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 7
+    cita: "las instituciones deben examinar los recursos futuros y los requisitos de capital regulatorio en escenarios adversos"
+    resumen: "Recursos y requisitos de capital examinados en escenarios adversos."
+    revisar: "Proyección de capital disponible y requerido bajo escenario adverso."
+  - id: II.5.3-03
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 7
+    cita: "El proceso de planificación de capital debe incorporar pruebas de tensión rigurosas y que integren todos los riesgos"
+    resumen: "Pruebas de tensión rigurosas que integran todos los riesgos."
+    revisar: "Que la prueba no se limite a riesgo de crédito si hay otros riesgos materiales."
+  - id: II.5.3-04
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 7
+    cita: "Los resultados de estas pruebas deben considerarse al evaluar la adecuación del capital de la institución y para el desarrollo de planes de contingencia"
+    resumen: "Los resultados alimentan la evaluación de adecuación de capital y los planes de contingencia."
+    revisar: "Uso explícito de los resultados en ambas decisiones."
+  - id: II.5.3-05
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "estrategias a través de las cuales el banco estima que podría reaccionar a cada uno de los escenarios contemplados, indicadores de alerta temprana, protocolos para la toma de decisiones"
+    resumen: "Planes de contingencia con estrategias por escenario, alertas tempranas, protocolos y comités."
+    revisar: "Presencia de los cuatro elementos mínimos."
+  - id: II.5.3-06
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "cumplir con su objetivo interno de patrimonio efectivo bajo escenarios normales y al menos con su requerimiento mínimo regulatorio bajo un escenario de tensión"
+    resumen: "Cumplir el objetivo interno en escenario normal y al menos el mínimo regulatorio en tensión."
+    revisar: "Que las proyecciones muestren ambos cumplimientos."
+  - id: II.5.3-07
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "El horizonte del escenario de tensión debe ser similar al del proceso de planificación."
+    resumen: "Horizonte del escenario de tensión similar al de la planificación."
+    revisar: "Comparar horizontes."
+  - id: II.5.3-08
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "Contar con un procedimiento para la realización de ejercicios de tensión, que siga los principios del Anexo 2 de este Capítulo"
+    resumen: "Procedimiento de ejercicios de tensión según el Anexo 2, con roles (directorio, parámetros, PD y LGD, gestión de capital)."
+    revisar: "Procedimiento documentado y asignación de roles."
+  - id: II.5.3-09
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "Realizar ejercicios de tensión en base a los parámetros agregados que le entregue la Comisión y a sus propias estimaciones internas"
+    resumen: "Ejercicios con parámetros de la CMF y estimaciones internas; reporte a la CMF."
+    revisar: "Que se usen ambos insumos y se reporten."
+  - id: II.5.3-10
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "Plantear ejercicios de tensión consistentes y con el mismo horizonte de 3 años que las proyecciones del plan de negocios de la entidad"
+    resumen: "Ejercicios con horizonte de 3 años, consistentes con el plan de negocios."
+    revisar: "Horizonte y consistencia con el plan."
+  - id: II.5.3-11
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "Proyección de la disponibilidad de patrimonio efectivo (en sus distintos componentes)"
+    resumen: "Escenario base: patrimonio disponible por componente, con dividendos y emisiones."
+    revisar: "Proyección por componente en escenario base."
+  - id: II.5.3-12
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "los requerimientos de capital se calcularán usando el objetivo interno de patrimonio efectivo"
+    resumen: "En el escenario base los requerimientos usan el objetivo interno, y los consumos derivan del plan de negocios por línea."
+    revisar: "Que el requerimiento proyectado use el objetivo interno, no solo el mínimo legal."
+  - id: II.5.3-13
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: metodologia
+    pagina: 8
+    cita: "Las proyecciones de APR deben ser netas de provisiones, por lo cual deben tener en consideración las pérdidas esperadas."
+    resumen: "APR proyectados netos de provisiones, considerando pérdidas esperadas."
+    revisar: "Tratamiento de provisiones y pérdida esperada en los APR proyectados."
+  - id: II.5.3-14
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "Proyecciones de los índices de patrimonio efectivo sobre APR, capital básico sobre APR, y capital básico sobre activos totales."
+    resumen: "Se proyectan tres índices: PE/APR, capital básico/APR y capital básico/activos totales."
+    revisar: "Presencia de los tres índices por año."
+  - id: II.5.3-15
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "manteniendo las trayectorias de la cartera de activos y sin considerar otras medidas de mitigación"
+    resumen: "Escenario de tensión sin mitigación: mismas proyecciones, cartera sin ajustes."
+    revisar: "Que exista la versión sin mitigación."
+  - id: II.5.3-16
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 8
+    cita: "El escenario de tensión debe reflejar el impacto en el gasto de cartera y las pérdidas esperadas."
+    resumen: "El escenario de tensión refleja el impacto en gasto de cartera y pérdidas esperadas."
+    revisar: "Cuantificación del gasto de cartera estresado."
+  - id: II.5.3-17
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: metodologia
+    pagina: 8
+    cita: "sólidos fundamentos empíricos y/o de juicio experto para justificar los impactos en el riesgo de sus carteras, ya sea en términos de PD, LGD o ambas"
+    resumen: "Impactos en PD y/o LGD justificados empíricamente o con juicio experto documentado."
+    revisar: "Fundamento de los shocks de PD/LGD (modelo satélite, datos históricos o juicio documentado)."
+  - id: II.5.3-18
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 9
+    cita: "plan de capital como consecuencia de distintos tipos de acciones de mitigación del banco"
+    resumen: "Escenario de tensión con mitigación: proyecciones ajustadas por acciones del banco."
+    revisar: "Que exista la versión con mitigación y que las acciones estén descritas."
+  - id: II.5.3-19
+    seccion: "II.5.3 Pruebas de tensión"
+    familia: tension
+    pagina: 9
+    cita: "deberá proponer acciones de mitigación para superar este déficit"
+    resumen: "Ante déficit frente al objetivo interno o a los mínimos, se proponen acciones de mitigación."
+    revisar: "Que todo déficit proyectado tenga acciones asociadas."
+
+  # ---------- II.6 ----------
+  - id: II.6-01
+    seccion: "II.6 Control interno"
+    familia: gobernanza
+    pagina: 9
+    cita: "una revisión independiente de la función de gestión de capital y, cuando corresponda, la participación de auditorías internas y externas"
+    resumen: "Revisión independiente de la gestión de capital, con auditoría interna y externa cuando corresponda."
+    revisar: "Quién revisa, su independencia y sus informes."
+  - id: II.6-02
+    seccion: "II.6 Control interno"
+    familia: gobernanza
+    pagina: 9
+    cita: "La institución debe realizar revisiones periódicas del proceso de evaluación de capital"
+    resumen: "Revisiones periódicas del proceso: riesgos materiales, planes de contingencia, límites e información a gobierno."
+    revisar: "Periodicidad y cobertura de las revisiones."
+  - id: II.6-03
+    seccion: "II.6 Control interno"
+    familia: datos
+    pagina: 9
+    cita: "Integridad de los datos utilizados en el proceso de evaluación de suficiencia de capital de la institución."
+    resumen: "Revisión de la integridad de los datos del proceso."
+    revisar: "Controles de calidad e integridad de datos y su evidencia."
+  - id: II.6-04
+    seccion: "II.6 Control interno"
+    familia: metodologia
+    pagina: 9
+    cita: "Razonabilidad y validez de las variables y supuestos utilizados en el proceso de evaluación."
+    resumen: "Revisión de la razonabilidad de variables y supuestos."
+    revisar: "Supuestos explícitos y su justificación."
+  - id: II.6-05
+    seccion: "II.6 Control interno"
+    familia: tension
+    pagina: 9
+    cita: "Calidad de las metodologías utilizadas, de las pruebas de tensión y de sus supuestos e insumos."
+    resumen: "Revisión de la calidad de metodologías, pruebas de tensión, supuestos e insumos."
+    revisar: "Evidencia de validación de la metodología de tensión."
+  - id: II.6-06
+    seccion: "II.6 Control interno"
+    familia: gobernanza
+    pagina: 9
+    cita: "Existencia de segregación de funciones entre las áreas que participan en el proceso."
+    resumen: "Segregación de funciones entre áreas del proceso."
+    revisar: "Separación entre quien genera, quien mide y quien revisa."
+
+  # ---------- III ----------
+  - id: III-01
+    seccion: "III. IAPE: requisitos generales"
+    familia: gobernanza
+    pagina: 10
+    cita: "se remitirá a la CMF a más tardar el 30 de abril de cada año"
+    resumen: "El IAPE se remite a la CMF a más tardar el 30 de abril de cada año."
+    revisar: "Fecha de envío."
+  - id: III-02
+    seccion: "III. IAPE: requisitos generales"
+    familia: gobernanza
+    pagina: 10
+    cita: "deberá contar con la aprobación formal del directorio"
+    resumen: "El IAPE cuenta con aprobación formal del directorio."
+    revisar: "Fecha y referencia del acuerdo de directorio."
+  - id: III-03
+    seccion: "III. IAPE: requisitos generales"
+    familia: iape-pac
+    pagina: 10
+    cita: "el IAPE se centrará en los riesgos materiales y aspectos relevantes para cada entidad"
+    resumen: "El IAPE se centra en riesgos materiales y aspectos relevantes (proporcionalidad)."
+    revisar: "Foco del informe en lo material."
+  - id: III-04
+    seccion: "III. IAPE: requisitos generales"
+    familia: gobernanza
+    pagina: 10
+    cita: "Dicha situación deberá ser informada junto con la referencia a los documentos o publicaciones correspondientes"
+    resumen: "Las partes completadas con otros informes publicados se declaran con su referencia (salvo conclusiones y programa de actuación; ver OM-02)."
+    revisar: "Referencias explícitas a los documentos incorporados."
+  - id: III-05
+    seccion: "III. IAPE: requisitos generales"
+    familia: gobernanza
+    pagina: 10
+    cita: "La extensión del informe, excluyendo los anexos, no deberá ser superior a 70 páginas."
+    resumen: "Máximo 70 páginas sin anexos (vigencia diferida, S-02)."
+    revisar: "Conteo de páginas del cuerpo."
+  - id: III-06
+    seccion: "III. IAPE: requisitos generales"
+    familia: iape-pac
+    pagina: 10
+    cita: "El IAPE deberá incluir un cuadro resumen del proceso, siguiendo el formato definido en Anexo 3"
+    resumen: "Incluye el cuadro resumen en el formato del Anexo 3."
+    revisar: "Presencia del cuadro y apego al formato."
+  - id: III-07
+    seccion: "III. IAPE: requisitos generales"
+    familia: datos
+    pagina: 10
+    cita: "un informe de auditoría interna sobre la consistencia de las cifras contenidas"
+    resumen: "Incluye informe de auditoría interna sobre la consistencia de las cifras."
+    revisar: "Existencia del informe y su alcance."
+  - id: III-08
+    seccion: "III. IAPE: requisitos generales"
+    familia: gobernanza
+    pagina: 10
+    cita: "El IAPE deberá ser auto explicativo y proporcionar el nivel de detalle necesario para su evaluación"
+    resumen: "El IAPE es autoexplicativo y suficientemente detallado."
+    revisar: "Que el informe se entienda sin documentos externos no referenciados."
+  - id: III.1-01
+    seccion: "III.1 Resumen ejecutivo"
+    familia: iape-pac
+    pagina: 10
+    cita: "Resumen ejecutivo de las principales conclusiones del proceso de autoevaluación de capital"
+    resumen: "Resumen ejecutivo: entidad, consolidación, conclusiones, cambios significativos, unidad responsable y fecha de aprobación."
+    revisar: "Presencia de los seis contenidos."
+  - id: III.2-01
+    seccion: "III.2 Modelo de negocio"
+    familia: iape-pac
+    pagina: 10
+    cita: "Identificación y proyecciones de las principales líneas de actividad, mercados, geografías y productos relevantes para la entidad."
+    resumen: "Líneas de actividad, mercados, geografías y productos con proyecciones, más plan estratégico y cambios previstos."
+    revisar: "Presencia y detalle."
+  - id: III.3-01
+    seccion: "III.3 Perfil de riesgo inherente"
+    familia: gobernanza
+    pagina: 11
+    cita: "Justificación de la calificación de riesgos materiales y no materiales."
+    resumen: "Inventario, riesgos materiales y no materiales con su calidad y justificación."
+    revisar: "Justificación por riesgo."
+  - id: III.3-02
+    seccion: "III.3 Perfil de riesgo inherente"
+    familia: gobernanza
+    pagina: 11
+    cita: "Análisis y valoración del perfil de cada riesgo material y del riesgo global de la entidad en las siguientes categorías"
+    resumen: "Valoración por riesgo material y global en cuatro categorías: Alto, Medio-alto, Medio-bajo, Bajo."
+    revisar: "Uso de la escala y valoración global."
+  - id: III.4-01
+    seccion: "III.4 Apetito por riesgo, objetivo interno y plan de negocio"
+    familia: gobernanza
+    pagina: 11
+    cita: "Procedimientos de gobernanza en el diseño, implementación, comunicación, seguimiento y vigilancia del marco de apetito por riesgo."
+    resumen: "Gobernanza del marco de apetito, fecha de aprobación, límites por riesgo material y su control."
+    revisar: "Procedimientos, fecha y límites."
+  - id: III.4-02
+    seccion: "III.4 Apetito por riesgo, objetivo interno y plan de negocio"
+    familia: iape-pac
+    pagina: 11
+    cita: "Explicación de la correspondencia entre el marco de apetito por riesgo, los objetivos estratégicos, el plan de negocios y el plan de capital de la entidad."
+    resumen: "Correspondencia entre apetito, estrategia, plan de negocios y plan de capital."
+    revisar: "Explicación explícita y consistente con las cifras."
+  - id: III.5-01
+    seccion: "III.5 Gobierno corporativo, gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 11
+    cita: "incorporándose en un anexo el resto de la información, el que deberá ser actualizado cada 3 años"
+    resumen: "El cuerpo refleja valoraciones y cambios; el detalle va en un anexo actualizado cada 3 años o ante cambios relevantes."
+    revisar: "Fecha de actualización del anexo."
+  - id: III.5-02
+    seccion: "III.5 Gobierno corporativo, gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 11
+    cita: "Se indicarán los órganos de gobierno y sus comités, detallando su composición"
+    resumen: "Órganos de gobierno y comités: composición, funciones, reglas, facultades; cómo el directorio responde por el nivel de riesgo y su relación con el capital."
+    revisar: "Descripción organizacional completa."
+  - id: III.5-03
+    seccion: "III.5 Gobierno corporativo, gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 12
+    cita: "contendrá una autoevaluación del gobierno corporativo, acorde a las siguientes categorías"
+    resumen: "Autoevaluación del gobierno corporativo: Deficiente, Mejorable, Aceptable, Bueno."
+    revisar: "Uso de la escala y fundamento."
+  - id: III.5-04
+    seccion: "III.5 Gobierno corporativo, gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 12
+    cita: "Para cada uno de los riesgos materiales indicar"
+    resumen: "Por riesgo material: límites, organización, mandato del control de riesgos, herramientas y recuperación de deteriorados."
+    revisar: "Los cinco contenidos por riesgo material."
+  - id: III.5-05
+    seccion: "III.5 Gobierno corporativo, gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 12
+    cita: "Autoevaluación de la gestión individual y global de riesgo, en las siguientes categorías"
+    resumen: "Autoevaluación de la gestión de riesgo individual y global: Deficiente, Mejorable, Aceptable, Bueno."
+    revisar: "Escala aplicada por riesgo y global."
+  - id: III.5-06
+    seccion: "III.5 Gobierno corporativo, gestión y control de riesgos"
+    familia: gobernanza
+    pagina: 12
+    cita: "órgano responsable del cumplimiento e implementación de las medidas correctivas propuestas por la auditoría interna"
+    resumen: "Auditoría interna y cumplimiento normativo: funciones, recursos, reportes, conclusiones y valoración."
+    revisar: "Descripción de ambas funciones."
+  - id: III.6-01
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: iape-pac
+    pagina: 12
+    cita: "Capital disponible, desagregado por categoría."
+    resumen: "Capital disponible por categoría."
+    revisar: "Desagregación CET1, AT1, T2."
+  - id: III.6-02
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: metodologia
+    pagina: 13
+    cita: "Utilizar el enfoque y resultados obtenidos para la evaluación de los riesgos de crédito, mercado y operacional"
+    resumen: "Crédito, mercado y operacional: enfoque regulatorio más aspectos no considerados en él."
+    revisar: "Ajustes al enfoque regulatorio cuando corresponda."
+  - id: III.6-03
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: metodologia
+    pagina: 13
+    cita: "Explicar diferencias metodológicas en caso de utilizar distintos niveles de consolidación."
+    resumen: "Diferencias metodológicas entre niveles de consolidación explicadas; resto de riesgos con metodologías internas y Anexo 1 como referencia."
+    revisar: "Explicación de diferencias."
+  - id: III.6-04
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: metodologia
+    pagina: 13
+    cita: "Conciliar las cifras de capital interno y capital regulatorio."
+    resumen: "Agregación por suma y conciliación entre capital interno y regulatorio."
+    revisar: "Tabla de conciliación cuadrada."
+  - id: III.6-05
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: tension
+    pagina: 13
+    cita: "Resultado de las pruebas de tensión anuales realizadas por la entidad, bajo escenarios base y adverso, incluyendo la descripción de los escenarios utilizados."
+    resumen: "Resultados anuales de pruebas de tensión en escenarios base y adverso, con descripción de escenarios."
+    revisar: "Resultados y descripción de escenarios."
+  - id: III.6-06
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: tension
+    pagina: 13
+    cita: "Descripción de los ejercicios de back-testing realizados anualmente por la entidad."
+    resumen: "Back-testing anual descrito."
+    revisar: "Ejercicio de back-testing de las proyecciones o de la prueba de tensión."
+  - id: III.6-07
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: iape-pac
+    pagina: 13
+    cita: "Estimar para cada año las fuentes y consumos de capital."
+    resumen: "Necesidades futuras ≥ 3 años, con fuentes y consumos por año."
+    revisar: "Tabla anual."
+  - id: III.6-08
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: iape-pac
+    pagina: 13
+    cita: "Explicar desviaciones respecto de la planificación del año anterior."
+    resumen: "Desviaciones frente a la planificación del año anterior explicadas."
+    revisar: "Comparación real contra planificado."
+  - id: III.6-09
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: tension
+    pagina: 13
+    cita: "Explicar los planes de contingencia previstos por la entidad."
+    resumen: "Planes de contingencia explicados."
+    revisar: "Consistencia con II.5.3-05."
+  - id: III.6-10
+    seccion: "III.6 Análisis de fortaleza patrimonial"
+    familia: iape-pac
+    pagina: 13
+    cita: "calificar la situación de solvencia del banco en las siguientes categorías"
+    resumen: "Autoevaluación de fortaleza patrimonial: Muy mala, Mala, Aceptable, Buena."
+    revisar: "Calificación y coherencia con las cifras."
+  - id: III.7-01
+    seccion: "III.7 Programa de actuación futura"
+    familia: gobernanza
+    pagina: 14
+    cita: "Resumen de las principales deficiencias y debilidades detectadas."
+    resumen: "Resumen de deficiencias y, si son relevantes, programa de actuación con plazos."
+    revisar: "Programa con medidas y plazos."
+
+  # ---------- IV ----------
+  - id: IV-01
+    seccion: "IV. Revisión por la Comisión"
+    familia: gobernanza
+    pagina: 15
+    cita: "el banco deberá incluir el nivel del requerimiento adicional de capital bajo el artículo 66 quinquies, como nota relevante en sus estados financieros trimestrales"
+    resumen: "Si la CMF notifica un cargo del art. 66 quinquies, el banco lo revela en sus estados financieros trimestrales."
+    revisar: "Aplica solo si existe cargo notificado."
+
+  # ---------- Anexo 2 ----------
+  - { id: A2-01, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Tener objetivos claramente articulados y formalmente adoptados.", resumen: "Objetivos de las pruebas articulados y adoptados formalmente.", revisar: "Objetivos escritos y aprobados." }
+  - { id: A2-02, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: gobernanza, pagina: 28, cita: "Formar parte integral de la cultura general de buen gobierno y gestión de riesgos del banco.", resumen: "Integradas a la cultura de gobierno y gestión de riesgos.", revisar: "Uso en instancias de gobierno." }
+  - { id: A2-03, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Utilizarse como una herramienta de gestión de riesgos y para informar las decisiones comerciales", resumen: "Herramienta de gestión que informa decisiones comerciales, de capital y liquidez.", revisar: "Decisiones informadas por la prueba." }
+  - { id: A2-04, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: datos, pagina: 28, cita: "Estar respaldados por datos precisos y suficientemente granulares y por sistemas tecnológicos robustos.", resumen: "Datos precisos y granulares, sistemas robustos.", revisar: "Calidad y granularidad de datos de la prueba." }
+  - { id: A2-05, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: metodologia, pagina: 28, cita: "Contar con modelos y metodologías apropiadas para evaluar el impacto de los escenarios.", resumen: "Modelos apropiados para el impacto de escenarios.", revisar: "Adecuación de modelos satélite." }
+  - { id: A2-06, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Revisarse de manera periódica.", resumen: "Revisión periódica.", revisar: "Frecuencia de revisión." }
+  - { id: A2-07, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: gobernanza, pagina: 28, cita: "Comunicar la metodología y hallazgos dentro y entre las jurisdicciones donde participe el banco.", resumen: "Comunicación de metodología y hallazgos entre jurisdicciones.", revisar: "Aplica si opera en más de una jurisdicción." }
+  - { id: A2-08, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Contemplar las opiniones de toda la organización y cubrir diversas perspectivas y técnicas.", resumen: "Opiniones de toda la organización y diversidad de técnicas.", revisar: "Participación de áreas." }
+  - { id: A2-09, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: gobernanza, pagina: 28, cita: "Documentarse por escrito.", resumen: "Documentación escrita.", revisar: "Existencia de documentación." }
+  - { id: A2-10, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: datos, pagina: 28, cita: "Tener una infraestructura robusta, suficientemente flexible para adaptarse a escenarios diferentes", resumen: "Infraestructura robusta y flexible con granularidad apropiada.", revisar: "Capacidad de correr escenarios nuevos." }
+  - { id: A2-11, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Evaluarse regularmente para asegurar su efectividad.", resumen: "Evaluación regular de efectividad.", revisar: "Evidencia de evaluación." }
+  - { id: A2-12, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Ser suficientemente severos y capturar riesgos materiales y relevantes.", resumen: "Severidad suficiente; amplia gama de riesgos y negocios, incluso a nivel del holding.", revisar: "Severidad frente a la historia y cobertura de riesgos." }
+  - { id: A2-13, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Cubrir una amplia variedad de escenarios, teniendo en cuenta todo el sistema, interacciones y efectos de retroalimentación.", resumen: "Variedad de escenarios con interacciones y retroalimentación.", revisar: "Número y tipo de escenarios." }
+  - { id: A2-14, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Determinar qué escenarios podrían amenazar la viabilidad del banco", resumen: "Escenarios que amenazan la viabilidad (enfoque inverso).", revisar: "Existencia de prueba inversa o de viabilidad." }
+  - { id: A2-15, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Tomar en cuenta presiones simultáneas en los mercados de financiamiento y activos", resumen: "Presiones simultáneas de financiamiento y activos, y efecto de menor liquidez en la valoración.", revisar: "Interacción solvencia-liquidez." }
+  - { id: A2-16, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "La efectividad de las técnicas de mitigación de riesgos debe ser desafiada sistemáticamente.", resumen: "Mitigadores desafiados sistemáticamente.", revisar: "Estrés sobre garantías y coberturas." }
+  - { id: A2-17, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Cubrir explícitamente productos complejos y especializados, como las securitizaciones.", resumen: "Productos complejos y especializados cubiertos.", revisar: "Aplica si el banco los tiene." }
+  - { id: A2-18, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Considerar explícitamente riesgos residuales asociados a productos complejos y al uso de técnicas de mitigación.", resumen: "Riesgos residuales de productos complejos y mitigación.", revisar: "Tratamiento de riesgo residual." }
+  - { id: A2-19, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Capturar el riesgo reputacional.", resumen: "El riesgo reputacional se captura en las pruebas.", revisar: "Canal reputacional en los escenarios." }
+
+  # ---------- Anexo 3 ----------
+  - id: A3-01
+    seccion: "Anexo 3 · Cuadro resumen del IAPE"
+    familia: datos
+    pagina: 30
+    cita: "En caso de que el banco no cuente con una cuantificación para un riesgo inmaterial, debe informar “RI” (riesgo inmaterial)."
+    resumen: "Riesgos inmateriales sin cuantificación se informan como «RI»."
+    revisar: "Celdas de medición interna sin vacíos injustificados."
+  - id: A3-02
+    seccion: "Anexo 3 · Cuadro resumen del IAPE"
+    familia: iape-pac
+    pagina: 30
+    cita: "OI: Objetivo Interno de PE, en periodo de planificación (mayor o igual a 7 + 8 + 9 + 11)."
+    resumen: "El objetivo interno del cuadro es mayor o igual a la suma de las filas 7, 8, 9 y 11."
+    revisar: "Recalcular la desigualdad con las cifras del cuadro (prueba de coherencia interna)."
+  - id: A3-03
+    seccion: "Anexo 3 · Cuadro resumen del IAPE"
+    familia: tension
+    pagina: 30
+    cita: "En el caso en que las pruebas de tensión no deriven en acciones de mitigación, se debe completar con N/A."
+    resumen: "Fila 10.2 con N/A si no hay acciones de mitigación."
+    revisar: "Coherencia entre la fila 10.2 y la existencia de mitigación."
+  - id: A3-04
+    seccion: "Anexo 3 · Cuadro resumen del IAPE"
+    familia: datos
+    pagina: 31
+    cita: "Dicho informe deberá complementarse con un archivo Excel, que contenga todas las cifras asociadas al anexo."
+    resumen: "Archivo Excel con todas las cifras del anexo."
+    revisar: "Que las cifras del Excel coincidan con el informe."
+  - id: A3-05
+    seccion: "Anexo 3 · Cuadro resumen del IAPE"
+    familia: iape-pac
+    pagina: 31
+    cita: "RESUMEN PLANIFICACION DEL CAPITAL"
+    resumen: "Resumen de planificación: ordinaria, tensión sin y con mitigación, y fuentes alternativas, para T+1 a T+3."
+    revisar: "Las cuatro tablas completas para los tres años."
+  - id: A3-06
+    seccion: "Anexo 3 · Cuadro resumen del IAPE"
+    familia: datos
+    pagina: 29
+    cita: "Datos en miles de pesos a menos que explícitamente se indique lo contrario"
+    resumen: "Cuadro resumen en miles de pesos con columnas porcentaje, monto, requerimiento legal y medición interna."
+    revisar: "Unidades y columnas del formato."

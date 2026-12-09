@@ -6,7 +6,8 @@
   "scripts": {
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "fixture": "tsx packages/ingesta/scripts/generar-fixture-ingesta.ts"
+    "fixture": "tsx packages/ingesta/scripts/generar-fixture-ingesta.ts",
+    "marco": "tsx packages/marco/scripts/informe-marco.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
@@ -20,6 +21,7 @@
     "@vf/core": "workspace:*",
     "@vf/db": "workspace:*",
     "@vf/ingesta": "workspace:*",
+    "@vf/marco": "workspace:*",
     "@vf/verificador": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "fastify": "^5.12.8",

@@ -64,6 +64,9 @@ Riesgo: varios especialistas = más costo y criterios dispares. Se mide con A/B 
 ## 5. Verificación de citas (`packages/verificador`)
 Entrada `(página, cita)` contra el texto extraído. Normalización igual en ambos lados: NFKC por carácter (ligaduras), comillas y guiones tipográficos, guion blando, espacios (NBSP, tab, salto) colapsados, marcas combinantes compuestas, guion de fin de línea en dos variantes (unir / conservar). Mayúsculas y cifras sin cambios. Los extremos de la cita no pueden cortar palabras ni cifras («10%» no calza dentro de «110%»). Largo mínimo 15 caracteres. Resultado `exacta | normalizada | fallida` con motivo (`no_encontrada`, `pagina_incorrecta`, `cita_muy_corta`, `pagina_inexistente`), páginas donde sí aparece (informativo, nunca aprueba) y rango en el texto original → cajas para el resaltado.
 
+## 5b. Marco de referencia (`packages/marco`)
+`dominios/<id>/requisitos.yaml` contiene cobertura por sección (con páginas y razón si es «no exigible»), supuestos, observaciones sobre la propia norma y requisitos (ID, sección, familia, página, cita literal, resumen, qué revisar). `auditarMarco` verifica por código: citas, observaciones, IDs únicos, familias del dominio, rango de páginas por sección y cobertura de todas las páginas. `pnpm marco` genera la vista de revisión humana con muestra estratificada.
+
 ## 6. Modelo de datos (`packages/db/src/esquema.ts`)
 documento (rol marco/revisado, sha256) · pagina (texto + fragmentos con cajas) · encargo (dominio, marco, documento) · requisito (familia, evidencia en el marco) · evidencia (verificada, método, motivo, cajas) · veredicto (+ veredicto_evidencia) · hallazgo (+ hallazgo_evidencia, aprobado_por/en) · supuesto · prueba_plan · corrida (agente, modelo, hash de entrada, salida).
 IDs de ingesta estables: derivados del sha256 del archivo + página + orden.
@@ -79,4 +82,5 @@ El texto de los documentos viaja al modelo cuando trabajan los agentes. Desarrol
 - Índice de secciones por heurística: en el RAN 21-13 detecta capítulos I–V, numerales y anexos, pero títulos de 2 líneas quedan truncados y algunos ítems numerados de listas entran como secciones. El agente de marco de referencia valida la estructura.
 - Detección de tablas: pendiente (pdf.js no entrega tablas); se aborda en la fase de coherencia interna.
 - Word: se citará la paginación de su conversión a PDF (LibreOffice), registrada.
+- El RAN 21-13 entregado tiene 3 inconsistencias internas documentadas (OM-01 a OM-03 en requisitos.yaml).
 - Vigencia del RAN 21-13 entregado: no verificada contra el sitio de la CMF (sin acceso desde el entorno).

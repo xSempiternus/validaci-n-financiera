@@ -32,6 +32,7 @@ packages/core/       esquemas zod + cargador de dominios
 packages/db/         SQLite + Drizzle (esquema, migraciones)
 packages/verificador/ verificación de citas (determinista)
 packages/ingesta/    pdf.js → páginas, fragmentos con cajas, secciones; fixtures ficticios
+packages/marco/      requisitos del marco: carga, auditoría por código, informe de revisión
 dominios/<id>/       dominio.yaml, especialistas/, escala, plantillas   (_plantilla para crear nuevos)
 data/normas/         marcos públicos versionados (sha256)    data/fixtures/   data/clientes/ (ignorado)
 workers/             Python aislado para réplica cuantitativa (fase posterior)
@@ -39,7 +40,7 @@ docs/arquitectura.html  diagrama + monitor simulado
 ```
 
 ## Comandos
-`pnpm test` (vitest) · `pnpm typecheck` · `pnpm fixture` (regenera fixtures de ingesta) · `npx drizzle-kit generate` (migraciones) · `pnpm --filter @vf/api dev`.
+`pnpm test` (vitest) · `pnpm typecheck` · `pnpm fixture` (regenera fixtures de ingesta) · `pnpm marco dominios/<id>` (audita requisitos y genera docs/requisitos-<id>.md) · `npx drizzle-kit generate` (migraciones) · `pnpm --filter @vf/api dev`.
 
 ## Convenciones
 TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). Commits por etapa, en español. Cada llamada a agente se registra en `corrida`.
@@ -50,6 +51,8 @@ TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). C
 - [x] Fase 0: monorepo, esquemas, dominios, BD, API mínima, RAN 21-13 versionado (sha256 bfaf6fc6…; circulares 2.270/2020 y 2.365/2025; vigencia por confirmar).
 - [x] Fase 1 (PDF): ingesta con IDs estables, cajas y secciones. Word/Excel pendientes. Tablas → fase 9.
 - [x] Fase 2: verificador (20/20 legítimos, 0/32 adversariales aceptados).
-- [ ] Fase 3: marco de referencia (RAN → requisitos) — siguiente.
-- [ ] Fases 4–9.
+- [x] Fase 3: 137 requisitos del RAN 21-13 (`dominios/cmf-ran-21-13/requisitos.yaml`), 100% citas verificadas, cobertura 31/31 páginas. Pendiente: revisión de la muestra de 20 por el usuario y confirmar S-01.
+- [ ] Fase 4: fixture ficticio con defectos sembrados — siguiente.
+- Nota: sin API key en el entorno, la fase 3 la ejecutó Claude Code como agente marco-referencia; el runner del Agent SDK queda para cuando haya key.
+- [ ] Fases 5–9.
 Pendiente del usuario: escala de severidad, plantilla Word, plantilla del plan de pruebas.
