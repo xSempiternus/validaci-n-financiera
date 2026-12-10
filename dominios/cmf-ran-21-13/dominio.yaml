@@ -1,6 +1,6 @@
 # Paquete de dominio piloto. Lo que no está confirmado queda en null: no completar de memoria.
 id: cmf-ran-21-13
-nombre: "CMF · RAN capítulo 21-13: Evaluación de la suficiencia de patrimonio efectivo de los bancos (contexto: riesgo de crédito)"
+nombre: "CMF · RAN capítulo 21-13: Evaluación de la suficiencia de patrimonio efectivo de los bancos (contexto: riesgo financiero)"
 marco:
   tipo: norma
   emisor: CMF
@@ -10,12 +10,25 @@ marco:
   # Vigencia contra el sitio CMF: por confirmar (sin acceso a cmfchile.cl desde el entorno).
   version: "Circular N°2.365 / 08.07.2025 (más reciente en el archivo)"
   sha256: bfaf6fc61b25ba80b77abf9c258d15bc1650489f195d67d8bb2d5d1361e5c121
+# Riesgos que nombra el propio RAN 21-13 (fuente = página del PDF). Liquidez y riesgo de modelo no están en este marco.
+riesgos:
+  - { id: credito, fuente: "p. 6 (II.5.1)" }
+  - { id: mercado, fuente: "p. 6 (II.5.1)" }
+  - { id: operacional, fuente: "p. 6 (II.5.1)" }
+  - { id: concentracion, fuente: "p. 6 (II.5.1)" }
+  - { id: tasa-libro-banca, fuente: "p. 6 (II.5.1) y Anexo 1" }
+  - { id: estrategico-negocio, fuente: "p. 6 (II.5.1) y p. 30 (Anexo 3, 4.6 y 4.8)" }
+  - { id: reputacional, fuente: "p. 6 (II.5.1) y p. 30 (Anexo 3, 4.7)" }
+  - { id: tecnologico-ciber, fuente: "p. 30 (Anexo 3, 4.8)" }
+  - { id: climatico-ambiental, fuente: "p. 30 (Anexo 3, 4.8)" }
+  - { id: cumplimiento, fuente: "p. 12 (III.5.3)" }
 especialistas:
   - { id: iape-pac, nombre: "IAPE y objetivo de capital (PAC)", prompt: especialistas/iape-pac.md }
   - { id: tension, nombre: "Pruebas de tensión y escenarios", prompt: especialistas/tension.md }
   - { id: metodologia, nombre: "Metodología y modelos", prompt: especialistas/metodologia.md }
   - { id: datos, nombre: "Calidad de datos", prompt: especialistas/datos.md }
   - { id: gobernanza, nombre: "Gobernanza, riesgos materiales y documentación", prompt: especialistas/gobernanza.md }
+  - { id: mercado, nombre: "Riesgo de mercado y tasa en el libro de banca (RMLB)", prompt: especialistas/mercado.md }
 escala_severidad: null   # la entrega el usuario; sin escala, severidad = «pendiente»
 plantilla_plan: null
 plantilla_informe: null

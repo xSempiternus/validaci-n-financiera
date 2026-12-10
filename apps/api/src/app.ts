@@ -1,5 +1,5 @@
 import Fastify from "fastify";
-import { cargarDominio } from "@vf/core";
+import { cargarDominio, coberturaRiesgos } from "@vf/core";
 import { readdirSync, existsSync } from "node:fs";
 import { join } from "node:path";
 
@@ -12,7 +12,7 @@ export function crearApp(dirDominios = "dominios") {
       .filter((d) => !d.startsWith("_") && existsSync(join(dirDominios, d, "dominio.yaml")))
       .map((d) => {
         const x = cargarDominio(join(dirDominios, d));
-        return { id: x.id, nombre: x.nombre, especialistas: x.especialistas.length, escala: x.escala ? "cargada" : "pendiente", marco: x.marco };
+        return { id: x.id, nombre: x.nombre, especialistas: x.especialistas.length, escala: x.escala ? "cargada" : "pendiente", marco: x.marco, riesgos: coberturaRiesgos(x.riesgos.map((r) => r.id)) };
       }),
   );
   return app;

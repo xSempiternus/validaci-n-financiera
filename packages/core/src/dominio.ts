@@ -2,6 +2,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { parse } from "yaml";
 import { z } from "zod";
+import { RIESGOS } from "./taxonomia.js";
 
 const Escala = z.object({ niveles: z.array(z.object({ nombre: z.string().min(1), definicion: z.string().min(1) })).min(1) });
 
@@ -16,6 +17,8 @@ export const Dominio = z.object({
     version: z.string().nullable(),
     sha256: z.string().length(64).nullable(),
   }),
+  /** Riesgos de la taxonomía del núcleo que cubre el marco (con su fuente en el marco). */
+  riesgos: z.array(z.object({ id: z.enum(RIESGOS), fuente: z.string().min(1) })).default([]),
   especialistas: z.array(z.object({ id: z.string().min(1), nombre: z.string().min(1), prompt: z.string().min(1) })),
   escala_severidad: z.string().nullable(),
   plantilla_plan: z.string().nullable(),

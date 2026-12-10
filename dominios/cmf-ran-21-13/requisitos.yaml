@@ -1,7 +1,7 @@
 # Requisitos del RAN capítulo 21-13 (PDF data/normas/ran-21-13.pdf, sha256 bfaf6fc6…).
 # Extraídos por el agente marco-referencia (opus). Cada `cita` es texto literal de la `pagina` indicada
 # y se verifica por código (packages/marco). `resumen` y `revisar` son redacción del agente.
-# Familias: iape-pac · tension · metodologia · datos · gobernanza.
+# Familias: iape-pac · tension · metodologia · datos · gobernanza · mercado.
 
 cobertura:
   - { seccion: "I. Objetivo interno de patrimonio efectivo", paginas: [1, 2], estado: cubierta }
@@ -28,19 +28,12 @@ cobertura:
       nota: "La sección describe facultades de la CMF; solo el deber del banco de informar el cargo del art. 66 quinquies es exigible al banco." }
   - { seccion: "V. Disposiciones transitorias", paginas: [15, 15], estado: no exigible,
       razon: "No impone obligaciones de contenido: fija fechas de entrada en vigor. Se usa para marcar requisitos con vigencia diferida (ver supuesto S-02)." }
-  - { seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", paginas: [16, 27], estado: no exigible,
-      razon: "Metodología estándar de RMLB, fuera del alcance del dominio piloto (riesgo de crédito). La obligación de medir RMLB queda cubierta en II.5.1 y III.6. Ver supuesto S-01." }
+  - { seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", paginas: [16, 27], estado: cubierta,
+      nota: "Incluido por decisión del usuario (2026-12-10): el foco es riesgo financiero en general." }
   - { seccion: "Anexo 2 · Principios de pruebas de tensión", paginas: [28, 28], estado: cubierta }
   - { seccion: "Anexo 3 · Cuadro resumen del IAPE", paginas: [29, 31], estado: cubierta }
 
 supuestos:
-  - id: S-01
-    etapa: marco de referencia
-    queFalta: "Definición del alcance del encargo respecto del Anexo 1 (RMLB)."
-    supuestoUsado: "El dominio piloto es riesgo de crédito; el Anexo 1 no genera requisitos propios."
-    porQue: "El usuario definió el contexto como riesgo de crédito; el Anexo 1 es la metodología estándar de riesgo de tasa del libro de banca."
-    alternativa: "Incluir el Anexo 1 como familia adicional (riesgo de mercado) con sus requisitos de cálculo."
-    efecto: "12 páginas (16 a 27) quedan sin requisitos propios; confirmar con el usuario."
   - id: S-02
     etapa: marco de referencia
     queFalta: "Fecha de corte del IAPE revisado en cada encargo."
@@ -65,6 +58,27 @@ observacionesMarco:
     cita: "El IAPE es responsabilidad de cada banco, por lo que debe decidir respecto de la extensión y profundidad del análisis"
     observacion: "El párrafo comienza al final de la hoja 2 y se repite completo en la hoja 3 del PDF entregado (duplicación de texto en la hoja)."
     contraste: { pagina: 2, cita: "El IAPE es responsabilidad de cada banco, por lo que debe decidir" }
+
+  - id: OM-04
+    pagina: 17
+    cita: "tal como se establece en el numeral 3 de este Anexo"
+    observacion: "Remite al numeral 3 del Anexo 1 para las curvas de los 6 escenarios, pero las curvas están en el numeral 5 (p. 23); también remite al numeral 4 para las pérdidas de valor económico, que están en el numeral 6."
+    contraste: { pagina: 23, cita: "5. Curvas de tasas de interés" }
+  - id: OM-05
+    pagina: 23
+    cita: "En el numeral 3.1 se determinan las perturbaciones por moneda"
+    observacion: "Las perturbaciones están en el numeral 5.1 y el mecanismo de curvas en el 5.2; la p. 24 repite la referencia al «numeral 3.1»."
+    contraste: { pagina: 23, cita: "5.1 Determinación de perturbaciones" }
+  - id: OM-06
+    pagina: 22
+    cita: "se determinan de acuerdo con la siguiente tabla"
+    observacion: "La tabla de escalares para retiro anticipado (μ) lleva por encabezado el símbolo γ, que es el de prepago (p. 21); además el cociente aparece como TDRR y como TDDR en la misma hoja."
+    contraste: { pagina: 21, cita: "refleja que los prepagos suelen ser mayores durante los periodos de caídas de las tasas de interés" }
+  - id: OM-07
+    pagina: 21
+    cita: "Tratamiento de los depósitos y otras captaciones a plazo sujetos a riesgo de retiro anticipado"
+    observacion: "Este tratamiento (IV) aparece numerado como «3.» dentro del numeral 2.3, en vez de 2.3.4; desde ahí la numeración del Anexo 1 queda desplazada (4, 5, 6)."
+    contraste: { pagina: 21, cita: "2.3.3 Tratamiento de los préstamos a tasa fija sujetos a riesgo de" }
 
 requisitos:
   # ---------- I. Objetivo interno ----------
@@ -878,6 +892,39 @@ requisitos:
     cita: "el banco deberá incluir el nivel del requerimiento adicional de capital bajo el artículo 66 quinquies, como nota relevante en sus estados financieros trimestrales"
     resumen: "Si la CMF notifica un cargo del art. 66 quinquies, el banco lo revela en sus estados financieros trimestrales."
     revisar: "Aplica solo si existe cargo notificado."
+
+  # ---------- Anexo 1 · RMLB ----------
+  - { id: A1-01, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 16, cita: "La medición de la exposición a los RMLB, bajo metodología estándar, deberá considerar tanto el impacto sobre la capacidad de generación de intereses y reajustes netos de corto plazo", resumen: "Medir RMLB con dos métricas: impacto en margen de intereses y reajustes de corto plazo (ΔNII) y en valor económico (ΔEVE).", revisar: "Que se calculen ambas métricas." }
+  - { id: A1-02, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 16, cita: "se considera un Balance Estático (run-off), es decir, que no se sustituyen las distintas partidas por otras nuevas o nuevos negocios", resumen: "ΔEVE con balance estático (run-off); ΔNII con balance constante (partidas que vencen se renuevan).", revisar: "Supuesto de balance de cada métrica." }
+  - { id: A1-03, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 16, cita: "hasta un año, de acuerdo con la definición establecida en el numeral 2 de este Anexo, de activos, pasivos y partidas fuera de balance que sean sensibles a las tasas de interés, además de los reajustes", resumen: "ΔNII usa flujos a repricing hasta un año de activos, pasivos y fuera de balance sensibles a tasa, más reajustes.", revisar: "Alcance de partidas y horizonte de 1 año." }
+  - { id: A1-04, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 17, cita: "Este análisis se realiza por moneda significativa, entendiendo esto último como aquellas monedas que representan más del 5% de los activos o pasivos del libro de banca.", resumen: "Análisis por moneda significativa (> 5% de activos o pasivos del libro de banca); moneda local reajustable tratada como UR.", revisar: "Determinación de monedas significativas." }
+  - { id: A1-05, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: gobernanza, pagina: 17, cita: "El Directorio del banco debe establecer anualmente el límite a la medida", resumen: "El directorio fija anualmente límites a ΔNII (% del margen neto) y ΔEVE (% del capital nivel 1).", revisar: "Límites vigentes, base de cálculo y fecha de aprobación." }
+  - { id: A1-06, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 17, cita: "Ambas métricas deberán medirse a nivel de consolidación local, considerando la respectiva jurisdicción.", resumen: "ΔNII y ΔEVE a nivel de consolidación local.", revisar: "Nivel de consolidación de las métricas." }
+  - { id: A1-07, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: iape-pac, pagina: 17, cita: "debe ser proporcional tanto al nivel de riesgo asumido en el presente como a su apetito al riesgo", resumen: "Capital asignado a RMLB dentro del objetivo interno, proporcional al riesgo actual y al apetito; puede usar métricas propias y/o las del Anexo.", revisar: "Cifra de capital por RMLB y su vínculo con el apetito." }
+  - { id: A1-08, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 17, cita: "reajustes acumulado de los últimos 12 meses es superior a 18%", resumen: "Criterio de banco priorizado: ΔNII > 5% del capital nivel 1, ΔEVE > 15% del capital nivel 1 o ΔNII / margen 12 meses > 18%.", revisar: "Que el documento calcule los tres indicadores frente a esos umbrales (criterio supervisor)." }
+  - { id: A1-09, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: metodologia, pagina: 18, cita: "los modelos utilizados para los efectos señalados no requerirán aprobación supervisora", resumen: "Modelos internos de RMLB sin aprobación previa, pero examinados en el IAPE y en evaluaciones de gestión.", revisar: "Documentación y validación de modelos internos de RMLB." }
+  - { id: A1-10, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 18, cita: "No se deben considerar flujos asociados a activos que se deducen del CET1", resumen: "Excluir flujos de activos deducidos del CET1, activos fijos y acciones de filiales en el libro de banca, y del propio CET1.", revisar: "Exclusiones aplicadas." }
+  - { id: A1-11, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 18, cita: "partidas en el libro de banca que no generen un impacto en el margen neto de interés y reajuste", resumen: "ΔNII excluye partidas sin impacto en margen (efectivo, divisas pendientes, etc.).", revisar: "Partidas excluidas de ΔNII." }
+  - { id: A1-12, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 19, cita: "Todos los flujos sensibles a las tasas de interés deben ser asignados en una escala de 19 bandas temporales", resumen: "Flujos asignados a 19 bandas temporales según fecha de repricing, con los puntos medios de la tabla.", revisar: "Bandas y puntos medios usados (tabla p. 19)." }
+  - { id: A1-13, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 19, cita: "Los tratamientos III y IV deben sólo aplicarse a clientes minoristas", resumen: "Prepago y retiro anticipado (III y IV) solo para minoristas; para mayoristas van como opción (tratamiento V).", revisar: "Segmentación minorista/mayorista por tratamiento." }
+  - { id: A1-14, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 20, cita: "Los depósitos y otras obligaciones a la vista (NMD, por sus siglas en inglés) deben categorizarse en mayoristas y minoristas", resumen: "Depósitos a la vista categorizados en mayoristas y minoristas, con o sin relación operacional.", revisar: "Categorías usadas." }
+  - { id: A1-15, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: datos, pagina: 20, cita: "considerando datos acerca de la variación de los importes observados en al menos los últimos 5 años", resumen: "Parte estable de los depósitos a la vista estimada con al menos 5 años de datos.", revisar: "Largo y calidad de la serie usada." }
+  - { id: A1-16, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 20, cita: "los depósitos no estables se deben asociar a la banda temporal más corta", resumen: "Depósitos no estables en la banda más corta; estables con vencimiento estimado por un proceso adecuado.", revisar: "Asignación de estables y no estables." }
+  - { id: A1-17, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 20, cita: "el banco debe cumplir con los siguientes límites para cada categoría de depósitos", resumen: "Límites a la proporción estable y a su vencimiento medio por categoría (tabla p. 20: minorista con relación 90% y 5 años; sin relación 70% y 4,5; mayorista 50% y 4).", revisar: "Recalcular contra la tabla de la norma (coherencia numérica)." }
+  - { id: A1-18, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 20, cita: "se deberá asignar la totalidad del saldo en la categoría sin relación operacional", resumen: "Sin distinción de relación operacional, todo el saldo minorista va a «sin relación operacional».", revisar: "Tratamiento por defecto." }
+  - { id: A1-19, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 21, cita: "el banco debe determinar la tasa de prepago condicional de referencia", resumen: "Tasa de prepago condicional por cartera homogénea y moneda, escalada por los parámetros de cada escenario.", revisar: "Carteras, CPR de referencia y escalares (tabla p. 21)." }
+  - { id: A1-20, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 22, cita: "El banco debe determinar el cociente de referencia para el retiro anticipado de depósitos y otras captaciones a plazo", resumen: "Cociente de retiro anticipado por cartera y moneda, escalado por escenario; los retiros previstos van a la primera banda.", revisar: "Cociente y escalares (tabla p. 22; ver OM-06)." }
+  - { id: A1-21, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 23, cita: "Un aumento relativo de la volatilidad implícita del 25%.", resumen: "Opciones sobre tasas valoradas en cada escenario con +25% relativo de volatilidad implícita.", revisar: "Supuesto de volatilidad en la valoración de opciones." }
+  - { id: A1-22, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 23, cita: "el banco debe calcular la curva de tasas de interés para los seis escenarios de perturbación", resumen: "Curva libre de riesgo (criterios del Capítulo 7-12) y curvas para los seis escenarios.", revisar: "Fuente de la curva y construcción de escenarios." }
+  - { id: A1-23, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 23, cita: "el banco deberá deducir los flujos de efectivo nocional a repricing asociados a márgenes de intermediación", resumen: "Sin spread sustentado sobre la curva, se deducen los flujos de márgenes de intermediación.", revisar: "Tratamiento del spread y su sustento." }
+  - { id: A1-24, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 23, cita: "La magnitud específica de las perturbaciones se muestra en la siguiente tabla", resumen: "Perturbaciones por canasta y moneda según la tabla de la p. 24 (paralelo, corto, largo).", revisar: "Recalcular con los valores de la tabla de la norma." }
+  - { id: A1-25, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 24, cita: "Para cada moneda c, el banco debe determinar una curva de tasas libres de riesgo, en composición continua", resumen: "Curva en composición continua por moneda, ajustada en los seis escenarios con las fórmulas de la norma.", revisar: "Convención de composición y fórmulas de ajuste." }
+  - { id: A1-26, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 25, cita: "el banco deberá aplicar un piso mínimo sobre las tasas post perturbaciones de -2% para las asociadas a moneda UR, y de 0% para el resto de las tasas", resumen: "Pisos post perturbación: -2% para UR y 0% para el resto (o la tasa previa si es menor).", revisar: "Aplicación de pisos." }
+  - { id: A1-27, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 25, cita: "Dentro de cada banda temporal se compensan las posiciones activas y pasivas asignadas", resumen: "Compensación de activos y pasivos dentro de cada banda en una posición neta al punto medio.", revisar: "Neteo por banda." }
+  - { id: A1-28, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 26, cita: "se considera un único shock de 300pb paralelo y se tiene en cuenta una compensación entre las exposiciones en monedas CLP y CLF de 50%", resumen: "ΔNII CLP+CLF: shock paralelo único de 300 pb y compensación de 50% entre signos opuestos.", revisar: "Recalcular la compensación." }
+  - { id: A1-29, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 26, cita: "La fórmula incluye también los posibles desajustes en la posición neta (activa o pasiva) en moneda UR", resumen: "ΔNII incluye un cargo de 2,5% sobre la posición neta en UR.", revisar: "Cálculo de la posición neta UR." }
+  - { id: A1-30, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 26, cita: "efectuar una compensación del 50% entre las exposiciones en monedas CLP y CLF", resumen: "ΔEVE CLP+CLF con compensación de 50% entre signos opuestos.", revisar: "Recalcular la compensación." }
+  - { id: A1-31, seccion: "Anexo 1 · Riesgo de mercado en el libro de banca (RMLB)", familia: mercado, pagina: 27, cita: "Por último, las pérdidas del valor económico", resumen: "ΔEVE final: máximo sobre los seis escenarios de la suma de pérdidas positivas por moneda más el agregado CLP+CLF.", revisar: "Reproducir el ΔEVE reportado." }
 
   # ---------- Anexo 2 ----------
   - { id: A2-01, seccion: "Anexo 2 · Principios de pruebas de tensión", familia: tension, pagina: 28, cita: "Tener objetivos claramente articulados y formalmente adoptados.", resumen: "Objetivos de las pruebas articulados y adoptados formalmente.", revisar: "Objetivos escritos y aprobados." }
