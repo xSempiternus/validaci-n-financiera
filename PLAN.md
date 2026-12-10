@@ -21,10 +21,10 @@ Cada fase cierra con: tests en verde, commit, actualización de `CLAUDE.md` (est
 - Fase 2: 20/20 casos legítimos aceptados; 0/32 adversariales aceptados.
 - Fase 1: fixture 4/4 páginas, 100% de líneas en su página, IDs idénticos en 2 corridas, PDF sin texto rechazado; RAN real: 31/31 páginas con texto, 3/3 citas reales verificadas, cifra alterada rechazada, capítulos I–V y anexos 1–3 detectados.
 
-- Fase 3: 137 requisitos, 137/137 citas verificadas contra el PDF, 31/31 páginas cubiertas (Anexo 1 «no exigible» con razón, supuesto S-01), 5/5 familias con requisitos; el auditor detecta 8/8 tipos de error sembrados. Revisión: `docs/requisitos-cmf-ran-21-13.md`.
+- Fase 3: 168 requisitos (Anexo 1 incluido), 168/168 citas verificadas contra el PDF, 31/31 páginas cubiertas, 6/6 familias con requisitos, 7 inconsistencias de la norma verificadas; el auditor detecta 8/8 tipos de error sembrados. Revisión: `docs/requisitos-cmf-ran-21-13.md`.
 
 ## Pendiente del usuario
-0. **Revisar la muestra de 20 requisitos** (fase 3) y confirmar S-01 (Anexo 1 fuera de alcance).
+0. **Revisar la muestra de 20 requisitos** (fase 3).
 1. **Escala de severidad** (`dominios/cmf-ran-21-13/escala_severidad.yaml`) — antes de fase 6.
 2. **Plantilla Word** del informe — antes de fase 7.
 3. **Plantilla del plan de pruebas** — o aprobar un borrador propuesto.

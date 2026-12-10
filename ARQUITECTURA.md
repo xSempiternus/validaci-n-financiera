@@ -7,7 +7,9 @@ El «experto» no vive en el modelo: lo aporta el **marco de referencia** del do
 - **Núcleo** (no cambia entre proyectos): ingesta, documento vs marco, documento vs documento, verificación de citas por código, hallazgos, supuestos, aprobación humana y entregables.
 - **Paquete de dominio** (`dominios/<id>/`): marco de referencia (norma, estándar, política o criterios), especialistas, escala de severidad, plantilla del plan y del informe.
 Analogía: el núcleo son las ecuaciones de movimiento; cada dominio aporta condiciones de borde y parámetros. Cambiar de dominio no reescribe la dinámica.
-Piloto: `dominios/cmf-ran-21-13` (riesgo de crédito). Candidato siguiente: validación de software (formato Fidelya).
+Piloto: `dominios/cmf-ran-21-13` (riesgo financiero).
+
+**Taxonomía de riesgos** (`packages/core/src/taxonomia.ts`): crédito, concentración, mercado, tasa en libro de banca, liquidez (financieros); operacional, tecnológico/ciber, modelo, estratégico/negocio, reputacional, cumplimiento, climático (no financieros con impacto en capital). Cada dominio declara qué riesgos cubre su marco, con la página que lo respalda; el resto aparece como «sin marco» (el RAN 21-13 no cubre liquidez ni riesgo de modelo). Candidato siguiente: validación de software (formato Fidelya).
 
 ## 2. Vista general
 
@@ -82,5 +84,5 @@ El texto de los documentos viaja al modelo cuando trabajan los agentes. Desarrol
 - Índice de secciones por heurística: en el RAN 21-13 detecta capítulos I–V, numerales y anexos, pero títulos de 2 líneas quedan truncados y algunos ítems numerados de listas entran como secciones. El agente de marco de referencia valida la estructura.
 - Detección de tablas: pendiente (pdf.js no entrega tablas); se aborda en la fase de coherencia interna.
 - Word: se citará la paginación de su conversión a PDF (LibreOffice), registrada.
-- El RAN 21-13 entregado tiene 3 inconsistencias internas documentadas (OM-01 a OM-03 en requisitos.yaml).
+- El RAN 21-13 entregado tiene 7 inconsistencias internas documentadas (OM-01 a OM-07 en requisitos.yaml).
 - Vigencia del RAN 21-13 entregado: no verificada contra el sitio de la CMF (sin acceso desde el entorno).

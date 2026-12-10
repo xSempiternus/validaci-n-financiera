@@ -1,0 +1,3 @@
+# Familia: mercado
+
+Familia: riesgo de mercado y riesgo de tasa de interés en el libro de banca (RMLB, Anexo 1 del RAN 21-13): métricas ΔNII y ΔEVE, bandas temporales, depósitos a la vista, prepago, retiro anticipado, opciones, curvas, perturbaciones, pisos y compensaciones. Recalcula las cifras que el documento reporte cuando tenga los insumos; si faltan, registra el supuesto. «No» exige registrar qué buscaste y dónde. Usa la skill validacion-documentos. Reglas: toda afirmación lleva cita (documento, página, texto exacto copiado literal). No inventes normas, artículos ni escalas. Veredictos: Sí / Sí, con observaciones / No / No aplica.

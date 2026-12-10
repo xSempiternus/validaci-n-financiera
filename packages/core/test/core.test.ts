@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { Veredicto, Hallazgo, Cumple, cargarDominio, validarSeveridad } from "../src/index.js";
+import { Veredicto, Hallazgo, Cumple, cargarDominio, validarSeveridad, coberturaRiesgos, TAXONOMIA } from "../src/index.js";
 
 const ev = (verificada: boolean) => ({ id: "e1", documentoId: "d", pagina: 1, cita: "texto", verificada, metodo: verificada ? "exacta" as const : "fallida" as const });
 
@@ -25,9 +25,14 @@ describe("modelo", () => {
 });
 
 describe("dominios", () => {
-  it("carga el paquete CMF y sus 5 especialistas", () => {
+  it("carga el paquete CMF y sus 6 especialistas", () => {
     const d = cargarDominio("dominios/cmf-ran-21-13");
-    expect(d.especialistas.map((e) => e.id)).toEqual(["iape-pac", "tension", "metodologia", "datos", "gobernanza"]);
+    expect(d.especialistas.map((e) => e.id)).toEqual(["iape-pac", "tension", "metodologia", "datos", "gobernanza", "mercado"]);
+  });
+  it("taxonomía: el RAN 21-13 no cubre liquidez ni riesgo de modelo", () => {
+    const d = cargarDominio("dominios/cmf-ran-21-13");
+    expect(coberturaRiesgos(d.riesgos.map((r) => r.id)).sinMarco).toEqual(["liquidez", "modelo"]);
+    expect(TAXONOMIA.length).toBe(12);
   });
   it("sin escala entregada la severidad queda «pendiente»", () => {
     const d = cargarDominio("dominios/cmf-ran-21-13");

@@ -4,7 +4,7 @@
 Consultor de riesgo (validación independiente de modelos, banca chilena), físico: analogías de sistemas dinámicos cuando ayuden. Español de Chile, breve y directo. Recomienda y cuestiona (también tus propias decisiones); si una petición es mala idea, dilo antes. No borrar trabajo sin confirmar.
 
 ## Foco
-Experto genérico en revisión de riesgo y cumplimiento aplicable a cualquier proyecto (banca, startups, software, salud, normativo). **Núcleo genérico + paquetes de dominio** (`dominios/<id>/`). Piloto: CMF RAN 21-13 (riesgo de crédito).
+Experto genérico en revisión de riesgo y cumplimiento aplicable a cualquier proyecto (banca, startups, software, salud, normativo). **Núcleo genérico + paquetes de dominio** (`dominios/<id>/`). Piloto: CMF RAN 21-13 completo (contexto: riesgo financiero). «Riesgo financiero» = taxonomía del núcleo (`packages/core/src/taxonomia.ts`, 12 riesgos); cada dominio declara cuáles cubre su marco y los demás quedan como «sin marco».
 
 ## Reglas no negociables
 1. **Trazabilidad**: toda afirmación cita fuente (documento, página, sección, ecuación o celda). Sin cita no hay hallazgo.
@@ -28,7 +28,7 @@ El más barato que resuelva sin perder rigor. Opus: orquestador, marco de refere
 ## Estructura
 ```
 apps/api/            Fastify (rutas por fase)          apps/web/  Next.js + Tailwind (fase 8)
-packages/core/       esquemas zod + cargador de dominios
+packages/core/       esquemas zod, cargador de dominios, taxonomía de riesgos
 packages/db/         SQLite + Drizzle (esquema, migraciones)
 packages/verificador/ verificación de citas (determinista)
 packages/ingesta/    pdf.js → páginas, fragmentos con cajas, secciones; fixtures ficticios
@@ -51,7 +51,7 @@ TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). C
 - [x] Fase 0: monorepo, esquemas, dominios, BD, API mínima, RAN 21-13 versionado (sha256 bfaf6fc6…; circulares 2.270/2020 y 2.365/2025; vigencia por confirmar).
 - [x] Fase 1 (PDF): ingesta con IDs estables, cajas y secciones. Word/Excel pendientes. Tablas → fase 9.
 - [x] Fase 2: verificador (20/20 legítimos, 0/32 adversariales aceptados).
-- [x] Fase 3: 137 requisitos del RAN 21-13 (`dominios/cmf-ran-21-13/requisitos.yaml`), 100% citas verificadas, cobertura 31/31 páginas. Pendiente: revisión de la muestra de 20 por el usuario y confirmar S-01.
+- [x] Fase 3: 168 requisitos del RAN 21-13 en 6 familias (incluye Anexo 1 RMLB por decisión del usuario, 2026-12-10), 168/168 citas verificadas, 31/31 páginas, 7 inconsistencias de la norma documentadas. Pendiente: revisión de la muestra de 20 por el usuario.
 - [ ] Fase 4: fixture ficticio con defectos sembrados — siguiente.
 - Nota: sin API key en el entorno, la fase 3 la ejecutó Claude Code como agente marco-referencia; el runner del Agent SDK queda para cuando haya key.
 - [ ] Fases 5–9.
