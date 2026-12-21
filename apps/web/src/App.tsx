@@ -1,6 +1,7 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
-import { api, claseVeredicto, ORDEN_VEREDICTOS, type Corrida, type DominioApi, type Requisito, type Riesgo, type Veredicto, type Revision } from "./api";
+import { api, claseVeredicto, nombreDoc, ErrorApi, ORDEN_VEREDICTOS, type Config, type ResumenCorrida, type Corrida, type DominioApi, type Requisito, type Riesgo, type Veredicto, type Revision } from "./api";
 import { VisorPdf } from "./VisorPdf";
+import { borradoresHallazgos } from "../../../packages/core/src/hallazgos";
 
 type Vista = "resumen" | "matriz" | "visor" | "hallazgos" | "agentes" | "dominios";
 const VISTAS: { id: Vista; titulo: string; corto: string; ayuda: string; icono: ReactNode }[] = [
@@ -45,21 +46,43 @@ export function App() {
   const [error, setError] = useState<string | null>(null);
   const [panelMovil, setPanelMovil] = useState(false);
   const [guia, setGuia] = useState<number | null>(() => (localStorage.getItem("valida.guia") ? null : 0));
+  const [lista, setLista] = useState<ResumenCorrida[]>([]);
+  const [config, setConfig] = useState<Config | null>(null);
+  const [pideAcceso, setPideAcceso] = useState(false);
+  const [nuevo, setNuevo] = useState(false);
 
   useEffect(() => {
     const f = () => setEstado(leerHash());
     addEventListener("hashchange", f);
     return () => removeEventListener("hashchange", f);
   }, []);
+  const abrir = async (id: string) => {
+    localStorage.setItem("valida.encargo", id);
+    setCorrida(await api.corrida(id));
+  };
+  const cargar = async (preferido?: string) => {
+    try {
+      const [ls, ds, tx, cf] = await Promise.all([api.corridas(), api.dominios(), api.taxonomia(), api.config()]);
+      setLista(ls); setDominios(ds); setTaxonomia(tx); setConfig(cf); setPideAcceso(false); setError(null);
+      const id = preferido ?? localStorage.getItem("valida.encargo");
+      const elegido = ls.find((c) => c.id === id) ?? ls[0];
+      if (elegido) await abrir(elegido.id);
+    } catch (e) {
+      if (e instanceof ErrorApi && e.status === 401) setPideAcceso(true);
+      else setError("No hay conexión con el motor de VALIDA. En desarrollo: pnpm app");
+    }
+  };
+  useEffect(() => { void cargar(); }, []);
+  // Mientras los agentes trabajan, refresca el progreso.
   useEffect(() => {
-    (async () => {
-      try {
-        const [lista, ds, tx] = await Promise.all([api.corridas(), api.dominios(), api.taxonomia()]);
-        setDominios(ds); setTaxonomia(tx);
-        if (lista[0]) setCorrida(await api.corrida(lista[0].id));
-      } catch { setError("No hay conexión con la API. Inicia: pnpm --filter @vf/api dev"); }
-    })();
-  }, []);
+    if (corrida?.estado !== "ejecutando") return;
+    const t = setInterval(async () => {
+      const c = await api.corrida(corrida.id);
+      setCorrida(c);
+      if (c.estado !== "ejecutando") setLista(await api.corridas());
+    }, 2000);
+    return () => clearInterval(t);
+  }, [corrida?.id, corrida?.estado]);
 
   const ir = (vista: Vista, req?: string | null) => {
     location.hash = `/${vista}${req ? `?req=${encodeURIComponent(req)}` : ""}`;
@@ -77,10 +100,11 @@ export function App() {
 
   const pendientes = corrida ? hallazgosDe(corrida).filter((h) => !corrida.revisiones[h.clave] || corrida.revisiones[h.clave]!.estado === "pendiente").length : 0;
   const vista = VISTAS.find((v) => v.id === estado.vista)!;
-  const conPanel = estado.vista === "matriz" || estado.vista === "visor" || estado.vista === "resumen";
+  const conPanel = corrida?.estado === "lista" && (estado.vista === "matriz" || estado.vista === "visor" || estado.vista === "resumen");
 
   const aprobados = corrida ? Object.values(corrida.revisiones).filter((r) => r.estado !== "pendiente").length : 0;
   const totalH = corrida ? hallazgosDe(corrida).length : 0;
+  const aprobadosH = corrida ? hallazgosDe(corrida).filter((h) => corrida.revisiones[h.clave]?.estado === "aprobado").length : 0;
   const cuenta = (id: Vista) => (id === "hallazgos" ? pendientes : id === "matriz" ? corrida?.requisitos.length ?? 0 : 0);
 
   return (
@@ -91,7 +115,7 @@ export function App() {
           <div className="yo">
             <Marca />
             <div style={{ minWidth: 0, flex: 1 }}>
-              <b title={corrida.documento.archivo}>{corrida.documento.archivo.split("/").pop()}</b>
+              <b title={nombreDoc(corrida)}>{nombreDoc(corrida)}</b>
               <small>{corrida.dominio} · {aprobados}/{totalH} revisados</small>
               <div className="barra-xp"><i style={{ width: `${totalH ? (100 * aprobados) / totalH : 0}%` }} /></div>
             </div>
@@ -111,34 +135,50 @@ export function App() {
           </button>
         </nav>
         <h3>Encargos</h3>
-        {corrida && (
-          <div className="encargo on"><i /><div><span>{corrida.documento.archivo.split("/").pop()?.replace(".pdf", "")}</span><small>{new Date(corrida.fecha).toLocaleDateString("es-CL")} · {corrida.dominio}</small></div></div>
-        )}
-        <button className="agregar" disabled title="Próximamente: subir un documento y elegir el marco">+ Nuevo encargo</button>
+        <div className="encargos">
+          {lista.map((e) => (
+            <button key={e.id} className={`encargo ${e.id === corrida?.id ? "on" : ""} e-${e.estado}`} onClick={() => void abrir(e.id)}>
+              <i /><div><span>{nombreDoc(e)}</span><small>{new Date(e.fecha).toLocaleDateString("es-CL")} · {e.estado === "lista" ? e.dominio : ESTADOS[e.estado]}{e.recall != null ? " · demo" : ""}</small></div>
+            </button>
+          ))}
+        </div>
+        <button className="agregar" onClick={() => setNuevo(true)}>+ Nuevo encargo</button>
       </aside>
 
       <main className="centro">
         <header className="barra">
+          <div className="encargo-movil">
+            <select aria-label="Encargo" value={corrida?.id ?? ""} onChange={(e) => void abrir(e.target.value)}>
+              {lista.map((e) => <option key={e.id} value={e.id}>{nombreDoc(e)} · {e.estado === "lista" ? new Date(e.fecha).toLocaleDateString("es-CL") : ESTADOS[e.estado]}{e.recall != null ? " · demo" : ""}</option>)}
+            </select>
+            <button className="btn" onClick={() => setNuevo(true)} aria-label="Nuevo encargo">+</button>
+          </div>
           <div>
             <h1>{vista.titulo}</h1>
             <div className="sub">{corrida ? <span>{vista.ayuda}</span> : <span>{error ?? "Cargando…"}</span>}</div>
           </div>
-          {corrida && (
+          {corrida && corrida.estado === "lista" && (
             <div className="estado">
               <span className="pil al"><i className="p" />{corrida.conteo["No"] ?? 0} incumplen</span>
               <span className="pil at"><i className="p" />{pendientes} por revisar</span>
               <span className="pil ac"><i className="p" />{corrida.consolidado.citasFallidas.length === 0 ? "100% citas verificadas" : `${corrida.consolidado.citasFallidas.length} citas fallidas`}</span>
+              <a className="btn" href={api.exportar(corrida.id, "matriz.xlsx")} download title="Matriz de cumplimiento: Sección | Resumen | Qué revisar | Cumple | Evidencia | Observaciones">Excel</a>
+              {aprobadosH > 0 && pendientes === 0
+                ? <a className="btn" href={api.exportar(corrida.id, "informe.docx")} download title="Informe con los hallazgos aprobados">Informe Word</a>
+                : <button className="btn" disabled title={pendientes ? `Faltan ${pendientes} hallazgos por decidir: nada va al informe sin tu revisión` : "Aprueba al menos un hallazgo"}>Informe Word</button>}
               {estado.vista !== "hallazgos" && <button className="btn pri" onClick={() => ir("hallazgos")}>Revisar hallazgos</button>}
             </div>
           )}
         </header>
         <div className="cuerpo">
           {error && <div className="tarjeta vacio">{error}</div>}
-          {corrida && estado.vista === "resumen" && <VistaResumen c={corrida} dominio={dominios.find((d) => d.id === corrida.dominio)} ir={ir} />}
-          {corrida && estado.vista === "matriz" && <VistaMatriz c={corrida} sel={estado.req} ir={ir} />}
-          {corrida && estado.vista === "visor" && <VistaVisor c={corrida} req={sel} v={sel ? vers.get(sel.id) : undefined} ir={ir} />}
-          {corrida && estado.vista === "hallazgos" && <VistaHallazgos c={corrida} reqs={reqs} revisar={revisar} ir={ir} />}
-          {corrida && estado.vista === "agentes" && <VistaAgentes c={corrida} />}
+          {!error && !corrida && lista.length === 0 && config && <div className="tarjeta vacio">Aún no hay encargos. <button className="btn pri" onClick={() => setNuevo(true)}>+ Nuevo encargo</button></div>}
+          {corrida && corrida.estado !== "lista" && estado.vista !== "dominios" && <VistaPendiente c={corrida} config={config} ejecutar={async () => { await api.ejecutar(corrida.id); setCorrida(await api.corrida(corrida.id)); }} />}
+          {corrida?.estado === "lista" && estado.vista === "resumen" && <VistaResumen c={corrida} dominio={dominios.find((d) => d.id === corrida.dominio)} ir={ir} />}
+          {corrida?.estado === "lista" && estado.vista === "matriz" && <VistaMatriz c={corrida} sel={estado.req} ir={ir} />}
+          {corrida?.estado === "lista" && estado.vista === "visor" && <VistaVisor c={corrida} req={sel} v={sel ? vers.get(sel.id) : undefined} ir={ir} />}
+          {corrida?.estado === "lista" && estado.vista === "hallazgos" && <VistaHallazgos c={corrida} reqs={reqs} revisar={revisar} ir={ir} />}
+          {corrida?.estado === "lista" && estado.vista === "agentes" && <VistaAgentes c={corrida} />}
           {estado.vista === "dominios" && <VistaDominios dominios={dominios} taxonomia={taxonomia} />}
         </div>
       </main>
@@ -149,7 +189,9 @@ export function App() {
             : <PanelAgentes c={corrida} />}
         </aside>
       )}
-      {guia !== null && corrida && <Guia paso={guia} setPaso={setGuia} ir={ir} c={corrida} cerrar={() => { localStorage.setItem("valida.guia", "1"); setGuia(null); }} />}
+      {nuevo && <NuevoEncargo dominios={dominios} config={config} cerrar={() => setNuevo(false)} creado={async (id) => { setNuevo(false); location.hash = "/resumen"; await cargar(id); }} />}
+      {pideAcceso && <Acceso entrar={async (t) => { await api.acceso(t); await cargar(); }} />}
+      {guia !== null && corrida?.estado === "lista" && <Guia paso={guia} setPaso={setGuia} ir={ir} c={corrida} cerrar={() => { localStorage.setItem("valida.guia", "1"); setGuia(null); }} />}
     </div>
   );
 }
@@ -175,7 +217,8 @@ function VistaResumen({ c, dominio, ir }: { c: Corrida; dominio?: DominioApi; ir
         <div className="tarjeta"><div className="rot">Requisitos</div><div className="cifra">{total}<small>/{c.requisitos.length}</small></div><p className="nota">con veredicto y regla aplicada</p></div>
         <div className="tarjeta"><div className="rot">Incumplen</div><div className="cifra" style={{ color: "var(--al)" }}>{c.conteo["No"] ?? 0}</div><p className="nota">«No», con evidencia o búsqueda documentada</p></div>
         <div className="tarjeta"><div className="rot">Incoherencias</div><div className="cifra" style={{ color: "var(--at)" }}>{c.consolidado.incoherencias.length}</div><p className="nota">cifras del documento que no cuadran entre sí</p></div>
-        <div className="tarjeta"><div className="rot">Calidad medida <span>fixture</span></div><div className="cifra">{pct(m?.recall)}</div><p className="nota">recall · precisión {pct(m?.precision)} contra defectos sembrados</p></div>
+        {m ? <div className="tarjeta"><div className="rot">Calidad medida <span>fixture</span></div><div className="cifra">{pct(m.recall)}</div><p className="nota">recall · precisión {pct(m.precision)} contra defectos sembrados</p></div>
+          : <div className="tarjeta"><div className="rot">Por revisar</div><div className="cifra" style={{ color: "var(--at)" }}>{hallazgosDe(c).filter((h) => !c.revisiones[h.clave] || c.revisiones[h.clave]!.estado === "pendiente").length}</div><p className="nota">borradores de hallazgo esperando tu decisión</p></div>}
       </div>
 
       <div className="tarjeta" style={{ marginTop: 12 }}>
@@ -184,7 +227,7 @@ function VistaResumen({ c, dominio, ir }: { c: Corrida; dominio?: DominioApi; ir
           {ORDEN_VEREDICTOS.map((k) => <i key={k} className={`c-${claseVeredicto(k)}`} style={{ width: `${(100 * (c.conteo[k] ?? 0)) / total}%` }} />)}
         </div>
         <div className="leyenda">{ORDEN_VEREDICTOS.map((k) => <span key={k}><i className={`k c-${claseVeredicto(k)}`} />{k} <b>{c.conteo[k] ?? 0}</b></span>)}</div>
-        <p className="nota">El documento de prueba tiene 6 páginas y la norma 168 requisitos: la mayoría de los «No» son ausencias, cada una con su búsqueda documentada.</p>
+        {m && <p className="nota">El documento de prueba tiene 6 páginas y la norma 168 requisitos: la mayoría de los «No» son ausencias, cada una con su búsqueda documentada.</p>}
       </div>
 
       <h2 className="sec-t">Por familia de especialista</h2>
@@ -361,16 +404,23 @@ const GRUPOS: Record<string, { nombre: string; modelo: string; familias: string 
   D: { nombre: "Mercado (RMLB)", modelo: "opus", familias: "mercado" },
 };
 function ListaAgentes({ c }: { c: Corrida }) {
-  const por = (g: string) => c.consolidado.veredictos.filter((v) => v.grupo === g);
+  // Corrida de la fase 5: grupos A–D. Corridas de VALIDA: un grupo por lote «familia-n», agrupados por familia.
+  const grupos = new Map<string, { nombre: string; modelo: string; familias: string; vs: Veredicto[] }>();
+  for (const v of c.consolidado.veredictos) {
+    const fijo = GRUPOS[v.grupo];
+    const fam = v.grupo.replace(/-\d+$/, "");
+    const k = fijo ? v.grupo : fam;
+    if (!grupos.has(k)) grupos.set(k, fijo ? { ...fijo, vs: [] } : { nombre: c.especialistas.find((e) => e.id === fam)?.nombre ?? fam, modelo: "opus", familias: fam, vs: [] });
+    grupos.get(k)!.vs.push(v);
+  }
   return (
     <div className="agentes">
-      {Object.entries(GRUPOS).map(([g, a]) => {
-        const vs = por(g);
-        const citas = vs.flatMap((v) => v.evidencias);
+      {[...grupos.entries()].map(([g, a]) => {
+        const citas = a.vs.flatMap((v) => v.evidencias);
         return (
           <div className="agente estado-c done" key={g}>
-            <span className="av">{g}</span>
-            <div><b>{a.nombre}</b><span>{vs.length} requisitos · {citas.filter((e) => e.verificada).length}/{citas.length} citas verificadas · {a.familias}</span></div>
+            <span className="av">{g.slice(0, 1).toUpperCase()}</span>
+            <div><b>{a.nombre}</b><span>{a.vs.length} requisitos · {citas.filter((e) => e.verificada).length}/{citas.length} citas verificadas · {a.familias}</span></div>
             <span className="mod">listo · {a.modelo}</span>
           </div>
         );
@@ -393,17 +443,7 @@ function ListaAgentes({ c }: { c: Corrida }) {
 interface Borrador { clave: string; tipo: "incumplimiento" | "observacion" | "coherencia"; titulo: string; texto: string; requisitos: string[]; evidencias: { pagina: number; cita: string; verificada: boolean }[] }
 
 /** Borradores: solo veredictos «No»/«Sí, con obs.» con evidencia verificada e incoherencias con citas verificadas. */
-function hallazgosDe(c: Corrida): Borrador[] {
-  const h: Borrador[] = [];
-  for (const v of c.consolidado.veredictos) {
-    const ev = v.evidencias.filter((e) => e.verificada);
-    if (!ev.length || (v.cumple !== "No" && v.cumple !== "Sí, con observaciones")) continue;
-    h.push({ clave: v.requisitoId, tipo: v.cumple === "No" ? "incumplimiento" : "observacion", titulo: v.requisitoId, texto: v.observacion, requisitos: [v.requisitoId], evidencias: ev });
-  }
-  for (const i of c.consolidado.incoherencias.filter((x) => x.citasVerificadas))
-    h.push({ clave: `coh:${i.id}`, tipo: "coherencia", titulo: `Coherencia ${i.id}`, texto: i.descripcion, requisitos: [], evidencias: i.evidencias.map((e) => ({ ...e, verificada: true })) });
-  return h;
-}
+const hallazgosDe = (c: Corrida): Borrador[] => borradoresHallazgos(c) as Borrador[];
 
 function VistaHallazgos({ c, reqs, revisar, ir }: { c: Corrida; reqs: Map<string, Requisito>; revisar: (k: string, e: Revision["estado"]) => void; ir: (v: Vista, r?: string | null) => void }) {
   const todos = hallazgosDe(c);
@@ -579,6 +619,104 @@ function Guia({ paso, setPaso, ir, cerrar }: { paso: number; setPaso: (n: number
           </div>
         </div>
       </div>
+    </div>
+  );
+}
+
+/* ── Encargos: nuevo, pendiente, acceso ──────────────────────────────────── */
+const ESTADOS: Record<string, string> = { pendiente: "por ejecutar", ejecutando: "agentes trabajando…", lista: "lista", error: "error" };
+
+function VistaPendiente({ c, config, ejecutar }: { c: Corrida; config: Config | null; ejecutar: () => Promise<void> }) {
+  const [enviando, setEnviando] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const p = c.progreso;
+  const disponible = !!config?.agentes.disponible;
+  return (
+    <div className="rejilla r2">
+      <div className={`tarjeta estado-c ${c.estado === "ejecutando" ? "work" : c.estado === "error" ? "danger" : ""}`}>
+        <div className="rot">Encargo <span>{ESTADOS[c.estado]}</span></div>
+        <h2 style={{ margin: "6px 0 4px" }}>{nombreDoc(c)}</h2>
+        <p className="nota">{c.documento.paginas} páginas · marco {c.dominio} · SHA-256 {c.documento.sha256.slice(0, 12)}…</p>
+        {c.estado === "pendiente" && <>
+          <p>El documento ya está leído y sus páginas indexadas. Falta que los agentes especialistas lo contrasten requisito por requisito.</p>
+          <button className="btn pri" disabled={!disponible || enviando} onClick={async () => { setEnviando(true); setErr(null); try { await ejecutar(); } catch (e) { setErr((e as Error).message); } finally { setEnviando(false); } }}>
+            {enviando ? "Iniciando…" : "Ejecutar agentes"}
+          </button>
+          {!disponible && <p className="nota" style={{ marginTop: 10 }}>{config?.agentes.motivo ?? "Cargando configuración…"}</p>}
+        </>}
+        {c.estado === "ejecutando" && <>
+          <p>{p?.fase ?? "iniciando"} · {p?.hechas ?? 0}/{p?.total ?? "?"} tareas</p>
+          <div className="barra-xp"><i style={{ width: `${p ? (100 * p.hechas) / Math.max(1, p.total) : 3}%` }} /></div>
+          <p className="nota">Puedes cerrar esta vista: el progreso queda guardado en el encargo.</p>
+        </>}
+        {c.estado === "error" && <p>La ejecución se detuvo: {c.error}. No se guardó ningún veredicto parcial.</p>}
+        {err && <p className="nota" style={{ color: "var(--danger)" }}>{err}</p>}
+      </div>
+      <div className="tarjeta">
+        <div className="rot">Qué hará VALIDA</div>
+        <ol className="pasos-lista">
+          <li><b>Especialistas</b> ({config?.agentes.modelos.especialista ?? "opus"}) por familia del marco: un veredicto por requisito, con cita literal y página.</li>
+          <li><b>Verificador</b> (código): cada cita se busca en su página; si falla, vuelve al especialista una vez para corregirla.</li>
+          <li><b>Coherencia</b> ({config?.agentes.modelos.coherencia ?? "sonnet"}): cifras y afirmaciones del documento que no cuadran entre sí.</li>
+          <li><b>Tú</b> apruebas o rechazas los hallazgos. Solo lo aprobado va al informe Word.</li>
+        </ol>
+      </div>
+    </div>
+  );
+}
+
+function NuevoEncargo({ dominios, config, cerrar, creado }: { dominios: DominioApi[]; config: Config | null; cerrar: () => void; creado: (id: string) => Promise<void> }) {
+  const [archivo, setArchivo] = useState<File | null>(null);
+  const [dominio, setDominio] = useState(dominios[0]?.id ?? "");
+  const [subiendo, setSubiendo] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const [arrastre, setArrastre] = useState(false);
+  const enviar = async () => {
+    if (!archivo || !dominio) return;
+    setSubiendo(true); setErr(null);
+    try { const { id } = await api.crearEncargo(archivo, dominio); await creado(id); }
+    catch (e) { setErr((e as Error).message); setSubiendo(false); }
+  };
+  return (
+    <div className="modal" role="dialog" aria-modal="true" aria-labelledby="nuevo-t" onKeyDown={(e) => e.key === "Escape" && cerrar()}>
+      <div className="tarjeta modal-card">
+        <h2 id="nuevo-t">Nuevo encargo</h2>
+        <p className="nota">Sube el documento a revisar y elige contra qué marco contrastarlo. El archivo queda en este equipo.</p>
+        <label className={`soltar ${arrastre ? "on" : ""} ${archivo ? "lleno" : ""}`}
+          onDragOver={(e) => { e.preventDefault(); setArrastre(true); }} onDragLeave={() => setArrastre(false)}
+          onDrop={(e) => { e.preventDefault(); setArrastre(false); const f = e.dataTransfer.files[0]; if (f) setArchivo(f); }}>
+          <input type="file" accept="application/pdf,.pdf" onChange={(e) => setArchivo(e.target.files?.[0] ?? null)} />
+          {archivo ? <><b>{archivo.name}</b><small>{(archivo.size / 1024).toFixed(0)} KB · clic para cambiar</small></> : <><b>Arrastra un PDF aquí</b><small>o haz clic para elegirlo · debe tener texto (no escaneado)</small></>}
+        </label>
+        <label className="campo">Marco de referencia
+          <select value={dominio} onChange={(e) => setDominio(e.target.value)}>
+            {dominios.map((d) => <option key={d.id} value={d.id}>{d.nombre}</option>)}
+          </select>
+        </label>
+        {config && !config.agentes.disponible && <p className="nota">Podrás crear el encargo y ver el documento; para ejecutar los agentes falta configurar un endpoint de modelo autorizado.</p>}
+        {err && <p className="nota" style={{ color: "var(--danger)" }}>{err}</p>}
+        <div className="guia-pie">
+          <button className="btn" onClick={cerrar}>Cancelar</button>
+          <button className="btn pri" disabled={!archivo || !dominio || subiendo} onClick={enviar}>{subiendo ? "Leyendo documento…" : "Crear encargo"}</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Acceso({ entrar }: { entrar: (token: string) => Promise<void> }) {
+  const [t, setT] = useState("");
+  const [err, setErr] = useState<string | null>(null);
+  return (
+    <div className="modal">
+      <form className="tarjeta modal-card" onSubmit={async (e) => { e.preventDefault(); setErr(null); try { await entrar(t.trim()); } catch (x) { setErr((x as Error).message); } }}>
+        <Marca />
+        <h2>VALIDA privada</h2>
+        <p className="nota">Esta instancia está protegida. Ingresa el token de acceso que muestra la app de escritorio (Ajustes → Acceso remoto).</p>
+        <label className="campo">Token<input type="password" autoComplete="current-password" value={t} onChange={(e) => setT(e.target.value)} autoFocus /></label>
+        {err && <p className="nota" style={{ color: "var(--danger)" }}>{err}</p>}
+        <div className="guia-pie"><span /><button className="btn pri" disabled={!t.trim()}>Entrar</button></div>
+      </form>
     </div>
   );
 }

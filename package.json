@@ -11,7 +11,10 @@
     "cita": "tsx packages/verificador/scripts/verificar-cita.ts",
     "corrida": "tsx packages/comparador/scripts/corrida.ts",
     "web": "pnpm --filter @vf/web build",
-    "app": "pnpm --filter @vf/web build && tsx apps/api/src/server.ts"
+    "app": "pnpm --filter @vf/web build && tsx apps/api/src/server.ts",
+    "escritorio": "pnpm --filter @vf/desktop start",
+    "instalador": "node apps/desktop/scripts/build.mjs --dist",
+    "servidor": "pnpm --filter @vf/web build && HOST=0.0.0.0 tsx apps/api/src/server.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
@@ -21,6 +24,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.23.0",
     "@libsql/client": "^0.18.0",
     "@vf/comparador": "workspace:*",
     "@vf/core": "workspace:*",
@@ -28,7 +32,11 @@
     "@vf/ingesta": "workspace:*",
     "@vf/marco": "workspace:*",
     "@vf/verificador": "workspace:*",
+    "@vf/exportes": "workspace:*",
+    "@vf/agentes": "workspace:*",
+    "docx": "^9.18.0",
     "drizzle-orm": "^0.45.4",
+    "exceljs": "^4.4.0",
     "fastify": "^5.12.8",
     "pdf-lib": "^1.17.1",
     "pdfjs-dist": "^6.5.438",

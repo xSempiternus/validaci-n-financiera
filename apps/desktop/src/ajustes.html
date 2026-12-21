@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'">
+<title>Ajustes · VALIDA</title>
+<style>
+  :root{color-scheme:dark;--t:#e6edf5;--d:#8a97a8;--l:rgba(255,255,255,.14);--a:#5AD8F2;--w:#FFD66B;--ok:#46D39A}
+  body{margin:0;padding:24px;background:#07090d;color:var(--t);font:14px/1.5 -apple-system,"Segoe UI",system-ui,sans-serif}
+  h1{font-size:20px;margin:0 0 4px} h2{font-size:15px;margin:22px 0 6px} p{color:var(--d);margin:4px 0 10px}
+  .c{border:1px solid var(--l);border-radius:16px;padding:16px;margin-top:14px;background:rgba(255,255,255,.03)}
+  input[type=password],input[type=text]{width:100%;box-sizing:border-box;background:#0a0d12;color:var(--t);border:1px solid var(--l);border-radius:12px;padding:10px 12px;font:inherit}
+  button{background:transparent;color:var(--t);border:1px solid var(--l);border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer;margin:8px 8px 0 0}
+  button.p{background:var(--t);color:#07090d;border-color:var(--t)}
+  code{background:#0a0d12;border:1px solid var(--l);border-radius:8px;padding:2px 6px;font-size:12.5px;word-break:break-all}
+  .aviso{color:var(--w)} .ok{color:var(--ok)} label{display:flex;gap:8px;align-items:center;margin-top:6px}
+</style>
+</head>
+<body>
+<h1>Ajustes</h1>
+<p>Todo queda en este equipo. Datos: <code id="datos"></code> <button id="abrir">Abrir carpeta</button></p>
+
+<div class="c">
+  <h2>Agentes · clave de la Claude API</h2>
+  <p>Estado: <b id="estado-clave"></b>. Se guarda cifrada con el llavero del sistema. Usa una organización con el tratamiento de datos que tus clientes autoricen (p. ej. retención cero): los documentos se envían a ese endpoint al ejecutar agentes.</p>
+  <input id="clave" type="password" placeholder="sk-ant-…" autocomplete="off">
+  <button class="p" id="guardar">Guardar clave</button><button id="borrar">Borrar clave</button>
+  <p id="msg-clave"></p>
+</div>
+
+<div class="c">
+  <h2>Acceso remoto (PWA privada)</h2>
+  <p>Expone VALIDA en tu red para abrirla desde el celular u otro equipo e instalarla como app. Exige el token. Úsalo solo dentro de una red privada (Tailscale o WireGuard), nunca abierto a internet.</p>
+  <label><input type="checkbox" id="remoto"> Activar acceso remoto</label>
+  <div id="detalle" hidden>
+    <p>Direcciones: <span id="urls"></span></p>
+    <p>Token: <code id="token"></code></p>
+    <button id="rotar">Generar token nuevo</button>
+    <p class="aviso">Con el teléfono en la misma red privada, abre una de las direcciones, ingresa el token y usa «Agregar a pantalla de inicio».</p>
+  </div>
+</div>
+<script src="ajustes.js"></script>
+</body>
+</html>
