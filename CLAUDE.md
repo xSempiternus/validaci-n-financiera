@@ -28,7 +28,7 @@ El más barato que resuelva sin perder rigor. Opus: orquestador, marco de refere
 ## Estructura
 ```
 apps/api/            Fastify: /api/* (corridas, PDFs, resaltado, revisiones) y sirve apps/web/dist
-apps/web/            Vite + React, estética NOVA (HALO v3), pdf.js en el navegador
+apps/web/            Vite + React, estética ADA Work, tutorial de onboarding, PWA, pdf.js en el navegador
 packages/core/       esquemas zod, cargador de dominios, taxonomía de riesgos
 packages/db/         SQLite + Drizzle (esquema, migraciones)
 packages/verificador/ verificación de citas (determinista)
@@ -59,7 +59,7 @@ TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). C
 - [x] Fase 4: IAPE ficticio de «Banco Austral Demo» (6 págs.) con 14 defectos sembrados (4 tipos) y 8 controles; verdad en `data/fixtures/iape-austral/verdad.yaml` (escrita a mano, 100% de citas verificadas por código en su página y solo en ella).
 - [x] Fase 5: comparador (`packages/comparador`) + corrida con 4 subagentes especialistas (opus) y 1 de coherencia (sonnet), sin acceso a la verdad: 168/168 veredictos, 0 rechazados, 0 citas fallidas, recall 14/14, precisión 100% (93% antes de corregir una errata de la verdad, documentada). Corrida en `data/corridas/2026-12-21-iape-austral/` con salidas crudas de los agentes.
 - [x] Generalización: taxonomía de 15 riesgos para cualquier organización, `sector` y `riesgos_sector` por dominio, guía `dominios/README.md`.
-- [x] Fase 8 parcial (adelantada): frontend con estética NOVA, 6 vistas (resumen, matriz, visor con cita resaltada, hallazgos con aprobación persistida, agentes, dominios), escritorio y móvil; toda evidencia de la corrida resalta ≥1 caja (test). Falta: exportes, plan de pruebas, monitor en vivo.
+- [x] Fase 8 parcial (adelantada): frontend con estética ADA Work (antes NOVA), tutorial de onboarding (7 pasos, reabrible), manifiesto PWA, 6 vistas (resumen, matriz, visor con cita resaltada, hallazgos con aprobación persistida, agentes, dominios), escritorio y móvil; toda evidencia de la corrida resalta ≥1 caja (test). Falta: exportes, plan de pruebas, monitor en vivo, «Nuevo encargo» desde la UI. Uso y distribución: `docs/GUIA-USO.md`.
 - Nota: sin API key en el entorno, la fase 3 la ejecutó Claude Code como agente marco-referencia; el runner del Agent SDK queda para cuando haya key.
 - [ ] Fases 6, 7, 9.
 Pendiente del usuario: escala de severidad, plantilla Word, plantilla del plan de pruebas.
