@@ -12,7 +12,7 @@ Umbrales marcados (*) son propuestas mías: ajústalos al aprobar.
 | **5 Comparador** ✅ | Veredicto por requisito | 100% de requisitos con veredicto; 100% de «Sí/Sí con obs.» con ≥1 evidencia verificada; «No» con búsqueda documentada; recall sobre defectos sembrados ≥80% y precisión ≥80% (*), medido contra `verdad.yaml` |
 | **6 Hallazgos + supuestos + QA** | Borradores, supuestos, informe QA | 0 hallazgos sin evidencia verificada; severidad solo de tu escala (sin escala ⇒ «pendiente», probado); QA detecta 100% de las 5 citas corruptas inyectadas a propósito |
 | **7 Exportes** | Excel (matriz) + Word (plantilla) | Excel con columnas exactas `Sección CMF \| Resumen \| Qué revisar \| Cumple \| Evidencia (página) \| Observaciones`; filas = requisitos (100%); reabrir y contar coincide con la BD; Word usa tu plantilla; bloquea con hallazgos en borrador |
-| **8 Frontend** | 5 vistas | Clic en requisito/hallazgo abre la página correcta con la cita resaltada (30/30 casos de prueba, Playwright); filtros de matriz coinciden con la API; aprobar hallazgo cambia estado y queda registrado |
+| **8 Frontend** 🟡 (6 vistas; faltan exportes y plan) | 5 vistas | Clic en requisito/hallazgo abre la página correcta con la cita resaltada (30/30 casos de prueba, Playwright); filtros de matriz coinciden con la API; aprobar hallazgo cambia estado y queda registrado |
 | **9 Coherencia interna** | Tabla resumen vs gráficos/tablas del mismo documento | Sobre el fixture: detecta las inconsistencias sembradas con cifras; las no verificables (gráfico sin valores) quedan como supuesto |
 
 Cada fase cierra con: tests en verde, commit, actualización de `CLAUDE.md` (estado) y tu visto bueno.
