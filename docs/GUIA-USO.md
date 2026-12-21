@@ -29,7 +29,7 @@ Por qué así: el motor (agentes, PDFs, verificador) corre en tu equipo; la PWA 
 La firma (Apple Developer ID, certificado de Windows) elimina esos avisos; requiere cuentas pagadas.
 
 ## Publicar una versión
-Etiqueta `vX.Y.Z` y empuja: la Action `escritorio` construye los tres instaladores y los adjunta al Release. También se puede lanzar a mano (Actions → escritorio → Run workflow) y descargar los artefactos.
+Automático: al llegar a main un cambio del número de versión en `apps/desktop/package.json`, la Action `escritorio` prueba, construye los tres instaladores y publica el release `vX.Y.Z` (público). Si esa versión ya existe, no hace nada. También se puede lanzar a mano (Actions → escritorio → Run workflow).
 
 ## Desarrollo
 ```
