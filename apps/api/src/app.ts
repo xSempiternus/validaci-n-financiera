@@ -116,7 +116,7 @@ export function crearApp(op: OpcionesApp = {}) {
   const dirWeb = op.dirWeb === undefined ? "apps/web/dist" : op.dirWeb;
   if (dirWeb && existsSync(dirWeb)) {
     const raiz = resolve(dirWeb);
-    const tipos: Record<string, string> = { js: "text/javascript", css: "text/css", html: "text/html", woff2: "font/woff2", woff: "font/woff", svg: "image/svg+xml", mjs: "text/javascript", map: "application/json" };
+    const tipos: Record<string, string> = { js: "text/javascript", css: "text/css", html: "text/html", woff2: "font/woff2", woff: "font/woff", svg: "image/svg+xml", mjs: "text/javascript", map: "application/json", webmanifest: "application/manifest+json" };
     app.get("/*", async (req, rep) => {
       const url = decodeURIComponent((req.url.split("?")[0] ?? "/"));
       const ruta = resolve(raiz, "." + url);

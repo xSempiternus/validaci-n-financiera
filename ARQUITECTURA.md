@@ -15,7 +15,7 @@ Piloto: `dominios/cmf-ran-21-13` (riesgo financiero).
 
 ```mermaid
 flowchart LR
-  U[Validador] --> FE[apps/web · Vite + React · estética NOVA]
+  U[Validador] --> FE[apps/web · Vite + React · estética ADA Work]
   FE <-->|REST + SSE| API[apps/api · Fastify]
   API --> DB[(SQLite · Drizzle)]
   API --> ORQ[Orquestador · opus]
@@ -45,7 +45,7 @@ flowchart LR
 | API | Fastify + SSE | Corridas largas y monitor en vivo |
 | Base | SQLite + Drizzle (`@libsql/client`) | Datos relacionales, archivo local, privado |
 | Exportes | exceljs + docxtemplater | Matriz Excel y Word con plantilla |
-| Frontend | Vite + React + CSS propio con tokens de NOVA (HALO v3); pdf.js en el navegador | Cambio respecto al plan (Next.js + Tailwind): NOVA es un sistema de variables CSS y la app es una SPA servida por la misma API; menos piezas, sin SSR que no se necesita |
+| Frontend | Vite + React + CSS propio con tokens de ADA Work; pdf.js en el navegador | Cambio respecto al plan (Next.js + Tailwind): el estilo es un sistema de variables CSS y la app es una SPA servida por la misma API; menos piezas, sin SSR que no se necesita |
 | Tests | vitest; Playwright para capturas y revisión visual | |
 | Cuantitativo (fase posterior) | worker Python aislado (`workers/`) | pandas/statsmodels para PD, LGD, EAD, stress test |
 
@@ -75,7 +75,7 @@ documento (rol marco/revisado, sha256) · pagina (texto + fragmentos con cajas) 
 IDs de ingesta estables: derivados del sha256 del archivo + página + orden.
 
 ## 7. Frontend (fase 8, adelantada)
-Estética de NOVA «HALO v3 flight deck»: cabina oscura, superficies planas con borde fino, Space Grotesk + IBM Plex Mono, riel de íconos | centro | panel. **Color por función**: turquesa = evidencia verificada, lila = agentes y norma, verde = «Sí», ámbar = «Sí, con observaciones», magenta = «No», gris = «No aplica». En celular el riel pasa abajo y la matriz se vuelve tarjetas.
+Estética de ADA Work: cielo degradado, barra lateral de vidrio, tarjetas cuyo borde brilla según su estado, botones píldora, fuentes del sistema; tablas tipo MyWork. **Color por función**: cian = evidencia verificada, violeta = agentes y norma, verde = «Sí», amarillo = «Sí, con observaciones», rojo = «No», gris = «No aplica». Tutorial de onboarding al primer ingreso (botón «Cómo se usa» lo reabre). En celular la barra lateral pasa abajo y la matriz se vuelve tarjetas.
 Hecho (2026-12-21): Resumen, Matriz (filtros por veredicto, familia y texto), Visor (documento y norma, cita resaltada con las cajas del backend, solo si verifica), Hallazgos (borradores con evidencia verificada, aprobar/rechazar persistido en `revisiones.json`), Agentes y corrida (métricas contra la verdad), Dominios y riesgos. Pendiente: exportes, plan de pruebas, monitor en vivo (SSE).
 Plan original:
 1 Visor lado a lado (pdf.js ×2, resalta la cita) · 2 Matriz coloreada con filtros · 3 Hallazgos (editar/aprobar) · 4 Tablero del plan · 5 Exportación · 6 Monitor de corrida (diagrama con nodos activos, tabla por agente, veredictos, bitácora vía SSE).
