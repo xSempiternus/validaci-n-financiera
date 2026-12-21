@@ -43,11 +43,24 @@ function buscarConBordes(t: string, q: string): number {
 
 type Coincidencia = { estado: "exacta" | "normalizada"; inicio: number; fin: number };
 
+/** Normalizar una página es lo caro; se memoiza (función pura). Tope de tamaño para no crecer sin límite. */
+const cache = new Map<string, ReturnType<typeof normalizar>>();
+function normalizarPagina(texto: string, modo: ModoGuion) {
+  const clave = modo + "\u0000" + texto;
+  let r = cache.get(clave);
+  if (!r) {
+    if (cache.size > 2000) cache.clear();
+    r = normalizar(texto, modo);
+    cache.set(clave, r);
+  }
+  return r;
+}
+
 function buscarEnPagina(texto: string, cita: string): Coincidencia | null {
   const k = buscarConBordes(texto, cita);
   if (k >= 0) return { estado: "exacta", inicio: k, fin: k + cita.length };
   for (const modo of ["unir", "conservar"] as ModoGuion[]) {
-    const p = normalizar(texto, modo);
+    const p = normalizarPagina(texto, modo);
     const q = normalizar(cita, modo).t;
     if (!q) continue;
     const j = buscarConBordes(p.t, q);

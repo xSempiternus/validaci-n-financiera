@@ -34,7 +34,8 @@ packages/verificador/ verificación de citas (determinista)
 packages/ingesta/    pdf.js → páginas, fragmentos con cajas, secciones; fixtures ficticios
 packages/marco/      requisitos del marco: carga, auditoría por código, informe de revisión
 dominios/<id>/       dominio.yaml, especialistas/, escala, plantillas   (_plantilla para crear nuevos)
-data/normas/         marcos públicos versionados (sha256)    data/fixtures/   data/clientes/ (ignorado)
+data/normas/         marcos públicos versionados (sha256)    data/clientes/ (ignorado)
+data/fixtures/       ingesta/ (PDF de prueba) · iape-austral/ (IAPE ficticio + verdad.yaml)
 workers/             Python aislado para réplica cuantitativa (fase posterior)
 docs/arquitectura.html  diagrama + monitor simulado
 ```
@@ -52,7 +53,8 @@ TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). C
 - [x] Fase 1 (PDF): ingesta con IDs estables, cajas y secciones. Word/Excel pendientes. Tablas → fase 9.
 - [x] Fase 2: verificador (20/20 legítimos, 0/32 adversariales aceptados).
 - [x] Fase 3: 168 requisitos del RAN 21-13 en 6 familias (incluye Anexo 1 RMLB por decisión del usuario, 2026-12-10), 168/168 citas verificadas, 31/31 páginas, 7 inconsistencias de la norma documentadas. Pendiente: revisión de la muestra de 20 por el usuario.
-- [ ] Fase 4: fixture ficticio con defectos sembrados — siguiente.
+- [x] Fase 4: IAPE ficticio de «Banco Austral Demo» (6 págs.) con 14 defectos sembrados (4 tipos) y 8 controles; verdad en `data/fixtures/iape-austral/verdad.yaml` (escrita a mano, 100% de citas verificadas por código en su página y solo en ella).
+- [ ] Fase 5: comparador — siguiente (requiere API key para el runner; la medición contra la verdad es código).
 - Nota: sin API key en el entorno, la fase 3 la ejecutó Claude Code como agente marco-referencia; el runner del Agent SDK queda para cuando haya key.
 - [ ] Fases 5–9.
 Pendiente del usuario: escala de severidad, plantilla Word, plantilla del plan de pruebas.

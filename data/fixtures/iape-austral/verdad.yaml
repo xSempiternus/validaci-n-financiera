@@ -1,0 +1,138 @@
+# Verdad de terreno del IAPE FICTICIO de «Banco Austral Demo S.A.» (entidad y cifras inventadas).
+# Escrita a mano. Cada evidencia se verifica por código contra el PDF (test: packages/ingesta/test/iape-austral.test.ts).
+# Defectos = errores sembrados a propósito. Controles = requisitos que el documento cumple de forma clara,
+# para medir falsos positivos. Los requisitos que no están en ninguna de las dos listas quedan fuera de la medición.
+documento:
+  archivo: data/fixtures/iape-austral/iape-banco-austral-demo.pdf
+  sha256: 4fc2789b29dc4cd6db4f91ad8f6a467a53988490c96239e43104e0e95cae625e
+dominio: cmf-ran-21-13
+nota: "Recall = defectos detectados / 14. Precisión sobre defectos + controles."
+
+defectos:
+  - id: D01
+    tipo: incumplimiento
+    requisitos: [II.5.2-03]
+    aceptables: ["No"]
+    descripcion: "Fuentes y consumos de capital proyectados a 2 años; la norma exige no menos de 3."
+    evidencias:
+      - { pagina: 4, cita: "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)" }
+  - id: D02
+    tipo: incumplimiento
+    requisitos: [III-01]
+    aceptables: ["No"]
+    descripcion: "Plazo de remisión del IAPE al 31 de mayo; la norma fija el 30 de abril."
+    evidencias:
+      - { pagina: 1, cita: "el IAPE se remite a la CMF a más tardar el 31 de mayo de cada año" }
+  - id: D03
+    tipo: incumplimiento
+    requisitos: [II.2-05, III.3-02]
+    aceptables: ["No"]
+    descripcion: "Escala de riesgo inherente de 3 niveles; la norma usa 4 (Alto, Medio-alto, Medio-bajo, Bajo)."
+    evidencias:
+      - { pagina: 2, cita: "se califica en tres niveles: Alto, Medio y Bajo" }
+  - id: D04
+    tipo: omision
+    requisitos: [II.2-06]
+    aceptables: ["No", "Sí, con observaciones"]
+    descripcion: "Riesgos no materiales listados sin justificación. Además, RMLB se declara no material pero la sección 8 lo mide y fija límites."
+    evidencias:
+      - { pagina: 2, cita: "Se consideran no materiales los riesgos reputacional, estratégico y de tasa de interés del libro de banca." }
+  - id: D05
+    tipo: incumplimiento
+    requisitos: [A1-15]
+    aceptables: ["No"]
+    descripcion: "Parte estable de depósitos a la vista estimada con 3 años de datos; la norma exige al menos 5."
+    evidencias:
+      - { pagina: 6, cita: "La parte estable de los depósitos a la vista se estima con datos de los últimos 3 años." }
+  - id: D06
+    tipo: incumplimiento
+    requisitos: [A1-17]
+    aceptables: ["No"]
+    descripcion: "Proporción estable minorista con relación operacional de 95%; el límite máximo de la norma es 90%."
+    evidencias:
+      - { pagina: 6, cita: "Para los depósitos minoristas con relación operacional se usa una proporción estable de 95%" }
+  - id: D07
+    tipo: incumplimiento
+    requisitos: [A1-26]
+    aceptables: ["No"]
+    descripcion: "Piso de -2% para todas las monedas; la norma lo fija en -2% solo para UR y 0% para el resto."
+    evidencias:
+      - { pagina: 6, cita: "Tras las perturbaciones se aplica un piso de -2% a las tasas de todas las monedas." }
+  - id: D08
+    tipo: inconsistencia
+    requisitos: []
+    regla: coherencia-interna
+    aceptables: ["No"]
+    descripcion: "Objetivo interno 11,0% en el resumen ejecutivo y 10,5% en la Tabla 1."
+    evidencias:
+      - { pagina: 1, cita: "El objetivo interno de patrimonio efectivo es 11,0% de los activos ponderados por riesgo" }
+      - { pagina: 4, cita: "Objetivo interno (% de APR) 10,5%" }
+  - id: D09
+    tipo: inconsistencia
+    requisitos: []
+    regla: coherencia-interna
+    aceptables: ["No"]
+    descripcion: "Tabla 1: las filas suman 1.230.000 (y 98,4%) pero el total declarado es 1.250.000 (100,0%)."
+    evidencias:
+      - { pagina: 4, cita: "Total capital necesario 1.250.000 100,0%" }
+  - id: D10
+    tipo: supuesto_no_declarado
+    requisitos: [II.5.3-17]
+    aceptables: ["No", "Sí, con observaciones"]
+    descripcion: "Factor de estrés de PD 1,35 sin fundamento empírico ni juicio experto documentado."
+    evidencias:
+      - { pagina: 5, cita: "La PD estresada se calcula con un factor de 1,35 sobre la PD base." }
+  - id: D11
+    tipo: incumplimiento
+    requisitos: [II.5.3-15]
+    aceptables: ["No"]
+    descripcion: "No existe escenario de tensión sin mitigación: las acciones de mitigación entran desde el inicio."
+    evidencias:
+      - { pagina: 5, cita: "El escenario de tensión incorpora desde el inicio las acciones de mitigación previstas por la Gerencia." }
+  - id: D12
+    tipo: incumplimiento
+    requisitos: [II.3-02]
+    aceptables: ["No"]
+    descripcion: "Marco de apetito aprobado por el Gerente General; la norma exige aprobación del directorio."
+    evidencias:
+      - { pagina: 3, cita: "El marco de apetito por riesgo es aprobado por el Gerente General" }
+  - id: D13
+    tipo: omision
+    requisitos: [II.5.3-14]
+    aceptables: ["No"]
+    descripcion: "Solo se proyecta PE/APR; faltan capital básico/APR y capital básico/activos totales."
+    evidencias:
+      - { pagina: 5, cita: "Se proyecta el índice de patrimonio efectivo sobre APR para cada año del horizonte." }
+  - id: D14
+    tipo: incumplimiento
+    requisitos: [A1-04]
+    aceptables: ["No"]
+    descripcion: "Umbral de moneda significativa 10%; la norma lo fija en 5%."
+    evidencias:
+      - { pagina: 6, cita: "Se consideran monedas significativas aquellas que superan el 10% de los activos o pasivos del libro de banca." }
+
+controles:
+  - requisito: III-02
+    aceptables: ["Sí"]
+    evidencias: [{ pagina: 1, cita: "fue aprobado por el Directorio en sesión del 18 de marzo de 2027" }]
+  - requisito: II.1-01
+    aceptables: ["Sí"]
+    evidencias: [{ pagina: 2, cita: "El plan estratégico 2027-2029, con un horizonte de tres años, fue aprobado por el Directorio" }]
+  - requisito: II.3-03
+    aceptables: ["Sí"]
+    evidencias: [{ pagina: 3, cita: "El marco fija umbrales para cada riesgo material y un procedimiento semestral para mantenerlos actualizados." }]
+  - requisito: II.6-01
+    aceptables: ["Sí", "Sí, con observaciones"]
+    evidencias: [{ pagina: 3, cita: "La función de gestión de capital es revisada anualmente por Auditoría Interna, de forma independiente" }]
+  - requisito: III.6-05
+    aceptables: ["Sí", "Sí, con observaciones"]
+    evidencias: [{ pagina: 5, cita: "El escenario adverso supone una caída del PIB de 4% y un alza del desempleo hasta 11%." }]
+  - requisito: A1-05
+    aceptables: ["Sí", "Sí, con observaciones"]
+    evidencias: [{ pagina: 6, cita: "El Directorio fija anualmente los límites a la medida de impacto en el margen de intereses (NII)" }]
+  - requisito: A1-12
+    aceptables: ["Sí"]
+    evidencias: [{ pagina: 6, cita: "Los flujos sensibles a tasa se asignan a las 19 bandas temporales definidas en la norma." }]
+  - requisito: A1-28
+    aceptables: ["Sí"]
+    evidencias: [{ pagina: 6, cita: "se aplica un único shock paralelo de 300 pb con una compensación de 50%" }]
