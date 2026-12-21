@@ -17,8 +17,15 @@ export const Dominio = z.object({
     version: z.string().nullable(),
     sha256: z.string().length(64).nullable(),
   }),
+  /** Sector de la organización revisada: el núcleo es el mismo para todos. */
+  sector: z.enum(["banca", "caja-compensacion", "salud", "seguros", "software", "startup", "empresa", "sector-publico", "otro"]).default("otro"),
   /** Riesgos de la taxonomía del núcleo que cubre el marco (con su fuente en el marco). */
   riesgos: z.array(z.object({ id: z.enum(RIESGOS), fuente: z.string().min(1) })).default([]),
+  /** Riesgos propios del sector que el núcleo no tiene (p. ej. «clinico» en salud), con su fuente en el marco. */
+  riesgos_sector: z
+    .array(z.object({ id: z.string().regex(/^[a-z0-9-]+$/), nombre: z.string().min(1), descripcion: z.string().min(1), fuente: z.string().min(1) }))
+    .default([])
+    .refine((rs) => rs.every((r) => !(RIESGOS as readonly string[]).includes(r.id)), { message: "un riesgo de sector no puede repetir un id del núcleo" }),
   especialistas: z.array(z.object({ id: z.string().min(1), nombre: z.string().min(1), prompt: z.string().min(1) })),
   escala_severidad: z.string().nullable(),
   plantilla_plan: z.string().nullable(),

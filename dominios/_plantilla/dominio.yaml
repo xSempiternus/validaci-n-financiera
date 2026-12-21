@@ -1,8 +1,18 @@
-# Copiar esta carpeta para crear un dominio nuevo (p. ej. validacion-software, salud, startup).
+# Copiar esta carpeta para crear un dominio nuevo. Un dominio = un marco de referencia + sus especialistas.
+# Sirve para cualquier organización: el núcleo (verificador, comparador, exportes, frontend) no cambia.
 id: nuevo-dominio
-nombre: "Nombre descriptivo"
-marco: { tipo: norma, emisor: null, referencia: null, archivo: null, version: null, sha256: null }
-especialistas: []
-escala_severidad: null
+nombre: "Nombre descriptivo (organización · marco)"
+sector: otro   # banca | caja-compensacion | salud | seguros | software | startup | empresa | sector-publico | otro
+marco:
+  tipo: norma  # norma | estandar | politica | criterios (p. ej. lista de verificación interna o de un inversionista)
+  emisor: null
+  referencia: null
+  archivo: null   # PDF en data/normas/ (público) o data/clientes/ (privado, no se versiona)
+  version: null
+  sha256: null
+riesgos: []        # ids de packages/core/src/taxonomia.ts que el marco cubre, con { id, fuente: "p. N" }
+riesgos_sector: [] # riesgos propios del sector: { id, nombre, descripcion, fuente }
+especialistas: []  # { id, nombre, prompt: especialistas/<id>.md }
+escala_severidad: null   # la entrega el usuario; sin escala, severidad = «pendiente»
 plantilla_plan: null
 plantilla_informe: null

@@ -1,0 +1,650 @@
+[
+ {
+  "requisitoId": "II-06",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que extensión y profundidad del análisis sean proporcionales al grado de sofisticación de las actividades. El documento no justifica la profundidad del análisis respecto de la complejidad del banco ni explica sus enfoques de cálculo de APR.",
+  "busquedaAusencia": "Se buscó 'proporcional', 'sofisticación', 'complejidad', 'enfoque estándar' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.2-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige medir el riesgo inherente con enfoque bruto (sin controles ni mitigación). El documento solo indica que el perfil inherente se califica en Alto/Medio/Bajo, sin declarar si la calificación es bruta o neta de controles y mitigadores.",
+  "busquedaAusencia": "Se buscó 'bruto', 'neto', 'control', 'mitigación' (en contexto de perfil inherente) en págs. 1–6: solo aparece mitigación en pruebas de tensión (pág. 5), no en la medición del riesgo inherente.",
+  "supuestos": [
+   "Se supone que la escala Alto/Medio/Bajo de pág. 2 es la única medición del riesgo inherente."
+  ]
+ },
+ {
+  "requisitoId": "II.2-04",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El perfil de riesgo inherente de cada riesgo material se califica en tres niveles: Alto, Medio y Bajo."
+   }
+  ],
+  "observacion": "La norma pide que la valoración se apoye en datos cuantitativos siempre que sea posible (exposición y calidad). El documento solo informa una calificación cualitativa de tres niveles, sin métricas ni índices cuantitativos de exposición o calidad por riesgo.",
+  "busquedaAusencia": "Se buscó 'exposición', 'índice', 'indicador', 'métrica' en págs. 1–6: sin métricas de perfil de riesgo.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.1-02",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que el directorio apruebe los modelos y/o metodologías usados en la administración del capital. El documento no identifica modelos de capital ni registra su aprobación por el Directorio (solo la del IAPE y del plan estratégico).",
+  "busquedaAusencia": "Se buscó 'modelo', 'metodología', 'aprob' en págs. 1–6: el Directorio aprueba el IAPE (pág. 1) y el plan estratégico (pág. 2); no hay aprobación de modelos/metodologías de capital.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.1-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige una política de gestión de capital con procedimiento para ejercicios de tensión que asigne roles (directorio, parámetros, riesgos, gestión de capital). El documento describe la frecuencia y escenarios de las pruebas, pero no una política ni procedimiento con asignación de roles.",
+  "busquedaAusencia": "Se buscó 'política de gestión de capital', 'procedimiento', 'rol', 'responsable' en págs. 1–6: sin resultados para ejercicios de tensión.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.2-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige documentar, por riesgo material, herramientas y procedimientos indicando metodología de medición, admisión, reporte, control y sistemas. Para crédito, mercado, operacional y concentración no se documenta metodología ni sistemas; solo se entrega el capital asignado (Tabla 1). La sección 8 trata RMLB, que el propio banco declara no material.",
+  "busquedaAusencia": "Se buscó 'metodología', 'sistema', 'admisión', 'reporte', 'control' en págs. 1–6: sin resultados para los riesgos materiales.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.1-01",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Total capital necesario 1.250.000 100,0%"
+   }
+  ],
+  "observacion": "La norma exige expresar el capital necesario en valores nominales y en términos de APR. La Tabla 1 solo lo expresa en miles de pesos y como % del total; no hay expresión en % de APR ni se informa el monto de APR para derivarla. Además, el objetivo interno difiere entre pág. 1 (11,0%) y pág. 4 (10,5%).",
+  "busquedaAusencia": "Se buscó 'APR', 'activos ponderados' en págs. 1–6: solo aparecen para el objetivo interno (págs. 1 y 4) y el índice PE/APR (pág. 5), no para el capital necesario.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.1-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige metodologías para medir todos los riesgos materiales. El documento cuantifica capital para crédito, mercado, operacional y concentración (Tabla 1), pero no describe la metodología de medición de ninguno.",
+  "busquedaAusencia": "Se buscó 'metodología', 'modelo', 'medición' en págs. 1–6: sin descripción metodológica para los riesgos materiales.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.1-04",
+  "cumple": "No aplica",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "Se consideran no materiales los riesgos reputacional, estratégico y de tasa de interés del libro de banca."
+   }
+  ],
+  "observacion": "La norma pide metodologías propias para calificar y ordenar los riesgos materiales de difícil cuantificación (p. ej. estratégico, reputacional). El banco declara esos riesgos como no materiales y todos sus riesgos materiales se cuantifican en Tabla 1, por lo que el requisito no aplica. La justificación de esa no materialidad no se presenta y debe revisarse en la familia correspondiente.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se acepta la clasificación de materialidad del banco (pág. 2), que no se fundamenta en el documento."
+  ]
+ },
+ {
+  "requisitoId": "II.5.1-05",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Riesgo de crédito 820.000 65,6%"
+   },
+   {
+    "pagina": 4,
+    "cita": "Riesgo de mercado 145.000 11,6%"
+   },
+   {
+    "pagina": 4,
+    "cita": "Riesgo operacional 190.000 15,2%"
+   },
+   {
+    "pagina": 4,
+    "cita": "Riesgo de concentración 75.000 6,0%"
+   }
+  ],
+  "observacion": "La norma exige traducir la medición de cada riesgo material en consumo de capital. La Tabla 1 asigna capital a cada uno de los cuatro riesgos materiales. Observaciones: no se explica cómo se pasa de la medición al capital, y la relación con el objetivo interno es ambigua (11,0% en pág. 1 vs 10,5% en pág. 4).",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.1-06",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige técnicas de cuantificación proporcionales al alcance y complejidad de las actividades. El documento no describe las técnicas ni justifica su proporcionalidad.",
+  "busquedaAusencia": "Se buscó 'proporcional', 'complejidad', 'técnica' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.1-07",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Total capital necesario 1.250.000 100,0%"
+   },
+   {
+    "pagina": 4,
+    "cita": "Riesgo de crédito 820.000 65,6%"
+   },
+   {
+    "pagina": 4,
+    "cita": "Riesgo de mercado 145.000 11,6%"
+   },
+   {
+    "pagina": 4,
+    "cita": "Riesgo operacional 190.000 15,2%"
+   },
+   {
+    "pagina": 4,
+    "cita": "Riesgo de concentración 75.000 6,0%"
+   }
+  ],
+  "observacion": "La norma permite calcular las necesidades totales por simple adición del capital de cada riesgo. En la Tabla 1 la suma de los cuatro riesgos es 820.000+145.000+190.000+75.000 = 1.230.000, pero el total informado es 1.250.000 (diferencia de 20.000 no explicada). Los porcentajes (65,6+11,6+15,2+6,0 = 98,4%) también se calculan sobre 1.250.000 y no suman el 100,0% declarado. El total no es reproducible como suma simple.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-01",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "El escenario adverso supone una caída del PIB de 4% y un alza del desempleo hasta 11%."
+   }
+  ],
+  "observacion": "La norma exige considerar el impacto del ciclo económico y factores coyunturales externos sobre la fortaleza patrimonial. El escenario adverso incorpora variables de ciclo (PIB y desempleo). Observaciones: no hay otros factores externos (tasas, tipo de cambio, mercados) pese a que mercado es riesgo material, y no se muestra el impacto sobre el patrimonio.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-02",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "Se proyecta el índice de patrimonio efectivo sobre APR para cada año del horizonte."
+   }
+  ],
+  "observacion": "La norma exige examinar recursos futuros y requisitos de capital regulatorio en escenarios adversos. El documento declara proyectar el índice PE/APR por año, pero no presenta cifras de patrimonio disponible ni de requerimientos bajo el escenario adverso, y la proyección incluye mitigación desde el inicio (pág. 5).",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se supone que la proyección del índice PE/APR de pág. 5 corresponde al escenario adverso."
+  ]
+ },
+ {
+  "requisitoId": "II.5.3-03",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "La PD estresada se calcula con un factor de 1,35 sobre la PD base."
+   },
+   {
+    "pagina": 2,
+    "cita": "Los riesgos materiales identificados son: crédito, mercado, operacional y concentración."
+   }
+  ],
+  "observacion": "La norma exige pruebas de tensión rigurosas que integren todos los riesgos. El único canal de estrés descrito es la PD (riesgo de crédito); no se estresan mercado, operacional ni concentración, que el banco declara materiales.",
+  "busquedaAusencia": "Se buscó 'mercado', 'operacional', 'concentración' en la sección de pruebas de tensión (pág. 5): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige considerar los resultados de las pruebas al evaluar la adecuación del capital y para los planes de contingencia. El documento no indica uso de los resultados en ninguna de las dos decisiones.",
+  "busquedaAusencia": "Se buscó 'contingencia', 'adecuación', 'resultado' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-05",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige planes de contingencia con estrategias por escenario, indicadores de alerta temprana, protocolos de decisión y comités. Ninguno de los cuatro elementos aparece.",
+  "busquedaAusencia": "Se buscó 'contingencia', 'alerta temprana', 'protocolo', 'comité' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-06",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "nivel que el banco cumple holgadamente en el escenario base"
+   }
+  ],
+  "observacion": "La norma exige cumplir el objetivo interno en escenario normal y al menos el mínimo regulatorio en tensión. Solo se afirma, sin cifras, el cumplimiento en el escenario base; no se muestra el cumplimiento del mínimo regulatorio bajo tensión. Además el objetivo interno es inconsistente (11,0% pág. 1 vs 10,5% pág. 4).",
+  "busquedaAusencia": "Se buscó 'mínimo regulatorio', 'requerimiento mínimo', 'cumple' en págs. 1–6: solo la afirmación de pág. 1 para el escenario base.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-07",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)"
+   },
+   {
+    "pagina": 2,
+    "cita": "El plan estratégico 2027-2029, con un horizonte de tres años, fue aprobado por el Directorio"
+   }
+  ],
+  "observacion": "La norma exige un horizonte de tensión similar al del proceso de planificación. El horizonte del escenario de tensión no se define (pág. 5 solo dice 'cada año del horizonte'); la planificación de capital usa 2 años mientras el plan estratégico usa 3, por lo que no puede establecerse la equivalencia.",
+  "busquedaAusencia": "Se buscó 'horizonte' en págs. 1–6: págs. 2, 4 y 5; la de pág. 5 no indica duración.",
+  "supuestos": [
+   "Se supone que el horizonte de tensión es el de la planificación de capital (2 años)."
+  ]
+ },
+ {
+  "requisitoId": "II.5.3-08",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige un procedimiento de ejercicios de tensión según el Anexo 2, con roles (directorio, parámetros, PD y LGD, gestión de capital). El documento no describe procedimiento ni asigna roles.",
+  "busquedaAusencia": "Se buscó 'procedimiento', 'rol', 'responsab', 'LGD' en págs. 1–6: sin resultados en pruebas de tensión.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-09",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige ejercicios en base a los parámetros agregados que entrega la Comisión y a estimaciones internas, con reporte. El documento describe solo supuestos propios (PIB, desempleo, factor PD) sin referencia a parámetros de la CMF ni a su reporte.",
+  "busquedaAusencia": "Se buscó 'CMF', 'Comisión', 'parámetros' en págs. 1–6: la CMF solo aparece por la fecha de envío del IAPE (pág. 1).",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-10",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)"
+   },
+   {
+    "pagina": 2,
+    "cita": "El plan estratégico 2027-2029, con un horizonte de tres años, fue aprobado por el Directorio"
+   }
+  ],
+  "observacion": "La norma exige ejercicios con el mismo horizonte de 3 años que el plan de negocios. Las proyecciones de capital cubren solo 2 años (2027–2028), mientras el plan estratégico es 2027–2029 (3 años): horizonte insuficiente e inconsistente con el plan.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-11",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige, en escenario base, proyectar el patrimonio efectivo disponible por componentes (con dividendos y emisiones). No hay proyección por componentes.",
+  "busquedaAusencia": "Se buscó 'capital básico', 'componente', 'dividendo', 'emisión', 'bonos' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-12",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "El objetivo interno de patrimonio efectivo es 11,0% de los activos ponderados por riesgo"
+   },
+   {
+    "pagina": 4,
+    "cita": "Objetivo interno (% de APR) 10,5%"
+   }
+  ],
+  "observacion": "La norma exige que en el escenario base los requerimientos se calculen con el objetivo interno y que los consumos deriven del plan de negocios por línea. El documento informa dos objetivos internos distintos (11,0% y 10,5%), por lo que no se puede determinar cuál se usa; tampoco se muestran consumos por línea de negocio derivados del plan.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-13",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige APR proyectados netos de provisiones, considerando pérdidas esperadas. No se proyectan APR ni se trata provisiones o pérdida esperada.",
+  "busquedaAusencia": "Se buscó 'provisiones', 'pérdida esperada', 'neto' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-14",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "Se proyecta el índice de patrimonio efectivo sobre APR para cada año del horizonte."
+   }
+  ],
+  "observacion": "La norma exige proyectar tres índices: PE/APR, capital básico/APR y capital básico/activos totales. Solo se proyecta PE/APR.",
+  "busquedaAusencia": "Se buscó 'capital básico', 'activos totales', 'apalancamiento' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-15",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "El escenario de tensión incorpora desde el inicio las acciones de mitigación previstas por la Gerencia."
+   }
+  ],
+  "observacion": "La norma exige una versión del escenario de tensión sin medidas de mitigación, manteniendo las trayectorias de la cartera. El documento declara que la mitigación se incorpora desde el inicio, por lo que no existe la versión sin mitigación.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-16",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que el escenario de tensión refleje el impacto en gasto de cartera y pérdidas esperadas. Solo se describe el estrés de la PD (factor 1,35); no se cuantifica el gasto de cartera ni la pérdida esperada estresada.",
+  "busquedaAusencia": "Se buscó 'gasto', 'provisión', 'pérdida esperada', 'LGD' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-17",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "La PD estresada se calcula con un factor de 1,35 sobre la PD base."
+   }
+  ],
+  "observacion": "La norma exige fundamentos empíricos y/o juicio experto sólido para los impactos en PD y/o LGD. El factor 1,35 se aplica sin justificación (ni modelo satélite, datos históricos o juicio documentado) ni vínculo con las variables del escenario; la LGD no se trata.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-18",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "El escenario de tensión incorpora desde el inicio las acciones de mitigación previstas por la Gerencia."
+   }
+  ],
+  "observacion": "La norma exige un escenario con mitigación derivado de acciones del banco, con las acciones descritas. Las acciones 'previstas por la Gerencia' no se describen ni cuantifican, y al estar mezcladas desde el inicio no se distingue su efecto.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.3-19",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige proponer acciones de mitigación ante déficit frente al objetivo interno o los mínimos. Al no presentarse resultados del escenario de tensión, no se puede verificar si hay déficit, y las acciones de mitigación no se describen.",
+  "busquedaAusencia": "Se buscó 'déficit', 'acción', 'mitigación' en págs. 1–6: solo la mención genérica de pág. 5.",
+  "supuestos": [
+   "Se supone que puede existir déficit en tensión, ya que no se informan resultados."
+  ]
+ },
+ {
+  "requisitoId": "II.6-04",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "La función de gestión de capital es revisada anualmente por Auditoría Interna"
+   }
+  ],
+  "observacion": "La norma exige que la revisión cubra la razonabilidad y validez de variables y supuestos del proceso. Auditoría Interna revisa la 'función de gestión de capital', sin indicar que evalúe variables o supuestos; tampoco hay supuestos explícitos justificados (p. ej. factor PD 1,35).",
+  "busquedaAusencia": "Se buscó 'supuesto', 'razonabilidad', 'validez', 'validación' en págs. 1–6: sin resultados.",
+  "supuestos": [
+   "Se supone que el alcance de la revisión de Auditoría Interna es solo el señalado en pág. 3."
+  ]
+ },
+ {
+  "requisitoId": "II.6-05",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "La función de gestión de capital es revisada anualmente por Auditoría Interna"
+   }
+  ],
+  "observacion": "La norma exige revisar la calidad de las metodologías, pruebas de tensión, supuestos e insumos. No hay evidencia de revisión o validación de la metodología de tensión; la revisión de Auditoría Interna se limita a la función de gestión de capital.",
+  "busquedaAusencia": "Se buscó 'validación', 'revisión', 'calidad' en págs. 1–6: solo la revisión de pág. 3.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-02",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige usar el enfoque y resultados regulatorios para crédito, mercado y operacional, añadiendo aspectos no considerados. El documento no indica el enfoque usado ni ajustes al regulatorio.",
+  "busquedaAusencia": "Se buscó 'regulatorio', 'estándar', 'enfoque', 'ajuste' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-03",
+  "cumple": "No aplica",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "El presente informe cubre al banco a nivel consolidado local"
+   }
+  ],
+  "observacion": "La norma exige explicar diferencias metodológicas si se usan distintos niveles de consolidación. El informe cubre un único nivel (consolidado local), por lo que no hay diferencias que explicar.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige conciliar las cifras de capital interno y regulatorio. No existe conciliación; además el total de capital interno (1.250.000) no cuadra con la suma de riesgos (1.230.000).",
+  "busquedaAusencia": "Se buscó 'concilia', 'regulatorio', 'patrimonio efectivo' (montos) en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-05",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "Las pruebas de tensión se realizan anualmente con un escenario base y un escenario adverso."
+   },
+   {
+    "pagina": 5,
+    "cita": "El escenario adverso supone una caída del PIB de 4% y un alza del desempleo hasta 11%."
+   }
+  ],
+  "observacion": "La norma exige informar resultados de las pruebas anuales en escenarios base y adverso, con descripción de escenarios. Se describe sucintamente el escenario adverso, pero el base no se describe y no se presentan resultados numéricos de ninguno.",
+  "busquedaAusencia": "Se buscó cifras de resultados de tensión (índices, montos) en págs. 5 y 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-06",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige describir los ejercicios de back-testing anuales. No se menciona back-testing.",
+  "busquedaAusencia": "Se buscó 'back-testing', 'backtesting', 'contraste', 'comparación con lo real' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-09",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige explicar los planes de contingencia. No se mencionan (consistente con II.5.3-05).",
+  "busquedaAusencia": "Se buscó 'contingencia', 'plan de acción' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-09",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "La parte estable de los depósitos a la vista se estima con datos de los últimos 3 años."
+   }
+  ],
+  "observacion": "La norma indica que los modelos internos de RMLB no requieren aprobación previa pero son examinados en el IAPE y evaluaciones de gestión. El documento usa un modelo interno (parte estable de depósitos a la vista), pero no lo documenta ni presenta su validación; solo menciona la ventana de 3 años de datos.",
+  "busquedaAusencia": "Se buscó 'modelo', 'validación', 'back-testing' en pág. 6 y págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-01",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige objetivos de las pruebas claramente articulados y formalmente adoptados. No se enuncian objetivos ni su aprobación.",
+  "busquedaAusencia": "Se buscó 'objetivo' (de las pruebas), 'aprob' en pág. 5 y págs. 1–6: los 'objetivos' hallados se refieren al objetivo interno de capital.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige usar las pruebas como herramienta de gestión que informe decisiones comerciales, de capital y liquidez. El documento no relaciona los resultados con ninguna decisión.",
+  "busquedaAusencia": "Se buscó 'decisión', 'gestión', 'liquidez' en págs. 1–6: sin resultados vinculados a pruebas de tensión.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-05",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "La PD estresada se calcula con un factor de 1,35 sobre la PD base."
+   }
+  ],
+  "observacion": "La norma exige modelos y metodologías apropiadas para evaluar el impacto de los escenarios. El único mecanismo es un factor fijo de 1,35 sobre la PD, sin modelo satélite que vincule PIB/desempleo con las variables de riesgo, y sin metodología para otros riesgos.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-06",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige revisar periódicamente las pruebas. El documento indica que se realizan anualmente, pero no que el programa (escenarios, metodología) se revise.",
+  "busquedaAusencia": "Se buscó 'revis', 'actualiz' en pág. 5 y págs. 1–6: solo revisiones del apetito (pág. 3) y de la función de capital (pág. 3).",
+  "supuestos": [
+   "Se distingue la ejecución anual de la revisión del programa de pruebas."
+  ]
+ },
+ {
+  "requisitoId": "A2-08",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige contemplar opiniones de toda la organización y diversas perspectivas y técnicas. Solo se menciona la Gerencia (mitigación) y una única técnica (factor PD).",
+  "busquedaAusencia": "Se buscó 'áreas', 'comité', 'participación', 'negocio' en págs. 1–6: sin resultados para pruebas de tensión.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-11",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige evaluar regularmente la efectividad de las pruebas. No hay evidencia de esa evaluación.",
+  "busquedaAusencia": "Se buscó 'efectividad', 'evaluación', 'validación' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-12",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "El escenario adverso supone una caída del PIB de 4% y un alza del desempleo hasta 11%."
+   },
+   {
+    "pagina": 5,
+    "cita": "La PD estresada se calcula con un factor de 1,35 sobre la PD base."
+   }
+  ],
+  "observacion": "La norma exige escenarios suficientemente severos que capturen los riesgos materiales y relevantes. No se justifica la severidad (caída de PIB 4%, desempleo 11%) frente a la historia, y el escenario solo captura riesgo de crédito vía PD, dejando fuera mercado, operacional y concentración (materiales).",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-13",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "Las pruebas de tensión se realizan anualmente con un escenario base y un escenario adverso."
+   }
+  ],
+  "observacion": "La norma exige una amplia variedad de escenarios con interacciones y retroalimentación. Solo hay un escenario adverso y no se tratan interacciones ni efectos de segunda vuelta.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-14",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige determinar escenarios que amenacen la viabilidad (prueba inversa). No existe.",
+  "busquedaAusencia": "Se buscó 'inversa', 'reverse', 'viabilidad' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-15",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige considerar presiones simultáneas en financiamiento y activos. El escenario no incluye canal de liquidez/financiamiento.",
+  "busquedaAusencia": "Se buscó 'liquidez', 'financiamiento', 'fondeo' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-16",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "El escenario de tensión incorpora desde el inicio las acciones de mitigación previstas por la Gerencia."
+   }
+  ],
+  "observacion": "La norma exige desafiar sistemáticamente la efectividad de las técnicas de mitigación. El documento incorpora la mitigación desde el inicio, sin estresar garantías ni coberturas ni desafiar su efectividad.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-17",
+  "cumple": "No aplica",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El banco concentra su actividad en créditos comerciales a pymes y créditos de consumo"
+   }
+  ],
+  "observacion": "La norma exige cubrir productos complejos y especializados como securitizaciones. El modelo de negocio descrito (créditos comerciales a pymes y consumo) no incluye productos complejos.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se supone que el banco no mantiene securitizaciones ni otros productos complejos, ya que el documento no los menciona."
+  ]
+ },
+ {
+  "requisitoId": "A2-18",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige considerar riesgos residuales de productos complejos y del uso de técnicas de mitigación. Aunque no hay productos complejos, el escenario incorpora acciones de mitigación y no se considera ningún riesgo residual asociado.",
+  "busquedaAusencia": "Se buscó 'residual', 'garantía', 'colateral' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-19",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "Se consideran no materiales los riesgos reputacional, estratégico y de tasa de interés del libro de banca."
+   }
+  ],
+  "observacion": "La norma exige que las pruebas capturen el riesgo reputacional. El banco lo declara no material y la sección de pruebas de tensión no incluye canal reputacional.",
+  "busquedaAusencia": "Se buscó 'reputacional' en pág. 5: sin resultados; solo aparece en pág. 2 como no material.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A3-03",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "El escenario de tensión incorpora desde el inicio las acciones de mitigación previstas por la Gerencia."
+   }
+  ],
+  "observacion": "La norma indica completar la fila 10.2 con N/A solo cuando las pruebas no derivan en acciones de mitigación. Aquí sí hay acciones de mitigación (incorporadas desde el inicio), por lo que no corresponde N/A y deberían informarse; el documento no las describe ni presenta el formato con la fila 10.2.",
+  "busquedaAusencia": "Se buscó '10.2', 'N/A', 'formato' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ }
+]

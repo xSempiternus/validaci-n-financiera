@@ -1,0 +1,585 @@
+[
+ {
+  "requisitoId": "I-01",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "Los riesgos\nmateriales identificados son: crédito, mercado, operacional y concentración."
+   },
+   {
+    "pagina": 4,
+    "cita": "Tabla 1. Capital necesario por riesgo material (miles de pesos)"
+   },
+   {
+    "pagina": 4,
+    "cita": "Total capital necesario 1.250.000 100,0%"
+   }
+  ],
+  "observacion": "La norma exige un proceso de autoevaluación que valore los riesgos relevantes y estime resguardos para todos los riesgos materiales más una holgura. El documento identifica riesgos materiales y estima capital por cada uno (total 1.250.000), pero no define una holgura explícita ni vincula el cálculo al cumplimiento previo del art. 66; además el objetivo interno aparece con dos cifras distintas (11,0% en pág. 1 y 10,5% en pág. 4).",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se asume que la Tabla 1 constituye la estimación de resguardos del proceso de autoevaluación."
+  ]
+ },
+ {
+  "requisitoId": "I-02",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "El presente informe cubre al banco a nivel consolidado local"
+   }
+  ],
+  "observacion": "La norma exige medir el objetivo interno a nivel consolidado global y también consolidado local. El documento declara cubrir solo el nivel consolidado local; no hay cálculo a nivel consolidado global.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se asume que el banco tiene o puede tener operaciones fuera del perímetro local; el documento no declara que el nivel global coincida con el local."
+  ]
+ },
+ {
+  "requisitoId": "I-03",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "El objetivo interno de patrimonio efectivo es 11,0% de los activos ponderados por riesgo"
+   },
+   {
+    "pagina": 4,
+    "cita": "Objetivo interno (% de APR) 10,5%"
+   }
+  ],
+  "observacion": "La norma exige formular el objetivo interno en términos de APR. El documento lo expresa como % de APR, pero con dos cifras inconsistentes: 11,0% (pág. 1) y 10,5% (pág. 4).",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "I-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que el objetivo interno incluya el requisito de los arts. 66 y 66 quáter (8% más cargo sistémico si aplica). El documento no desagrega el objetivo interno en componentes ni menciona el 8% ni la condición de sistémico.",
+  "busquedaAusencia": "Se buscó '8%', '66', 'quáter', 'sistémic', 'requisito', 'componente' en págs. 1–6: sin resultados relativos al objetivo interno.",
+  "supuestos": [
+   "No se sabe si el banco es sistémico; el documento no lo indica."
+  ]
+ },
+ {
+  "requisitoId": "I-05",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige estimar el capital para riesgos no cubiertos en pilar 1 (no inferior al cargo del art. 66 quinquies). La Tabla 1 entrega capital por crédito, mercado, operacional y concentración sin distinguir pilar 1 de pilar 2 ni compararlo con el cargo del art. 66 quinquies; el riesgo de tasa del libro de banca se declara no material.",
+  "busquedaAusencia": "Se buscó 'pilar', 'quinquies', 'pilar 2', 'no cubiertos' en págs. 1–6: sin resultados.",
+  "supuestos": [
+   "Se asume que 'concentración' podría ser un riesgo de pilar 2, pero el documento no lo identifica como tal."
+  ]
+ },
+ {
+  "requisitoId": "I-06",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige incluir en el objetivo interno los colchones de los arts. 66 bis y 66 ter (conservación y contracíclico). El documento no menciona colchones.",
+  "busquedaAusencia": "Se buscó 'colchón', 'conservación', 'contracíclico', '66 bis', '66 ter' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "I-07",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige un colchón voluntario de capital básico calibrado para absorber un escenario de tensión severo (o justificar que los colchones legales bastan). El documento realiza pruebas de tensión pero no define colchón voluntario ni lo vincula al resultado de la tensión.",
+  "busquedaAusencia": "Se buscó 'colchón', 'voluntario', 'capital básico', 'holgura' en págs. 1–6: sin resultados.",
+  "supuestos": [
+   "El requisito tiene vigencia diferida según el resumen (S-02); se evalúa igualmente porque el documento no permite concluir que no le sea exigible."
+  ]
+ },
+ {
+  "requisitoId": "I-08",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)"
+   }
+  ],
+  "observacion": "La norma exige que todas las componentes del objetivo interno se establezcan respecto de un horizonte prospectivo de 3 años. El documento estima fuentes y consumos solo para dos años (2027 y 2028) y el objetivo interno no se proyecta por componente.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II-01",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "Los riesgos\nmateriales identificados son: crédito, mercado, operacional y concentración."
+   },
+   {
+    "pagina": 4,
+    "cita": "Total capital necesario 1.250.000 100,0%"
+   },
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)"
+   }
+  ],
+  "observacion": "La norma exige identificar, medir y agregar riesgos y determinar el patrimonio necesario en un horizonte de al menos tres años. Hay identificación (pág. 2) y medición/agregación (Tabla 1), pero el horizonte de capital es de dos años, inferior al mínimo.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que la planificación incorpore la calidad del patrimonio (porcentaje de capital ordinario de nivel 1 sobre el total) bajo escenarios normales y de tensión. El documento solo proyecta el índice de patrimonio efectivo sobre APR; no hay métrica CET1/total en ningún escenario.",
+  "busquedaAusencia": "Se buscó 'CET1', 'capital ordinario', 'nivel 1', 'calidad', 'capital básico' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II-04",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Total capital necesario 1.250.000 100,0%"
+   }
+  ],
+  "observacion": "La norma exige calcular las necesidades de patrimonio efectivo por nivel (CET1, T1 y T2) con la holgura que defina el directorio. El documento entrega solo un total por riesgo, sin desagregación por nivel de capital ni holgura definida por el Directorio.",
+  "busquedaAusencia": "Se buscó 'CET1', 'T1', 'T2', 'nivel 1', 'nivel 2', 'holgura' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II-07",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El banco concentra su actividad en créditos comerciales a pymes y créditos de consumo en la zona sur del\npaís."
+   },
+   {
+    "pagina": 2,
+    "cita": "Los riesgos\nmateriales identificados son: crédito, mercado, operacional y concentración."
+   },
+   {
+    "pagina": 3,
+    "cita": "El marco de apetito por riesgo es aprobado por el Gerente General y revisado cada dos años."
+   },
+   {
+    "pagina": 3,
+    "cita": "5. Gobierno de la gestión de capital"
+   },
+   {
+    "pagina": 4,
+    "cita": "6. Capital necesario y planificación"
+   },
+   {
+    "pagina": 3,
+    "cita": "La función de gestión de capital es revisada anualmente por Auditoría Interna"
+   }
+  ],
+  "observacion": "La norma exige definiciones en al menos seis elementos: modelo de negocio, riesgos materiales, apetito, gobierno, fortaleza patrimonial y control interno. El documento cubre los seis con secciones breves, pero con debilidades: el apetito lo aprueba el Gerente General (no el Directorio), la fortaleza patrimonial tiene horizonte de 2 años y el control interno se limita a una revisión de Auditoría Interna.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se asume que la revisión de Auditoría Interna de la pág. 3 representa el elemento de control interno."
+  ]
+ },
+ {
+  "requisitoId": "II.1-01",
+  "cumple": "Sí",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El plan estratégico 2027-2029, con un horizonte de tres años, fue aprobado por el Directorio"
+   }
+  ],
+  "observacion": "La norma exige un plan estratégico de mediano plazo con horizonte de al menos 3 años. El documento declara un plan 2027-2029 con horizonte de tres años aprobado por el Directorio.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.1-03",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "proyecta\nun crecimiento anual de colocaciones de 6%"
+   }
+  ],
+  "observacion": "La norma exige proyecciones de los parámetros financieros de las principales líneas de negocio y mercados. El documento solo indica un crecimiento anual agregado de colocaciones de 6%, sin proyecciones por línea (pymes, consumo) ni por mercado.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.1-04",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El plan estratégico 2027-2029, con un horizonte de tres años, fue aprobado por el Directorio"
+   },
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)"
+   }
+  ],
+  "observacion": "La norma exige que el plan estratégico sea la base para proyectar consumos de capital. El plan cubre 2027-2029 pero los consumos de capital se proyectan solo a 2027-2028 ligados al 'ciclo presupuestario', sin trazabilidad explícita al plan estratégico.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.3-04",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "El marco de apetito por riesgo es aprobado por el Gerente General y revisado cada dos años."
+   },
+   {
+    "pagina": 1,
+    "cita": "El objetivo interno de patrimonio efectivo es 11,0% de los activos ponderados por riesgo"
+   },
+   {
+    "pagina": 4,
+    "cita": "Objetivo interno (% de APR) 10,5%"
+   }
+  ],
+  "observacion": "La norma exige coherencia entre apetito, objetivo interno y planificación de capital. El marco de apetito no contiene cifras que se vinculen con el objetivo interno, y el propio objetivo interno es incoherente entre secciones (11,0% vs 10,5%).",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.1-03",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "fue aprobado por el Directorio en sesión del\n18 de marzo de 2027"
+   },
+   {
+    "pagina": 1,
+    "cita": "El objetivo interno de patrimonio efectivo es 11,0% de los activos ponderados por riesgo"
+   }
+  ],
+  "observacion": "La norma exige que el directorio apruebe el objetivo interno considerando su composición y fuentes internas y externas de capital (y política de dividendos). El Directorio aprobó el informe, pero el objetivo interno no muestra composición, fuentes internas/externas ni política de dividendos.",
+  "busquedaAusencia": "Se buscó 'composición', 'fuentes', 'dividend', 'emisión', 'externas' en págs. 1–6: solo aparece 'fuentes y consumos' (pág. 4) sin detalle.",
+  "supuestos": [
+   "Se asume que la aprobación del informe por el Directorio incluye la del objetivo interno."
+  ]
+ },
+ {
+  "requisitoId": "II.5.1-02",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "Las pruebas de tensión se realizan anualmente con un escenario base y un escenario adverso."
+   },
+   {
+    "pagina": 5,
+    "cita": "Se proyecta el índice de patrimonio efectivo sobre APR para cada año del horizonte."
+   },
+   {
+    "pagina": 5,
+    "cita": "El escenario de tensión incorpora desde el inicio las acciones de mitigación previstas por la Gerencia."
+   }
+  ],
+  "observacion": "La norma exige que la evaluación de fortaleza patrimonial considere la planificación de capital de mediano plazo incorporando escenarios de tensión. El documento proyecta el índice de patrimonio efectivo bajo escenario base y adverso, pero el horizonte de planificación es de 2 años y el escenario de tensión incorpora la mitigación desde el inicio, sin mostrar el resultado antes de mitigación.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.2-01",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "proyecta\nun crecimiento anual de colocaciones de 6%"
+   }
+  ],
+  "observacion": "La norma exige que el plan describa claramente las necesidades de capital en relación con el crecimiento proyectado del balance, escenarios, fusiones, tolerancia al riesgo y acceso a capital externo. El documento indica crecimiento de colocaciones de 6% pero no traduce ese crecimiento en necesidades de capital ni aborda acceso a capital externo o fusiones.",
+  "busquedaAusencia": "Se buscó 'capital externo', 'fusión', 'adquisición', 'necesidades de capital' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.2-02",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Total capital necesario 1.250.000 100,0%"
+   }
+  ],
+  "observacion": "La norma exige que el objetivo interno por nivel (CET1, T1, T2) sea la base para proyectar necesidades de capital por riesgo de crédito, mercado, operacional y otros. La Tabla 1 tiene capital por riesgo, pero solo para un período y sin objetivo interno por nivel como base.",
+  "busquedaAusencia": "Se buscó 'CET1', 'T1', 'T2', 'nivel' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.2-03",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)"
+   }
+  ],
+  "observacion": "La norma exige estimar fuentes y consumos de capital en un período no inferior a tres años. El documento los estima para dos años (2027 y 2028), contradiciendo el mínimo; además no presenta la tabla de fuentes y consumos.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.2-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige proyectar utilidades capitalizadas, dividendos, emisiones de acciones e híbridos, y consumos por crecimiento, perfil de riesgo y fusiones. El documento no proyecta ninguna de estas partidas.",
+  "busquedaAusencia": "Se buscó 'utilidad', 'dividend', 'emisión', 'acciones', 'híbrid', 'capitaliz' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.5.2-05",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "nivel que el banco\ncumple holgadamente en el escenario base"
+   }
+  ],
+  "observacion": "La norma exige informar la cobertura de las exigencias regulatorias futuras conforme a la planificación prevista. El documento solo afirma que cumple holgadamente el objetivo interno en el escenario base, sin analizar exigencias regulatorias futuras (mínimos, colchones) por año.",
+  "busquedaAusencia": "Se buscó 'regulatori', 'exigencia', 'mínimo', 'futur' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.6-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige revisar la integridad de los datos usados en la evaluación de suficiencia de capital. El documento no describe controles de calidad o integridad de datos; la revisión de Auditoría Interna se refiere a la función de gestión de capital, no a los datos.",
+  "busquedaAusencia": "Se buscó 'datos', 'integridad', 'calidad de datos', 'control' en págs. 1–6: solo aparece 'datos' en pág. 6 (serie de depósitos), sin referencia a integridad.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III-03",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "Los riesgos\nmateriales identificados son: crédito, mercado, operacional y concentración."
+   },
+   {
+    "pagina": 2,
+    "cita": "Se consideran no materiales los riesgos reputacional, estratégico y de tasa de interés del libro de banca."
+   }
+  ],
+  "observacion": "La norma exige que el IAPE se centre en los riesgos materiales y aspectos relevantes. El documento distingue riesgos materiales y no materiales y cuantifica solo los materiales; sin embargo dedica la sección 8 al riesgo de tasa del libro de banca, que declara no material, y no fundamenta la calificación de materialidad.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III-06",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige incluir un cuadro resumen del proceso según el formato del Anexo 3. El documento no contiene ese cuadro; la Tabla 1 no sigue el formato (sin columnas de requerimiento legal y medición interna).",
+  "busquedaAusencia": "Se buscó 'cuadro resumen', 'Anexo 3', 'requerimiento legal', 'medición interna' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III-07",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige un informe de auditoría interna sobre la consistencia de las cifras contenidas. El documento solo menciona una revisión anual de la función de gestión de capital por Auditoría Interna, no un informe sobre consistencia de cifras; además hay cifras inconsistentes (objetivo interno 11,0% vs 10,5%).",
+  "busquedaAusencia": "Se buscó 'informe de auditoría', 'consistencia', 'cifras' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.1-01",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "El presente informe cubre al banco a nivel consolidado local"
+   },
+   {
+    "pagina": 1,
+    "cita": "fue aprobado por el Directorio en sesión del\n18 de marzo de 2027"
+   },
+   {
+    "pagina": 1,
+    "cita": "La unidad responsable de su elaboración es la Gerencia de Riesgos."
+   },
+   {
+    "pagina": 1,
+    "cita": "nivel que el banco\ncumple holgadamente en el escenario base"
+   }
+  ],
+  "observacion": "La norma exige un resumen ejecutivo con entidad, nivel de consolidación, conclusiones, cambios significativos, unidad responsable y fecha de aprobación. El resumen ejecutivo incluye entidad, consolidación (solo local), conclusión, unidad responsable y fecha de aprobación, pero omite los cambios significativos respecto del período anterior.",
+  "busquedaAusencia": "Se buscó 'cambio', 'respecto del año anterior', 'variación' en pág. 1: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.2-01",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El banco concentra su actividad en créditos comerciales a pymes y créditos de consumo en la zona sur del\npaís."
+   },
+   {
+    "pagina": 2,
+    "cita": "proyecta\nun crecimiento anual de colocaciones de 6%"
+   }
+  ],
+  "observacion": "La norma exige identificar y proyectar las principales líneas de actividad, mercados, geografías y productos. El documento identifica líneas (pymes, consumo) y geografía (zona sur), pero solo proyecta un crecimiento agregado de colocaciones; no hay proyecciones por línea, mercado ni producto.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.4-02",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "El marco de apetito por riesgo es aprobado por el Gerente General y revisado cada dos años."
+   }
+  ],
+  "observacion": "La norma exige explicar la correspondencia entre apetito, objetivos estratégicos, plan de negocios y plan de capital. La sección de apetito solo describe aprobación, revisión y umbrales sin cifras, y no se explica su correspondencia con el plan estratégico ni con el plan de capital.",
+  "busquedaAusencia": "Se buscó 'correspondencia', 'coherencia', 'consistente' en págs. 1–6: solo 'consistente con el ciclo presupuestario' (pág. 4), no relacionado con el apetito.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-01",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige informar el capital disponible desagregado por categoría (CET1, AT1, T2). El documento no informa el capital disponible; solo el capital necesario.",
+  "busquedaAusencia": "Se buscó 'capital disponible', 'patrimonio efectivo disponible', 'CET1', 'AT1', 'T2' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-07",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)"
+   }
+  ],
+  "observacion": "La norma exige estimar para cada año (horizonte ≥ 3 años) fuentes y consumos de capital. El documento declara un horizonte de 2 años y no presenta tabla anual de fuentes y consumos.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-08",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige explicar desviaciones respecto de la planificación del año anterior. El documento no compara cifras reales con lo planificado.",
+  "busquedaAusencia": "Se buscó 'desviación', 'año anterior', 'planificado', '2026' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.6-10",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "nivel que el banco\ncumple holgadamente en el escenario base"
+   }
+  ],
+  "observacion": "La norma exige calificar la situación de solvencia en las categorías Muy mala, Mala, Aceptable o Buena. El documento solo afirma que cumple holgadamente en el escenario base, sin asignar una categoría.",
+  "busquedaAusencia": "Se buscó 'Muy mala', 'Mala', 'Aceptable', 'Buena', 'calificación', 'solvencia' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-07",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "Se consideran no materiales los riesgos reputacional, estratégico y de tasa de interés del libro de banca."
+   },
+   {
+    "pagina": 4,
+    "cita": "Total capital necesario 1.250.000 100,0%"
+   }
+  ],
+  "observacion": "La norma exige que el capital asignado al riesgo de mercado del libro de banca (RMLB) sea proporcional al riesgo actual y al apetito. El documento declara no material el riesgo de tasa del libro de banca y la Tabla 1 no le asigna capital, pese a fijar límites NII/EVE (pág. 6); no hay cifra de capital ni vínculo con el apetito.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se asume que 'riesgo de tasa de interés del libro de banca' corresponde al RMLB."
+  ]
+ },
+ {
+  "requisitoId": "A1-15",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "La parte estable de los depósitos a la vista se estima con datos de los últimos 3 años."
+   }
+  ],
+  "observacion": "La norma exige estimar la parte estable de los depósitos a la vista con datos de al menos los últimos 5 años. El documento usa datos de los últimos 3 años, inferior al mínimo.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que las pruebas de tensión estén respaldadas por datos precisos y granulares y sistemas tecnológicos robustos. El documento no describe datos, granularidad ni sistemas de la prueba de tensión.",
+  "busquedaAusencia": "Se buscó 'datos', 'granular', 'sistema', 'tecnológ' en págs. 5–6 y 1–6: solo 'datos' en pág. 6 (depósitos), no referido a la prueba.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-10",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige una infraestructura robusta y flexible para adaptarse a escenarios diferentes. El documento solo describe un escenario base y uno adverso, sin referencia a infraestructura ni capacidad de correr escenarios nuevos.",
+  "busquedaAusencia": "Se buscó 'infraestructura', 'flexib', 'sistema', 'herramienta' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A3-01",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige informar 'RI' en el cuadro resumen para riesgos inmateriales sin cuantificación. El documento declara riesgos no materiales pero no contiene el cuadro resumen del Anexo 3 ni la marca 'RI'.",
+  "busquedaAusencia": "Se buscó 'RI', 'riesgo inmaterial', 'cuadro resumen' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A3-02",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que el objetivo interno del cuadro sea mayor o igual a la suma de las filas 7+8+9+11. Sin cuadro del Anexo 3 no es posible recalcular la desigualdad; además el objetivo interno aparece con dos valores (11,0% y 10,5%).",
+  "busquedaAusencia": "Se buscó 'cuadro resumen', 'Anexo 3', filas del cuadro en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A3-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige complementar el informe con un archivo Excel con todas las cifras del anexo. El documento no menciona ni adjunta un Excel.",
+  "busquedaAusencia": "Se buscó 'Excel', 'archivo', 'anexo' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A3-05",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028)"
+   }
+  ],
+  "observacion": "La norma exige el resumen de planificación del capital (planificación ordinaria, tensión sin y con mitigación, fuentes alternativas) para T+1 a T+3. El documento no presenta esas tablas, su horizonte es de 2 años y el escenario de tensión solo se presenta con mitigación incorporada.",
+  "busquedaAusencia": "Se buscó 'planificación', 'sin mitigación', 'fuentes alternativas' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A3-06",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 4,
+    "cita": "Tabla 1. Capital necesario por riesgo material (miles de pesos)"
+   }
+  ],
+  "observacion": "La norma exige el cuadro resumen en miles de pesos con columnas de porcentaje, monto, requerimiento legal y medición interna. La única tabla está en miles de pesos pero solo tiene columnas de capital necesario y % del total; no existe el cuadro resumen en el formato exigido.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ }
+]

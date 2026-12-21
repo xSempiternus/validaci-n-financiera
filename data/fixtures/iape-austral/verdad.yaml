@@ -6,7 +6,7 @@ documento:
   archivo: data/fixtures/iape-austral/iape-banco-austral-demo.pdf
   sha256: 4fc2789b29dc4cd6db4f91ad8f6a467a53988490c96239e43104e0e95cae625e
 dominio: cmf-ran-21-13
-nota: "Recall = defectos detectados / 14. Precisión sobre defectos + controles."
+nota: "Recall = defectos detectados / 14. Precisión sobre defectos + controles. Errata 2026-12-21: III.6-05 se retiró de controles; el especialista mostró que el documento describe el escenario adverso pero no informa resultados, que la norma exige. La errata se detectó en la corrida 2026-12-21-iape-austral (que con la verdad original midió precisión 93%)."
 
 defectos:
   - id: D01
@@ -124,9 +124,6 @@ controles:
   - requisito: II.6-01
     aceptables: ["Sí", "Sí, con observaciones"]
     evidencias: [{ pagina: 3, cita: "La función de gestión de capital es revisada anualmente por Auditoría Interna, de forma independiente" }]
-  - requisito: III.6-05
-    aceptables: ["Sí", "Sí, con observaciones"]
-    evidencias: [{ pagina: 5, cita: "El escenario adverso supone una caída del PIB de 4% y un alza del desempleo hasta 11%." }]
   - requisito: A1-05
     aceptables: ["Sí", "Sí, con observaciones"]
     evidencias: [{ pagina: 6, cita: "El Directorio fija anualmente los límites a la medida de impacto en el margen de intereses (NII)" }]
