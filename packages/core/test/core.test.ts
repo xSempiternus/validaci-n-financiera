@@ -29,10 +29,10 @@ describe("dominios", () => {
     const d = cargarDominio("dominios/cmf-ran-21-13");
     expect(d.especialistas.map((e) => e.id)).toEqual(["iape-pac", "tension", "metodologia", "datos", "gobernanza", "mercado"]);
   });
-  it("taxonomía: el RAN 21-13 no cubre liquidez ni riesgo de modelo", () => {
+  it("taxonomía general: el RAN 21-13 deja sin marco liquidez, datos, terceros y modelo", () => {
     const d = cargarDominio("dominios/cmf-ran-21-13");
-    expect(coberturaRiesgos(d.riesgos.map((r) => r.id)).sinMarco).toEqual(["liquidez", "modelo"]);
-    expect(TAXONOMIA.length).toBe(12);
+    expect(coberturaRiesgos(d.riesgos.map((r) => r.id)).sinMarco).toEqual(["liquidez", "datos-privacidad", "terceros", "modelo"]);
+    expect(TAXONOMIA.length).toBe(15);
   });
   it("sin escala entregada la severidad queda «pendiente»", () => {
     const d = cargarDominio("dominios/cmf-ran-21-13");
@@ -40,4 +40,14 @@ describe("dominios", () => {
     expect(validarSeveridad(d, "Alta")).toBe("pendiente");
   });
   it("la plantilla de dominio es válida", () => expect(cargarDominio("dominios/_plantilla").especialistas).toEqual([]));
+});
+
+describe("dominios de cualquier sector", () => {
+  it("un dominio no bancario valida con riesgos propios del sector; no puede pisar ids del núcleo", async () => {
+    const { Dominio } = await import("../src/index.js");
+    const base = { id: "hospital-x", nombre: "Hospital", marco: { tipo: "politica", emisor: null, referencia: null, archivo: null, version: null, sha256: null }, especialistas: [], escala_severidad: null, plantilla_plan: null, plantilla_informe: null };
+    const ok = Dominio.parse({ ...base, sector: "salud", riesgos: [{ id: "liquidez", fuente: "p. 3" }], riesgos_sector: [{ id: "clinico", nombre: "Clínico", descripcion: "Eventos adversos en pacientes", fuente: "p. 5" }] });
+    expect(ok.sector).toBe("salud");
+    expect(() => Dominio.parse({ ...base, riesgos_sector: [{ id: "liquidez", nombre: "x", descripcion: "x", fuente: "x" }] })).toThrow();
+  });
 });

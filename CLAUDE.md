@@ -4,7 +4,7 @@
 Consultor de riesgo (validación independiente de modelos, banca chilena), físico: analogías de sistemas dinámicos cuando ayuden. Español de Chile, breve y directo. Recomienda y cuestiona (también tus propias decisiones); si una petición es mala idea, dilo antes. No borrar trabajo sin confirmar.
 
 ## Foco
-Experto genérico en revisión de riesgo y cumplimiento aplicable a cualquier proyecto (banca, startups, software, salud, normativo). **Núcleo genérico + paquetes de dominio** (`dominios/<id>/`). Piloto: CMF RAN 21-13 completo (contexto: riesgo financiero). «Riesgo financiero» = taxonomía del núcleo (`packages/core/src/taxonomia.ts`, 12 riesgos); cada dominio declara cuáles cubre su marco y los demás quedan como «sin marco».
+Experto genérico en revisión de riesgo y cumplimiento para **cualquier organización** (bancos, cajas de compensación, hospitales, software, startups y proyectos), no solo banca. **Núcleo genérico + paquetes de dominio** (`dominios/<id>/`). Piloto: CMF RAN 21-13 completo (contexto: riesgo financiero). Taxonomía transversal del núcleo (`packages/core/src/taxonomia.ts`, 15 riesgos en 4 grupos: financiero, operacional, estratégico, cumplimiento); cada dominio declara su `sector`, los riesgos que cubre su marco (los demás quedan «sin marco») y sus `riesgos_sector` propios. Guía: `dominios/README.md`.
 
 ## Reglas no negociables
 1. **Trazabilidad**: toda afirmación cita fuente (documento, página, sección, ecuación o celda). Sin cita no hay hallazgo.
@@ -33,15 +33,17 @@ packages/db/         SQLite + Drizzle (esquema, migraciones)
 packages/verificador/ verificación de citas (determinista)
 packages/ingesta/    pdf.js → páginas, fragmentos con cajas, secciones; fixtures ficticios
 packages/marco/      requisitos del marco: carga, auditoría por código, informe de revisión
+packages/comparador/ consolida salidas de agentes, verifica citas, mide recall/precisión contra verdad.yaml
 dominios/<id>/       dominio.yaml, especialistas/, escala, plantillas   (_plantilla para crear nuevos)
 data/normas/         marcos públicos versionados (sha256)    data/clientes/ (ignorado)
 data/fixtures/       ingesta/ (PDF de prueba) · iape-austral/ (IAPE ficticio + verdad.yaml)
+data/corridas/<id>/  corrida.json, informe.md, agentes/ (salidas crudas e instrucciones)
 workers/             Python aislado para réplica cuantitativa (fase posterior)
 docs/arquitectura.html  diagrama + monitor simulado
 ```
 
 ## Comandos
-`pnpm test` (vitest) · `pnpm typecheck` · `pnpm fixture` (regenera fixtures de ingesta) · `pnpm marco dominios/<id>` (audita requisitos y genera docs/requisitos-<id>.md) · `npx drizzle-kit generate` (migraciones) · `pnpm --filter @vf/api dev`.
+`pnpm test` (vitest) · `pnpm typecheck` · `pnpm fixture` (regenera fixtures de ingesta) · `pnpm marco dominios/<id>` (audita requisitos y genera docs/requisitos-<id>.md) · `pnpm cita <pdf> <pág> "<cita>"` (verifica una cita; lo usan los agentes) · `pnpm corrida <dir-salidas> <id>` (consolida salidas de agentes, verifica y mide contra la verdad) · `npx drizzle-kit generate` (migraciones) · `pnpm --filter @vf/api dev`.
 
 ## Convenciones
 TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). Commits por etapa, en español. Cada llamada a agente se registra en `corrida`.
@@ -54,7 +56,9 @@ TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). C
 - [x] Fase 2: verificador (20/20 legítimos, 0/32 adversariales aceptados).
 - [x] Fase 3: 168 requisitos del RAN 21-13 en 6 familias (incluye Anexo 1 RMLB por decisión del usuario, 2026-12-10), 168/168 citas verificadas, 31/31 páginas, 7 inconsistencias de la norma documentadas. Pendiente: revisión de la muestra de 20 por el usuario.
 - [x] Fase 4: IAPE ficticio de «Banco Austral Demo» (6 págs.) con 14 defectos sembrados (4 tipos) y 8 controles; verdad en `data/fixtures/iape-austral/verdad.yaml` (escrita a mano, 100% de citas verificadas por código en su página y solo en ella).
-- [ ] Fase 5: comparador — siguiente (requiere API key para el runner; la medición contra la verdad es código).
+- [x] Fase 5: comparador (`packages/comparador`) + corrida con 4 subagentes especialistas (opus) y 1 de coherencia (sonnet), sin acceso a la verdad: 168/168 veredictos, 0 rechazados, 0 citas fallidas, recall 14/14, precisión 100% (93% antes de corregir una errata de la verdad, documentada). Corrida en `data/corridas/2026-12-21-iape-austral/` con salidas crudas de los agentes.
+- [x] Generalización: taxonomía de 15 riesgos para cualquier organización, `sector` y `riesgos_sector` por dominio, guía `dominios/README.md`.
+- [ ] Fase 8 (adelantada): frontend estética NOVA (HALO v3) en `apps/web` — en curso.
 - Nota: sin API key en el entorno, la fase 3 la ejecutó Claude Code como agente marco-referencia; el runner del Agent SDK queda para cuando haya key.
-- [ ] Fases 5–9.
+- [ ] Fases 6, 7, 9.
 Pendiente del usuario: escala de severidad, plantilla Word, plantilla del plan de pruebas.

@@ -1,0 +1,270 @@
+[
+ {
+  "requisitoId": "A1-01",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "El Directorio fija anualmente los límites a la medida de impacto en el margen de intereses (NII) y a la medida de impacto en el valor económico (EVE)."
+   }
+  ],
+  "observacion": "La norma exige medir el RMLB con dos métricas: impacto en margen de intereses y reajustes de corto plazo (ΔNII) y en valor económico (ΔEVE). El documento contempla ambas medidas (fija límites a NII y EVE), pero no reporta ningún valor calculado de ΔNII ni ΔEVE, ni su comparación con los límites; no es posible verificar que se calculen. Además, pág. 2 declara no material el riesgo de tasa del libro de banca sin sustento cuantitativo.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se supone que la existencia de límites sobre NII y EVE implica que ambas métricas se miden, aunque no se informan resultados."
+  ]
+ },
+ {
+  "requisitoId": "A1-02",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige ΔEVE con balance estático (run-off) y ΔNII con balance constante. El documento no declara el supuesto de balance de ninguna métrica.",
+  "busquedaAusencia": "Se buscó 'balance', 'estático', 'run-off', 'constante', 'renuev', 'nuevos negocios' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que ΔNII use flujos a repricing hasta un año de activos, pasivos y partidas fuera de balance sensibles a tasa, más reajustes. El documento no define horizonte ni alcance de partidas de ΔNII.",
+  "busquedaAusencia": "Se buscó 'un año', '12 meses', 'horizonte', 'fuera de balance', 'reajuste', 'repricing' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-04",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "Se consideran monedas significativas aquellas que superan el 10% de los activos o pasivos del libro de banca."
+   }
+  ],
+  "observacion": "La norma define moneda significativa como la que representa más del 5% de los activos o pasivos del libro de banca. El documento usa un umbral de 10%, el doble del normativo: monedas entre 5% y 10% quedarían fuera del análisis. Contradicción. Tampoco se indica el tratamiento de la moneda local reajustable como UR.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-06",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "El presente informe cubre al banco a nivel consolidado local"
+   }
+  ],
+  "observacion": "La norma exige medir ΔNII y ΔEVE a nivel de consolidación local. El documento declara que el informe cubre al banco a nivel consolidado local, pero la sección 8 no indica expresamente el nivel de consolidación de las métricas de RMLB.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se supone que el alcance consolidado local declarado para el informe (pág. 1) aplica a las métricas ΔNII y ΔEVE."
+  ]
+ },
+ {
+  "requisitoId": "A1-08",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma define como criterios de banco priorizado ΔNII > 5% del capital nivel 1, ΔEVE > 15% del capital nivel 1 o ΔNII sobre margen de intereses y reajustes acumulado 12 meses > 18%. El documento no calcula ninguno de los tres indicadores ni los compara con los umbrales; en cambio, en pág. 2 califica como no material el riesgo de tasa del libro de banca ('Se consideran no materiales los riesgos reputacional, estratégico y de tasa de interés del libro de banca.') sin ese sustento.",
+  "busquedaAusencia": "Se buscó 'capital nivel 1', '15%', '18%', '5%', 'priorizado', 'margen ... 12 meses' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-10",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige excluir flujos de activos deducidos del CET1, activos fijos, acciones de filiales en el libro de banca y el propio CET1. El documento no menciona exclusiones.",
+  "busquedaAusencia": "Se buscó 'CET1', 'excluy', 'deduc', 'activo fijo', 'filiales', 'capital' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-11",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige excluir de ΔNII las partidas del libro de banca sin impacto en el margen neto (efectivo, divisas pendientes, etc.). El documento no indica partidas excluidas de ΔNII.",
+  "busquedaAusencia": "Se buscó 'excluy', 'efectivo', 'divisas', 'no sensibles', 'margen neto' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-12",
+  "cumple": "Sí",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "Los flujos sensibles a tasa se asignan a las 19 bandas temporales definidas en la norma."
+   }
+  ],
+  "observacion": "La norma exige asignar todos los flujos sensibles a tasa en 19 bandas temporales según fecha de repricing. El documento asigna los flujos a las 19 bandas definidas en la norma (se remite a sus puntos medios).",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-13",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma restringe los tratamientos III (prepago) y IV (retiro anticipado) a clientes minoristas; mayoristas van como opción (tratamiento V). El documento no trata prepago, retiro anticipado ni opciones, ni segmenta por tipo de cliente.",
+  "busquedaAusencia": "Se buscó 'prepago', 'retiro anticipado', 'mayorista', 'opción', 'tratamiento' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-14",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "Para los depósitos minoristas con relación operacional se usa una proporción estable de 95% y un vencimiento medio de 5 años."
+   }
+  ],
+  "observacion": "La norma exige categorizar los depósitos a la vista en mayoristas y minoristas, y estos con o sin relación operacional. El documento usa la categoría 'minoristas con relación operacional', lo que indica categorización, pero no describe las categorías minorista sin relación operacional ni mayorista, ni sus saldos.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se supone que el banco aplica las tres categorías de la norma, aunque solo se describe una."
+  ]
+ },
+ {
+  "requisitoId": "A1-16",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige asignar los depósitos no estables a la banda temporal más corta y estimar el vencimiento de los estables con un proceso adecuado. El documento solo indica que la parte estable se estima con datos de 3 años (pág. 6: 'La parte estable de los depósitos a la vista se estima con datos de los últimos 3 años.'); no indica a qué banda se asignan los no estables ni cómo se distribuye el vencimiento de los estables.",
+  "busquedaAusencia": "Se buscó 'no estable', 'banda más corta', 'overnight', 'asign' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-17",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "Para los depósitos minoristas con relación operacional se usa una proporción estable de 95% y un vencimiento medio de 5 años."
+   }
+  ],
+  "observacion": "La tabla de la norma limita, para minoristas con relación operacional, la proporción estable a 90% y el vencimiento medio a 5 años (sin relación 70% y 4,5; mayorista 50% y 4). El documento usa 95% de proporción estable, que excede el límite de 90% en 5 puntos (vencimiento de 5 años sí está en el límite). Contradicción. No se informan los parámetros de las otras dos categorías.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-18",
+  "cumple": "No aplica",
+  "evidencias": [],
+  "observacion": "La norma asigna todo el saldo minorista a 'sin relación operacional' solo cuando el banco no puede distinguir la relación operacional. El documento declara usar la categoría 'minoristas con relación operacional' (pág. 6), por lo que el tratamiento por defecto no se activa.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se supone que el banco puede distinguir la relación operacional para todo su saldo minorista; el documento no lo demuestra con saldos."
+  ]
+ },
+ {
+  "requisitoId": "A1-19",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige determinar la tasa de prepago condicional de referencia por cartera homogénea y moneda, escalada por los parámetros de cada escenario. El documento no menciona prepago.",
+  "busquedaAusencia": "Se buscó 'prepago', 'CPR', 'tasa de prepago', 'escalar' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-20",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige determinar el cociente de referencia de retiro anticipado de depósitos a plazo por cartera y moneda, escalado por escenario, con retiros previstos en la primera banda. El documento no lo trata.",
+  "busquedaAusencia": "Se buscó 'retiro anticipado', 'depósitos a plazo', 'captaciones', 'cociente' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-21",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige valorar las opciones sobre tasas en cada escenario con un aumento relativo de 25% de la volatilidad implícita. El documento no menciona opciones ni volatilidad.",
+  "busquedaAusencia": "Se buscó 'opción', 'opciones', 'volatilidad', '25%' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": [
+   "Se supone que el banco tiene opcionalidad (al menos implícita) sujeta al requisito; el documento no declara su ausencia."
+  ]
+ },
+ {
+  "requisitoId": "A1-22",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige una curva libre de riesgo (criterios del Capítulo 7-12) y curvas para los seis escenarios de perturbación. El documento no indica fuente de curva ni construcción de escenarios; solo menciona un shock paralelo de 300 pb para la medida de margen.",
+  "busquedaAusencia": "Se buscó 'curva', 'libre de riesgo', 'seis escenarios', '7-12', 'escenario' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-23",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige deducir los flujos nocionales asociados a márgenes de intermediación si no se sustenta el spread sobre la curva. El documento no trata el spread.",
+  "busquedaAusencia": "Se buscó 'spread', 'margen de intermediación', 'diferencial' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-24",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma fija la magnitud de las perturbaciones (paralelo, corto, largo) por moneda según su tabla. El documento no informa magnitudes para ΔEVE; solo el shock de 300 pb de ΔNII CLP/CLF. No es posible recalcular.",
+  "busquedaAusencia": "Se buscó 'perturbación', 'shock', 'paralelo', 'corto', 'largo', 'pb' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-25",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige una curva libre de riesgo por moneda en composición continua, ajustada en los seis escenarios con sus fórmulas. El documento no indica convención de composición ni fórmulas.",
+  "busquedaAusencia": "Se buscó 'composición continua', 'curva', 'moneda c', 'fórmula' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-26",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "Tras las perturbaciones se aplica un piso de -2% a las tasas de todas las monedas."
+   }
+  ],
+  "observacion": "La norma fija pisos post perturbación de -2% para tasas en UR y 0% para el resto. El documento aplica -2% a todas las monedas, lo que para monedas no UR (p. ej. CLP, USD) permite tasas negativas hasta -2% en vez de 0%. Contradicción.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-27",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige compensar dentro de cada banda las posiciones activas y pasivas en una posición neta al punto medio. El documento no lo menciona.",
+  "busquedaAusencia": "Se buscó 'compens', 'neta', 'posición neta', 'punto medio' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados. Solo aparece 'compensación' para CLP/CLF en ΔNII.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-28",
+  "cumple": "Sí",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "Para la medida de margen en CLP y CLF se aplica un único shock paralelo de 300 pb con una compensación de 50% entre exposiciones de signo opuesto."
+   }
+  ],
+  "observacion": "La norma exige para ΔNII en CLP y CLF un único shock paralelo de 300 pb y compensación de 50% entre exposiciones de signo opuesto. El documento aplica exactamente 300 pb y 50%. Consistente (no hay cifras para recalcular la compensación).",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "No se informan exposiciones CLP/CLF, por lo que no se recalculó la compensación."
+  ]
+ },
+ {
+  "requisitoId": "A1-29",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma incluye en ΔNII un cargo de 2,5% sobre la posición neta en UR. El documento no menciona la posición neta en UR ni el cargo.",
+  "busquedaAusencia": "Se buscó 'UR', 'UF', 'CLF', '2,5%', 'posición neta', 'reajustable' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-30",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige para ΔEVE en CLP+CLF una compensación de 50% entre exposiciones de signo opuesto. El documento solo describe la compensación para la medida de margen (ΔNII), no para ΔEVE.",
+  "busquedaAusencia": "Se buscó 'EVE', 'valor económico', 'compensación' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A1-31",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma define ΔEVE final como el máximo sobre los seis escenarios de la suma de pérdidas positivas por moneda más el agregado CLP+CLF. El documento no reporta ΔEVE, por lo que no se puede reproducir.",
+  "busquedaAusencia": "Se buscó 'EVE', 'valor económico', 'máximo', 'pérdida' en págs. 1–6 (sección 8, pág. 6, es la única sobre RMLB): sin resultados.",
+  "supuestos": []
+ }
+]

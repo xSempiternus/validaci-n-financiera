@@ -1,0 +1,490 @@
+[
+ {
+  "requisitoId": "II-02",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El perfil de riesgo inherente de cada riesgo material se califica en tres niveles: Alto, Medio y Bajo."
+   }
+  ],
+  "observacion": "La norma exige calificar el riesgo inherente, los mitigadores (gobierno corporativo, gestión y control de riesgos) y la fortaleza patrimonial. El documento solo describe cómo se califica el riesgo inherente; no hay calificación de mitigadores ni de fortaleza patrimonial.",
+  "busquedaAusencia": "Se buscó 'mitigador', 'gobierno corporativo', 'gestión y control', 'fortaleza patrimonial', 'calificación', 'Deficiente', 'Aceptable' en págs. 1–6: sin calificación de mitigadores ni de fortaleza patrimonial.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II-05",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "fue aprobado por el Directorio en sesión del\n18 de marzo de 2027"
+   },
+   {
+    "pagina": 4,
+    "cita": "Las fuentes y consumos de capital se estiman para un horizonte de dos años (2027 y 2028), consistente con\nel ciclo presupuestario del banco."
+   },
+   {
+    "pagina": 2,
+    "cita": "El plan estratégico 2027-2029, con un horizonte de tres años"
+   }
+  ],
+  "observacion": "La norma exige que el proceso esté integrado a la planificación estratégica y que el directorio lo conozca y apruebe. La aprobación del Directorio está acreditada (18-03-2027), pero no se declara integración con la planificación estratégica: la planificación de capital usa 2 años alineados al ciclo presupuestario, mientras el plan estratégico cubre 3 años (2027-2029), lo que evidencia falta de integración.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se interpreta la diferencia de horizontes (2 vs 3 años) como indicio de no integración, al no haber mención expresa de vínculo con el plan estratégico."
+  ]
+ },
+ {
+  "requisitoId": "II.1-02",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El plan estratégico 2027-2029, con un horizonte de tres años, fue aprobado por el Directorio"
+   }
+  ],
+  "observacion": "La norma exige que el directorio apruebe el plan estratégico y sus cambios relevantes. El documento declara la aprobación del plan por el Directorio, pero no indica fecha ni referencia del acuerdo, ni el procedimiento para aprobar cambios relevantes.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.2-01",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "La Gerencia de Riesgos mantiene un inventario de riesgos que se actualiza cada año."
+   },
+   {
+    "pagina": 2,
+    "cita": "Los riesgos\nmateriales identificados son: crédito, mercado, operacional y concentración."
+   }
+  ],
+  "observacion": "La norma exige un inventario de riesgos y determinar los materiales. Existe inventario con actualización anual y se identifican los riesgos materiales, pero no se explicita el criterio de materialidad ni se presenta el inventario completo.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se asume que la actualización anual cumple la periodicidad del proceso de identificación."
+  ]
+ },
+ {
+  "requisitoId": "II.2-02",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El perfil de riesgo inherente de cada riesgo material se califica en tres niveles: Alto, Medio y Bajo."
+   }
+  ],
+  "observacion": "La norma exige valorizar el perfil de riesgo inherente de cada riesgo material. El documento solo describe la escala (además incorrecta, de tres niveles) pero no informa la valoración resultante de crédito, mercado, operacional ni concentración.",
+  "busquedaAusencia": "Se buscó la calificación asignada a cada riesgo material ('Alto', 'Medio', 'Bajo' junto a crédito/mercado/operacional/concentración) en págs. 1–6: sin resultados.",
+  "supuestos": [
+   "El requisito tiene vigencia diferida (S-02); se evalúa igualmente porque el documento declara aplicar la calificación."
+  ]
+ },
+ {
+  "requisitoId": "II.2-05",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El perfil de riesgo inherente de cada riesgo material se califica en tres niveles: Alto, Medio y Bajo."
+   }
+  ],
+  "observacion": "La norma exige usar la escala de cuatro niveles del numeral 4, sección III (Alto, Medio-alto, Medio-bajo, Bajo). El documento usa tres niveles (Alto, Medio, Bajo), lo que contradice la norma.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.2-06",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "Se consideran no materiales los riesgos reputacional, estratégico y de tasa de interés del libro de banca."
+   }
+  ],
+  "observacion": "La norma exige identificar y mantener documentada la lista de riesgos no materiales. La lista existe, pero sin justificación por riesgo. Además, el riesgo de tasa de interés del libro de banca se declara no material, pero la sección 8 le fija límites y mediciones NII/EVE, lo que es inconsistente.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.3-01",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "4. Marco de apetito por riesgo"
+   }
+  ],
+  "observacion": "La norma exige definir un marco de apetito por riesgo alineado con los objetivos estratégicos. El marco existe, pero el documento no declara su alineación con los objetivos estratégicos.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.3-02",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "El marco de apetito por riesgo es aprobado por el Gerente General y revisado cada dos años."
+   }
+  ],
+  "observacion": "La norma exige que el marco de apetito por riesgo sea aprobado por el directorio. El documento indica que lo aprueba el Gerente General: contradicción.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.3-03",
+  "cumple": "Sí",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "El marco fija umbrales para cada riesgo material y un procedimiento semestral para mantenerlos\nactualizados."
+   }
+  ],
+  "observacion": "La norma exige umbrales para cada riesgo material y procedimientos para mantenerlos actualizados. El documento declara ambos (procedimiento semestral).",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.1-01",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que el directorio apruebe los lineamientos generales de administración del capital en función del perfil de riesgo. El documento no menciona lineamientos ni política de capital aprobada por el Directorio.",
+  "busquedaAusencia": "Se buscó 'lineamiento', 'política de capital', 'administración del capital', 'Directorio' en págs. 1–6: el Directorio solo aparece aprobando el IAPE, el plan estratégico y los límites NII/EVE.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.1-05",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige mecanismos de información periódica al directorio (cumplimiento del plan de capital, evolución de riesgos, resultados de pruebas de tensión). El documento no describe reportes periódicos al Directorio.",
+  "busquedaAusencia": "Se buscó 'informe', 'reporte', 'información periódica', 'Directorio', 'seguimiento' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.1-01",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma espera que el directorio apruebe los principios generales de gestión de riesgos y las políticas internas. No hay mención de principios ni políticas de riesgo aprobadas.",
+  "busquedaAusencia": "Se buscó 'principio', 'política', 'gestión de riesgos', 'aprob' en págs. 1–6: solo aparece 'política interna' sobre la fecha de envío (pág. 1).",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.1-02",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige establecer canales de información y frecuencia de información periódica al directorio. No se definen.",
+  "busquedaAusencia": "Se buscó 'canal', 'frecuencia', 'información', 'Directorio', 'comité' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.1-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige describir funciones y responsabilidades del área de gestión y control global de riesgos y su integración en el organigrama. El documento solo nombra a la Gerencia de Riesgos como elaboradora del IAPE y del inventario, sin funciones ni organigrama.",
+  "busquedaAusencia": "Se buscó 'organigrama', 'funciones', 'responsabilidades', 'control de riesgos', 'Gerencia de Riesgos' en págs. 1–6: solo menciones a la Gerencia de Riesgos sin describir funciones.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.2-01",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige definir límites de exposición máxima para cada riesgo. Solo hay umbrales genéricos del apetito (pág. 3) y límites NII/EVE (pág. 6), sin valores; no hay límites de exposición máxima para crédito, mercado, operacional ni concentración.",
+  "busquedaAusencia": "Se buscó 'límite', 'exposición máxima', 'concentración', 'mitigación' en págs. 1–6: 'límites' solo en pág. 6 (NII/EVE, sin cifras).",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.2-02",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige indicar la aplicación práctica de las políticas de riesgo en la toma de decisiones. No hay descripción.",
+  "busquedaAusencia": "Se buscó 'decisión', 'aplicación', 'política', 'procedimiento' en págs. 1–6: sin resultados pertinentes.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.2-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige detallar la estructura jerárquica por riesgo material en admisión, medición y control. No se describe.",
+  "busquedaAusencia": "Se buscó 'admisión', 'medición', 'control', 'atribuciones', 'delegación', 'estructura' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.2-05",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige establecer y documentar los informes de gestión y sus destinatarios. No se listan informes de gestión.",
+  "busquedaAusencia": "Se buscó 'informe de gestión', 'reporte', 'destinatario', 'periodicidad' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.4.2.2-06",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige documentar sistemas y procedimientos de seguimiento y recuperación de activos deteriorados y deudas no cobradas. No se mencionan, pese a que el riesgo de crédito es el principal (65,6% del capital necesario).",
+  "busquedaAusencia": "Se buscó 'recuperación', 'cobranza', 'deteriorado', 'castigo', 'morosidad' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "II.6-01",
+  "cumple": "Sí",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "La función de gestión de capital es revisada anualmente por Auditoría Interna, de forma independiente de\nlas áreas de negocio y de la Gerencia de Riesgos."
+   }
+  ],
+  "observacion": "La norma exige revisión independiente de la función de gestión de capital, con auditorías interna y externa cuando corresponda. El documento declara revisión anual e independiente de Auditoría Interna.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "No se menciona auditoría externa; se asume que no corresponde, al no existir indicación en contrario."
+  ]
+ },
+ {
+  "requisitoId": "II.6-02",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "La función de gestión de capital es revisada anualmente por Auditoría Interna"
+   }
+  ],
+  "observacion": "La norma exige revisiones periódicas del proceso de evaluación de capital (riesgos materiales, planes de contingencia, límites, información a gobierno). Existe revisión anual, pero no se detalla su cobertura ni sus conclusiones.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se asume que la revisión de la 'función de gestión de capital' abarca el proceso de evaluación de capital."
+  ]
+ },
+ {
+  "requisitoId": "II.6-06",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "de forma independiente de\nlas áreas de negocio y de la Gerencia de Riesgos"
+   },
+   {
+    "pagina": 1,
+    "cita": "La unidad responsable de su elaboración es la Gerencia de Riesgos."
+   }
+  ],
+  "observacion": "La norma exige segregación de funciones entre las áreas del proceso. Hay separación entre quien elabora (Gerencia de Riesgos) y quien revisa (Auditoría Interna), pero no se describe la separación entre áreas que generan riesgo y las que lo miden.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III-01",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "el IAPE se remite a la CMF a más tardar el 31 de mayo de cada\naño."
+   }
+  ],
+  "observacion": "La norma exige remitir el IAPE a más tardar el 30 de abril de cada año. La política interna fija el 31 de mayo, fecha posterior al plazo normativo: contradicción.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III-02",
+  "cumple": "Sí",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "fue aprobado por el Directorio en sesión del\n18 de marzo de 2027"
+   }
+  ],
+  "observacion": "La norma exige aprobación formal del directorio. El documento indica aprobación del Directorio en sesión del 18 de marzo de 2027.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III-04",
+  "cumple": "No aplica",
+  "evidencias": [],
+  "observacion": "La norma exige declarar, con referencia, las partes completadas con otros informes o publicaciones. El documento no completa ninguna sección remitiéndose a otros informes, por lo que la condición no se activa.",
+  "busquedaAusencia": "Se buscó 'ver', 'referencia', 'memoria', 'publicación', 'informe de' en págs. 1–6: sin remisiones a otros documentos.",
+  "supuestos": [
+   "Se asume que el banco no incorporó contenidos por referencia a otras publicaciones."
+  ]
+ },
+ {
+  "requisitoId": "III-05",
+  "cumple": "Sí",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "compensación de 50% entre exposiciones de signo opuesto.\nPágina 6 de 6"
+   }
+  ],
+  "observacion": "La norma limita el cuerpo del informe a 70 páginas sin anexos. El documento tiene 6 páginas.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Requisito de vigencia diferida (S-02); se evalúa de todas formas y se cumple."
+  ]
+ },
+ {
+  "requisitoId": "III-08",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que el IAPE sea autoexplicativo y con el detalle necesario para su evaluación. El documento (6 páginas) omite contenidos esenciales: valoración por riesgo, autoevaluación de gobierno y gestión, límites, informes al directorio, conclusiones y programa de actuación, sin remitir a otros documentos.",
+  "busquedaAusencia": "Se buscó 'conclusión', 'autoevaluación', 'programa', 'anexo', 'gobierno corporativo' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.3-01",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "Se consideran no materiales los riesgos reputacional, estratégico y de tasa de interés del libro de banca."
+   }
+  ],
+  "observacion": "La norma exige justificar la calificación de riesgos materiales y no materiales. El documento enumera ambos grupos sin justificación alguna.",
+  "busquedaAusencia": "Se buscó 'justific', 'porque', 'criterio', 'materialidad' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.3-02",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "El perfil de riesgo inherente de cada riesgo material se califica en tres niveles: Alto, Medio y Bajo."
+   }
+  ],
+  "observacion": "La norma exige valorar cada riesgo material y el riesgo global en cuatro categorías (Alto, Medio-alto, Medio-bajo, Bajo). El documento usa tres niveles y no informa valoraciones por riesgo ni el riesgo global.",
+  "busquedaAusencia": "Se buscó 'global', 'Medio-alto', 'Medio-bajo' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.4-01",
+  "cumple": "No",
+  "evidencias": [
+   {
+    "pagina": 3,
+    "cita": "El marco de apetito por riesgo es aprobado por el Gerente General y revisado cada dos años."
+   }
+  ],
+  "observacion": "La norma exige describir procedimientos de gobernanza del marco de apetito (diseño, implementación, comunicación, seguimiento, vigilancia), fecha de aprobación y límites por riesgo material. Solo se indica aprobación por el Gerente General (no el directorio) y revisión bienal; no hay fecha de aprobación, procedimientos de comunicación/seguimiento ni límites cuantificados.",
+  "busquedaAusencia": "Se buscó 'comunicación', 'seguimiento', 'vigilancia', 'fecha', 'límite' en págs. 3–6: sin resultados pertinentes al apetito.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.5-01",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige un anexo con el detalle de gobierno y gestión de riesgos, actualizado cada 3 años. El documento no incluye anexo ni fecha de actualización.",
+  "busquedaAusencia": "Se buscó 'anexo', 'actualiz' en págs. 1–6: solo actualizaciones del inventario y umbrales, sin anexo.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.5-02",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige indicar los órganos de gobierno y comités con su composición. No se describen.",
+  "busquedaAusencia": "Se buscó 'comité', 'composición', 'órgano', 'integrantes' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.5-03",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige una autoevaluación del gobierno corporativo en categorías Deficiente, Mejorable, Aceptable, Bueno. No existe.",
+  "busquedaAusencia": "Se buscó 'autoevaluación', 'gobierno corporativo', 'Deficiente', 'Mejorable', 'Aceptable', 'Bueno' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.5-04",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige, por riesgo material, límites, organización, mandato del control de riesgos, herramientas y recuperación de deteriorados. Ninguno se presenta por riesgo.",
+  "busquedaAusencia": "Se buscó 'límite', 'organización', 'mandato', 'herramienta', 'recuperación' en págs. 1–6: solo límites NII/EVE sin cifras (pág. 6).",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.5-05",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige autoevaluar la gestión de riesgo individual y global en categorías Deficiente, Mejorable, Aceptable, Bueno. No existe.",
+  "busquedaAusencia": "Se buscó 'autoevaluación', 'gestión', 'Deficiente', 'Mejorable', 'Aceptable', 'Bueno' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.5-06",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige describir auditoría interna y cumplimiento normativo (funciones, recursos, reportes, órgano responsable de medidas correctivas). Solo se menciona que Auditoría Interna revisa la gestión de capital; no hay descripción de funciones, recursos ni de la función de cumplimiento.",
+  "busquedaAusencia": "Se buscó 'cumplimiento normativo', 'compliance', 'medidas correctivas', 'Auditoría Interna', 'recursos' en págs. 1–6: solo la mención de pág. 3.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "III.7-01",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige un resumen de deficiencias y debilidades y, si son relevantes, un programa de actuación con plazos. No existe.",
+  "busquedaAusencia": "Se buscó 'deficiencia', 'debilidad', 'programa', 'plazo', 'plan de acción' en págs. 1–6: sin resultados.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "IV-01",
+  "cumple": "No aplica",
+  "evidencias": [],
+  "observacion": "La norma exige revelar el cargo del art. 66 quinquies en los estados financieros trimestrales solo si la CMF lo notificó. El documento no menciona cargo alguno, por lo que no es exigible respecto de este informe.",
+  "busquedaAusencia": "Se buscó '66 quinquies', 'requerimiento adicional', 'cargo' en págs. 1–6: sin resultados.",
+  "supuestos": [
+   "Se asume que no existe cargo notificado por la CMF."
+  ]
+ },
+ {
+  "requisitoId": "A1-05",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 6,
+    "cita": "El Directorio fija anualmente los límites a la medida de impacto en el margen de intereses (NII) y a la medida\nde impacto en el valor económico (EVE)."
+   }
+  ],
+  "observacion": "La norma exige que el directorio establezca anualmente el límite a la medida (ΔNII % del margen, ΔEVE % del capital nivel 1). El documento lo declara, pero no informa los valores de los límites, su base de cálculo ni la fecha de aprobación. Además, es inconsistente con declarar no material el riesgo de tasa del libro de banca (pág. 2).",
+  "busquedaAusencia": null,
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-02",
+  "cumple": "No",
+  "evidencias": [],
+  "observacion": "La norma exige que las pruebas de tensión formen parte de la cultura de gobierno y gestión de riesgos. El documento no indica su uso por el Directorio ni comités ni en decisiones.",
+  "busquedaAusencia": "Se buscó 'Directorio', 'comité', 'gobierno', 'decisión' en págs. 5 y págs. 1–6: la sección 7 no vincula las pruebas con instancias de gobierno.",
+  "supuestos": []
+ },
+ {
+  "requisitoId": "A2-07",
+  "cumple": "No aplica",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "créditos de consumo en la zona sur del\npaís"
+   }
+  ],
+  "observacion": "La norma exige comunicar metodología y hallazgos entre jurisdicciones donde participe el banco. El banco opera solo en el sur del país (una jurisdicción), por lo que no aplica.",
+  "busquedaAusencia": null,
+  "supuestos": [
+   "Se asume que el banco no tiene filiales ni sucursales en el exterior."
+  ]
+ },
+ {
+  "requisitoId": "A2-09",
+  "cumple": "Sí, con observaciones",
+  "evidencias": [
+   {
+    "pagina": 5,
+    "cita": "Las pruebas de tensión se realizan anualmente con un escenario base y un escenario adverso."
+   }
+  ],
+  "observacion": "La norma exige que las pruebas de tensión se documenten por escrito. La sección 7 las documenta de forma resumida (escenarios, factor de PD), sin referencia a un documento metodológico completo.",
+  "busquedaAusencia": null,
+  "supuestos": []
+ }
+]

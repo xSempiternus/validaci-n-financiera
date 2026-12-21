@@ -7,7 +7,9 @@
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "fixture": "tsx packages/ingesta/scripts/generar-fixture-ingesta.ts",
-    "marco": "tsx packages/marco/scripts/informe-marco.ts"
+    "marco": "tsx packages/marco/scripts/informe-marco.ts",
+    "cita": "tsx packages/verificador/scripts/verificar-cita.ts",
+    "corrida": "tsx packages/comparador/scripts/corrida.ts"
   },
   "devDependencies": {
     "@types/node": "^26.6.11",
@@ -18,6 +20,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
+    "@vf/comparador": "workspace:*",
     "@vf/core": "workspace:*",
     "@vf/db": "workspace:*",
     "@vf/ingesta": "workspace:*",
