@@ -67,6 +67,6 @@ TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). C
 - [x] Fase 7 (parcial): Excel con las 6 columnas exactas (168/168 filas, reabierto y contado en test) + hojas de hallazgos y trazabilidad; Word con plantilla provisional, bloquea con borradores pendientes o sin aprobados. Falta: plantilla Word del usuario.
 - [x] Ejecutor de agentes (`packages/agentes`, Messages API con salidas estructuradas, documento en caché): réplica de la fase 5 da recall/precisión 100%. Sin prueba real contra la API (no hay clave en el entorno).
 - [x] Nuevo encargo desde la UI (PDF → corrida pendiente → ejecutar → progreso).
-- [x] App de escritorio (Electron 45): AppImage probado empaquetado (demo copiada al primer inicio, visor resalta, acceso remoto con token 401/200, PWA remota entra con token). Mac/Win por GitHub Action (no probados aquí). Sin firma de código.
+- [x] App de escritorio (Electron 45): AppImage probado empaquetado (demo copiada al primer inicio, visor resalta, acceso remoto con token 401/200, PWA remota entra con token). Release automático: al cambiar la versión de apps/desktop/package.json en main, la Action prueba, construye dmg (arm64)/exe/AppImage y publica el release público (v0.1.0 publicado 2026-12-21; instaladores Mac/Win no probados a mano). Sin firma de código.
 - [ ] Fase 9 (coherencia con tablas/gráficos por código).
 Pendiente del usuario: escala de severidad, plantilla Word, plantilla del plan de pruebas.
