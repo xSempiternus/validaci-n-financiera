@@ -15,9 +15,11 @@ export interface Metricas {
   falsosPositivos: { tipo: string; ref: string; detalle: string }[];
   noEvaluados: { total: number; porVeredicto: Record<string, number> };
 }
+export type EstadoCorrida = "pendiente" | "ejecutando" | "lista" | "error";
 export interface Corrida {
   id: string; fecha: string; ejecutor: string; dominio: string;
-  documento: { id: string; archivo: string; sha256: string; paginas: number };
+  estado: EstadoCorrida; progreso?: { hechas: number; total: number; fase: string }; error?: string;
+  documento: { id: string; archivo: string; nombre?: string; sha256: string; paginas: number };
   grupos: string[]; conteo: Record<string, number>;
   consolidado: {
     veredictos: Veredicto[]; incoherencias: Incoherencia[];
@@ -30,7 +32,7 @@ export interface Corrida {
   marcoDocId: string | null;
   especialistas: { id: string; nombre: string }[];
 }
-export interface ResumenCorrida { id: string; fecha: string; dominio: string; documento: Corrida["documento"]; conteo: Record<string, number>; recall: number | null; precision: number | null }
+export interface ResumenCorrida { id: string; fecha: string; dominio: string; estado: EstadoCorrida; documento: Corrida["documento"]; conteo: Record<string, number>; recall: number | null; precision: number | null }
 export interface DominioApi {
   id: string; nombre: string; sector: string; escala: string;
   especialistas: { id: string; nombre: string }[];
@@ -42,11 +44,22 @@ export interface DominioApi {
 export interface Riesgo { id: string; grupo: string; nombre: string; descripcion: string; ejemplos: string }
 export interface Resaltado { verificada: boolean; ancho: number; alto: number; cajas: { x: number; y: number; w: number; h: number }[] }
 
+export interface Config { agentes: { disponible: boolean; modelos: { especialista: string; coherencia: string }; motivo?: string }; acceso: { protegido: boolean } }
+
+export class ErrorApi extends Error { constructor(public status: number, msg: string) { super(msg); } }
+
 async function json<T>(url: string, init?: RequestInit): Promise<T> {
-  const r = await fetch(url, init);
-  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  const r = await fetch(url, { credentials: "same-origin", ...init });
+  if (!r.ok) {
+    let msg = `${r.status} ${url}`;
+    try { msg = (await r.json()).error ?? msg; } catch { /* sin cuerpo */ }
+    throw new ErrorApi(r.status, msg);
+  }
   return r.json() as Promise<T>;
 }
+
+/** Nombre visible del documento de una corrida. */
+export const nombreDoc = (c: { documento: { archivo: string; nombre?: string } }) => (c.documento.nombre ?? c.documento.archivo.split(/[\\/]/).pop() ?? "").replace(/\.pdf$/i, "");
 
 export const api = {
   corridas: () => json<ResumenCorrida[]>("/api/corridas"),
@@ -56,6 +69,12 @@ export const api = {
   resaltado: (docId: string, pagina: number, cita: string) =>
     json<Resaltado>(`/api/documentos/${docId}/resaltado?pagina=${pagina}&cita=${encodeURIComponent(cita)}`),
   pdfUrl: (docId: string) => `/api/documentos/${docId}/pdf`,
+  config: () => json<Config>("/api/config"),
+  acceso: (token: string) => json<{ ok: boolean }>("/api/acceso", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ token }) }),
+  crearEncargo: (archivo: File, dominio: string) =>
+    json<{ id: string }>(`/api/encargos?dominio=${encodeURIComponent(dominio)}&nombre=${encodeURIComponent(archivo.name)}`, { method: "POST", headers: { "content-type": "application/pdf" }, body: archivo }),
+  ejecutar: (id: string) => json<{ estado: string }>(`/api/corridas/${encodeURIComponent(id)}/ejecutar`, { method: "POST" }),
+  exportar: (id: string, que: "matriz.xlsx" | "informe.docx") => `/api/corridas/${encodeURIComponent(id)}/exportar/${que}`,
   revisar: (corrida: string, clave: string, estado: Revision["estado"], nota = "") =>
     json<Revision>(`/api/corridas/${encodeURIComponent(corrida)}/revisiones`, {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ clave, estado, nota }),

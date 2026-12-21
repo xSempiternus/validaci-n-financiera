@@ -27,7 +27,8 @@ El más barato que resuelva sin perder rigor. Opus: orquestador, marco de refere
 
 ## Estructura
 ```
-apps/api/            Fastify: /api/* (corridas, PDFs, resaltado, revisiones) y sirve apps/web/dist
+apps/api/            Fastify: /api/* (encargos, corridas, ejecutar agentes, PDFs, resaltado, revisiones, exportes, acceso con token) y sirve apps/web/dist
+apps/desktop/        Electron: motor + interfaz en la app; ajustes (clave cifrada, acceso remoto = PWA privada); instaladores
 apps/web/            Vite + React, estética ADA Work, tutorial de onboarding, PWA, pdf.js en el navegador
 packages/core/       esquemas zod, cargador de dominios, taxonomía de riesgos
 packages/db/         SQLite + Drizzle (esquema, migraciones)
@@ -35,6 +36,8 @@ packages/verificador/ verificación de citas (determinista)
 packages/ingesta/    pdf.js → páginas, fragmentos con cajas, secciones; fixtures ficticios
 packages/marco/      requisitos del marco: carga, auditoría por código, informe de revisión
 packages/comparador/ consolida salidas de agentes, verifica citas, mide recall/precisión contra verdad.yaml
+packages/agentes/    ejecutor: especialistas por familia (lotes) → verificación → 1 ronda de corrección → coherencia; llamador Claude API o réplica
+packages/exportes/   Excel (matriz + hallazgos + trazabilidad) y Word (plantilla provisional; bloquea con borradores)
 dominios/<id>/       dominio.yaml, especialistas/, escala, plantillas   (_plantilla para crear nuevos)
 data/normas/         marcos públicos versionados (sha256)    data/clientes/ (ignorado)
 data/fixtures/       ingesta/ (PDF de prueba) · iape-austral/ (IAPE ficticio + verdad.yaml)
@@ -44,7 +47,7 @@ docs/arquitectura.html  diagrama + monitor simulado
 ```
 
 ## Comandos
-`pnpm app` (plataforma en :4000) · `pnpm test` (vitest) · `pnpm typecheck` · `pnpm fixture` (regenera fixtures de ingesta) · `pnpm marco dominios/<id>` (audita requisitos y genera docs/requisitos-<id>.md) · `pnpm cita <pdf> <pág> "<cita>"` (verifica una cita; lo usan los agentes) · `pnpm corrida <dir-salidas> <id>` (consolida salidas de agentes, verifica y mide contra la verdad) · `npx drizzle-kit generate` (migraciones) · `pnpm --filter @vf/api dev`.
+`pnpm app` (plataforma en :4000) · `pnpm escritorio` (Electron dev) · `pnpm instalador` (instalador del SO actual) · `pnpm servidor` (0.0.0.0, exige VALIDA_TOKEN) · `pnpm test` (vitest) · `pnpm typecheck` · `pnpm fixture` (regenera fixtures de ingesta) · `pnpm marco dominios/<id>` (audita requisitos y genera docs/requisitos-<id>.md) · `pnpm cita <pdf> <pág> "<cita>"` (verifica una cita; lo usan los agentes) · `pnpm corrida <dir-salidas> <id>` (consolida salidas de agentes, verifica y mide contra la verdad) · `npx drizzle-kit generate` (migraciones) · `pnpm --filter @vf/api dev`.
 
 ## Convenciones
 TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). Commits por etapa, en español. Cada llamada a agente se registra en `corrida`.
@@ -59,7 +62,11 @@ TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). C
 - [x] Fase 4: IAPE ficticio de «Banco Austral Demo» (6 págs.) con 14 defectos sembrados (4 tipos) y 8 controles; verdad en `data/fixtures/iape-austral/verdad.yaml` (escrita a mano, 100% de citas verificadas por código en su página y solo en ella).
 - [x] Fase 5: comparador (`packages/comparador`) + corrida con 4 subagentes especialistas (opus) y 1 de coherencia (sonnet), sin acceso a la verdad: 168/168 veredictos, 0 rechazados, 0 citas fallidas, recall 14/14, precisión 100% (93% antes de corregir una errata de la verdad, documentada). Corrida en `data/corridas/2026-12-21-iape-austral/` con salidas crudas de los agentes.
 - [x] Generalización: taxonomía de 15 riesgos para cualquier organización, `sector` y `riesgos_sector` por dominio, guía `dominios/README.md`.
-- [x] Fase 8 parcial (adelantada): frontend con estética ADA Work (antes NOVA), tutorial de onboarding (7 pasos, reabrible), manifiesto PWA, 6 vistas (resumen, matriz, visor con cita resaltada, hallazgos con aprobación persistida, agentes, dominios), escritorio y móvil; toda evidencia de la corrida resalta ≥1 caja (test). Falta: exportes, plan de pruebas, monitor en vivo, «Nuevo encargo» desde la UI. Uso y distribución: `docs/GUIA-USO.md`.
-- Nota: sin API key en el entorno, la fase 3 la ejecutó Claude Code como agente marco-referencia; el runner del Agent SDK queda para cuando haya key.
-- [ ] Fases 6, 7, 9.
+- [x] Fase 8 parcial (adelantada): frontend con estética ADA Work (antes NOVA), tutorial de onboarding (7 pasos, reabrible), manifiesto PWA, 6 vistas (resumen, matriz, visor con cita resaltada, hallazgos con aprobación persistida, agentes, dominios), escritorio y móvil; toda evidencia de la corrida resalta ≥1 caja (test). Falta: plan de pruebas, monitor en vivo. Uso y distribución: `docs/GUIA-USO.md`.
+- [x] Fase 6 (parcial): borradores solo con evidencia verificada (`core/hallazgos.ts`, compartido API/web/exportes); severidad «pendiente» sin escala; QA detecta 5/5 citas corruptas inyectadas. Falta: supuestos en el informe y QA-auditor como agente.
+- [x] Fase 7 (parcial): Excel con las 6 columnas exactas (168/168 filas, reabierto y contado en test) + hojas de hallazgos y trazabilidad; Word con plantilla provisional, bloquea con borradores pendientes o sin aprobados. Falta: plantilla Word del usuario.
+- [x] Ejecutor de agentes (`packages/agentes`, Messages API con salidas estructuradas, documento en caché): réplica de la fase 5 da recall/precisión 100%. Sin prueba real contra la API (no hay clave en el entorno).
+- [x] Nuevo encargo desde la UI (PDF → corrida pendiente → ejecutar → progreso).
+- [x] App de escritorio (Electron 45): AppImage probado empaquetado (demo copiada al primer inicio, visor resalta, acceso remoto con token 401/200, PWA remota entra con token). Mac/Win por GitHub Action (no probados aquí). Sin firma de código.
+- [ ] Fase 9 (coherencia con tablas/gráficos por código).
 Pendiente del usuario: escala de severidad, plantilla Word, plantilla del plan de pruebas.

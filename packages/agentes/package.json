@@ -1,0 +1,1 @@
+{ "name": "@vf/agentes", "private": true, "type": "module", "exports": { ".": "./src/index.ts", "./claude": "./src/claude.ts" } }

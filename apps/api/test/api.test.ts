@@ -1,5 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { mkdtempSync, cpSync, existsSync } from "node:fs";
+import { mkdtempSync, cpSync, existsSync, readFileSync } from "node:fs";
+import type { Llamador } from "@vf/agentes";
+import { borradoresHallazgos } from "@vf/core";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { crearApp } from "../src/app.js";
@@ -68,5 +70,74 @@ describe("visor: toda evidencia de la corrida se puede resaltar", () => {
       if (!r.verificada || r.cajas.length === 0) sinCaja++;
     }
     expect(sinCaja).toBe(0);
+  });
+});
+
+describe("encargo nuevo → agentes → revisión → exportes", () => {
+  const DIR = "data/corridas/2026-12-21-iape-austral/agentes";
+  const grabadas = new Map<string, unknown>();
+  for (const f of ["A", "B", "C", "D"]) for (const v of JSON.parse(readFileSync(`${DIR}/salida-${f}.json`, "utf8"))) grabadas.set(v.requisitoId, { busquedaAusencia: null, supuestos: [], ...v });
+  const coh = JSON.parse(readFileSync(`${DIR}/salida-coherencia.json`, "utf8"));
+  const replica: Llamador = async (p) => (p.rol === "coherencia" ? { incoherencias: coh } : { veredictos: p.etiqueta.requisitos!.map((id) => grabadas.get(id)) });
+
+  it("flujo completo con llamador de réplica", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "vf-enc-"));
+    const a = crearApp({ dirCorridas: dir, dirWeb: null, llamador: replica });
+    const pdf = readFileSync("data/fixtures/iape-austral/iape-banco-austral-demo.pdf");
+    expect((await a.inject({ method: "POST", url: "/api/encargos?dominio=no-existe", headers: { "content-type": "application/pdf" }, payload: pdf })).statusCode).toBe(400);
+    expect((await a.inject({ method: "POST", url: "/api/encargos?dominio=cmf-ran-21-13", headers: { "content-type": "application/pdf" }, payload: Buffer.from("hola") })).statusCode).toBe(400);
+    const r = await a.inject({ method: "POST", url: "/api/encargos?dominio=cmf-ran-21-13&nombre=IAPE%20Austral.pdf", headers: { "content-type": "application/pdf" }, payload: pdf });
+    expect(r.statusCode).toBe(201);
+    const id = r.json().id as string;
+    expect(id).toMatch(/-iape-austral-4fc278$/);
+    let c = (await a.inject({ method: "GET", url: `/api/corridas/${id}` })).json();
+    expect(c.estado).toBe("pendiente");
+    expect((await a.inject({ method: "GET", url: `/api/corridas/${id}/exportar/informe.docx` })).statusCode).toBe(409);
+
+    expect((await a.inject({ method: "POST", url: `/api/corridas/${id}/ejecutar` })).statusCode).toBe(202);
+    for (let i = 0; i < 100 && c.estado !== "lista"; i++) { await new Promise((s) => setTimeout(s, 50)); c = (await a.inject({ method: "GET", url: `/api/corridas/${id}` })).json(); }
+    expect(c.estado).toBe("lista");
+    expect(c.consolidado.veredictos).toHaveLength(168);
+    expect(c.conteo).toEqual({ No: 134, "Sí, con observaciones": 20, Sí: 7, "No aplica": 7 });
+    expect((await a.inject({ method: "POST", url: `/api/corridas/${id}/ejecutar` })).statusCode).toBe(409);
+    // la evidencia del encargo nuevo resalta en su PDF
+    const ev = c.consolidado.veredictos.find((v: { requisitoId: string }) => v.requisitoId === "II.3-02").evidencias[0];
+    expect((await a.inject({ method: "GET", url: `/api/documentos/${ev.documentoId}/resaltado?pagina=${ev.pagina}&cita=${encodeURIComponent(ev.cita)}` })).json().cajas.length).toBeGreaterThan(0);
+
+    const x = await a.inject({ method: "GET", url: `/api/corridas/${id}/exportar/matriz.xlsx` });
+    expect(x.statusCode).toBe(200);
+    expect(x.headers["content-disposition"]).toContain("matriz-");
+    expect((await a.inject({ method: "GET", url: `/api/corridas/${id}/exportar/informe.docx` })).json().error).toMatch(/Quedan 77/);
+    for (const h of borradoresHallazgos(c)) await a.inject({ method: "POST", url: `/api/corridas/${id}/revisiones`, payload: { clave: h.clave, estado: h.clave === "II.3-02" ? "aprobado" : "rechazado" } });
+    const w = await a.inject({ method: "GET", url: `/api/corridas/${id}/exportar/informe.docx` });
+    expect(w.statusCode).toBe(200);
+    expect(w.rawPayload.subarray(0, 2).toString()).toBe("PK");
+  });
+
+  it("sin llamador no ejecuta (no hay endpoint autorizado)", async () => {
+    const a = crearApp({ dirWeb: null });
+    expect((await a.inject({ method: "GET", url: "/api/config" })).json().agentes.disponible).toBe(false);
+    expect((await a.inject({ method: "POST", url: `/api/corridas/${CORRIDA}/ejecutar` })).statusCode).toBe(409);
+  });
+});
+
+describe("acceso con token (modo servidor)", () => {
+  const T = "x".repeat(32);
+  it("sin token 401; con token o cookie 200; salud abierta", async () => {
+    const a = crearApp({ dirWeb: null, token: T });
+    expect((await a.inject({ method: "GET", url: "/api/salud" })).statusCode).toBe(200);
+    expect((await a.inject({ method: "GET", url: "/api/corridas" })).statusCode).toBe(401);
+    expect((await a.inject({ method: "GET", url: "/api/corridas", headers: { authorization: `Bearer ${T}` } })).statusCode).toBe(200);
+    expect((await a.inject({ method: "POST", url: "/api/acceso", payload: { token: "malo" } })).statusCode).toBe(401);
+    const ok = await a.inject({ method: "POST", url: "/api/acceso", payload: { token: T } });
+    const cookie = String(ok.headers["set-cookie"]);
+    expect(cookie).toContain("HttpOnly");
+    expect((await a.inject({ method: "GET", url: "/api/corridas", headers: { cookie: cookie.split(";")[0]! } })).statusCode).toBe(200);
+  });
+  it("limita intentos de acceso", async () => {
+    const a = crearApp({ dirWeb: null, token: T });
+    let ultimo = 0;
+    for (let i = 0; i < 11; i++) ultimo = (await a.inject({ method: "POST", url: "/api/acceso", payload: { token: "malo" } })).statusCode;
+    expect(ultimo).toBe(429);
   });
 });

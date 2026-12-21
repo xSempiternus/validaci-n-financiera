@@ -40,7 +40,7 @@ flowchart LR
 |---|---|---|
 | Monorepo | pnpm: `apps/api`, `apps/web`, `packages/{core,db,verificador,ingesta}` | Tipos compartidos; el usuario trabaja en TS |
 | Esquemas | zod (`packages/core`) | Salida de agentes validada: un «Sí» sin evidencia verificada no entra |
-| Agentes | Claude Agent SDK (TypeScript) | Mismo lenguaje que API y frontend |
+| Agentes | Claude API (Messages, salidas estructuradas) desde `packages/agentes`; flujo controlado por código | Más simple y auditable que un agente autónomo: el código decide lotes, verificación y consolidación; el modelo solo emite veredictos con cita |
 | PDF | pdf.js (`pdfjs-dist`) para extraer y para el visor | El texto que verifica el código y las coordenadas que resalta el visor salen de la misma librería |
 | API | Fastify + SSE | Corridas largas y monitor en vivo |
 | Base | SQLite + Drizzle (`@libsql/client`) | Datos relacionales, archivo local, privado |
@@ -90,3 +90,9 @@ El texto de los documentos viaja al modelo cuando trabajan los agentes. Desarrol
 - Word: se citará la paginación de su conversión a PDF (LibreOffice), registrada.
 - El RAN 21-13 entregado tiene 7 inconsistencias internas documentadas (OM-01 a OM-07 en requisitos.yaml).
 - Vigencia del RAN 21-13 entregado: no verificada contra el sitio de la CMF (sin acceso desde el entorno).
+
+## 8. Distribución (2026-12-21)
+Una sola base: el motor (Fastify + ejecutor de agentes + verificador) y la interfaz web.
+- **Escritorio** (`apps/desktop`, Electron): el motor corre dentro de la app en 127.0.0.1; datos del usuario en su carpeta de aplicación; clave de API cifrada con el llavero del sistema.
+- **PWA privada**: la misma app activa «Acceso remoto» (0.0.0.0 + token obligatorio, cookie HttpOnly, límite de intentos). Se usa a través de una red privada (Tailscale/WireGuard); nunca expuesta a internet abierto.
+- **Instaladores**: GitHub Action `escritorio` (dmg, exe, AppImage) al etiquetar `v*`. Sin firma de código por ahora.

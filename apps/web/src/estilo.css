@@ -9,6 +9,7 @@
   --glass:rgba(255,255,255,.045);--panel:rgba(255,255,255,.04);--panel2:rgba(255,255,255,.06);--card:rgba(12,16,24,.72);
   --text:#e6edf5;--dim:#8a97a8;--dim2:#5d6878;
   --accent:#5AD8F2;--violet:#9b7cf0;--warn:#FFD66B;--danger:#ff6b6b;--done:#46D39A;
+  --t3:var(--dim);--pm:var(--mono);--sg:var(--sans);--al:var(--danger);--at:var(--warn);--ac:var(--accent);
   --radius:16px;--ease:cubic-bezier(.2,.8,.2,1);
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",Inter,system-ui,sans-serif;
   --mono:ui-monospace,"SF Mono","Cascadia Code",Menlo,Consolas,monospace;
@@ -62,6 +63,7 @@ input,select{font:inherit;color:inherit}
 .barra h1{font-size:18px;font-weight:600;letter-spacing:-.01em}
 .barra .sub{color:var(--dim);font-size:13px;display:flex;gap:8px;flex-wrap:wrap}
 .estado{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-left:auto;color:var(--dim);font-size:13.5px}
+@media (max-width:1500px){.estado .pil.ac{display:none}.estado{gap:10px}}
 .pil{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
 .pil b{color:var(--text);font-weight:500}
 .pil .p{width:7px;height:7px;border-radius:50%;background:var(--done)}
@@ -183,7 +185,7 @@ select.campo{min-width:0;appearance:none;padding-right:30px;background-image:lin
   .item .cuenta{position:absolute;top:4px;right:2px;min-width:18px;height:18px;font-size:10px;padding:0 5px}
   .panel{display:none}
   .app.panel-movil .panel{display:flex;position:fixed;inset:0 0 62px 0;z-index:20;background:var(--bg)}
-  .barra{padding:14px 16px}.barra .estado{display:none}
+  .barra{padding:14px 16px}.barra .estado{gap:8px;margin-left:0}.barra .estado .pil{display:none}.barra .estado .btn{height:34px;padding:0 14px;font-size:13px}
   .cuerpo{padding:14px 12px 24px}
   .r4{grid-template-columns:repeat(2,minmax(0,1fr))}.r2{grid-template-columns:minmax(0,1fr)}
   .cifra{font-size:32px}
@@ -227,4 +229,38 @@ select.campo{min-width:0;appearance:none;padding-right:30px;background-image:lin
   .guia.centrada h2{font-size:23px}
   .guia:not(.centrada) .guia-card{max-height:46vh;overflow-y:auto}
   .flujo{grid-template-columns:repeat(2,1fr)}
+}
+
+/* ── Encargos, modales ─────────────────────────────────────────────────── */
+.encargos{display:flex;flex-direction:column;gap:2px;overflow-y:auto;min-height:0;max-height:30vh}
+button.encargo{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;color:var(--text);font-size:14px;cursor:pointer;width:100%}
+button.encargo:hover{background:var(--glass)}
+button.encargo span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+button.encargo:focus-visible{outline:2px solid var(--accent)}
+.encargo.e-pendiente i{background:var(--dim);box-shadow:none}
+.encargo.e-ejecutando i{background:var(--accent);box-shadow:0 0 10px var(--accent);animation:pulso 1.2s infinite}
+.encargo.e-error i{background:var(--danger);box-shadow:0 0 10px var(--danger)}
+@keyframes pulso{50%{opacity:.35}}
+.agregar{cursor:pointer}
+.agregar:hover{border-color:var(--accent);color:var(--text)}
+a.btn{text-decoration:none;display:inline-flex;align-items:center}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.modal{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;overflow-y:auto;background:rgba(4,6,10,.6);backdrop-filter:blur(6px)}
+.modal-card{width:min(520px,100%);display:flex;flex-direction:column;gap:12px;min-width:0}
+.modal-card h2{margin:0}
+.soltar{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:130px;border:1.5px dashed var(--line2);border-radius:16px;cursor:pointer;text-align:center;padding:16px;transition:border-color .2s,background .2s}
+.soltar.on,.soltar:hover{border-color:var(--accent);background:rgba(90,216,242,.06)}
+.soltar.lleno{border-style:solid;border-color:var(--done)}
+.soltar input{position:absolute;width:1px;height:1px;opacity:0}
+.soltar small{color:var(--dim)}
+.campo{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--dim)}
+.campo select,.campo input{background:#0a0d12;color:var(--text);border:1px solid var(--line2);border-radius:12px;padding:10px 12px;font:inherit;font-size:14px;max-width:100%}
+.pasos-lista{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:8px;color:var(--dim)}
+.pasos-lista b{color:var(--text)}
+.estado-c.danger{border-color:var(--danger)}
+.encargo-movil{display:none}
+@media (max-width:1100px){
+  .encargo-movil{display:flex;gap:8px;width:100%}
+  .encargo-movil select{flex:1;min-width:0;background:#0a0d12;color:var(--text);border:1px solid var(--line2);border-radius:999px;padding:8px 14px;font:inherit;font-size:13px}
+  .encargo-movil .btn{width:38px;height:38px;padding:0;justify-content:center;font-size:18px}
 }
