@@ -51,6 +51,7 @@ docs/arquitectura.html  diagrama + monitor simulado
 
 ## Convenciones
 TypeScript estricto, ESM, Node 22, pnpm. Tests junto a cada paquete (`test/`). Commits por etapa, en español. Cada llamada a agente se registra en `corrida`.
+**Commit y push siempre** (pedido del usuario, 2026-12-22): cada cambio terminado, aunque sea ligero, se commitea y se sube/mergea a main en el momento, con tests en verde si toca código. Al cerrar una sesión, revisar `git status` y recordarle al usuario lo que quede sin subir. Autor: la cuenta del usuario (`xSempiternus`, correo noreply de GitHub), Claude como coautor. Solo cambios reales: sin commits vacíos ni fechas falsas.
 
 ## Estado del proyecto
 - [x] Diseño aprobado (2026-12-09): núcleo + dominios, stack TS.
