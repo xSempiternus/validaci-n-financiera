@@ -46,6 +46,11 @@ export interface Resaltado { verificada: boolean; ancho: number; alto: number; c
 
 export interface Config { agentes: { disponible: boolean; modelos: { especialista: string; coherencia: string }; motivo?: string }; acceso: { protegido: boolean } }
 
+export interface ResultadoImportacion {
+  veredictos: number; conteo: Record<string, number>; citasFallidas: number; incoherencias: number; coherencia: boolean;
+  rechazados: { requisitoId: string; motivo: string }[]; desconocidos: string[]; duplicados: string[];
+}
+
 export class ErrorApi extends Error { constructor(public status: number, msg: string) { super(msg); } }
 
 async function json<T>(url: string, init?: RequestInit): Promise<T> {
@@ -74,6 +79,17 @@ export const api = {
   crearEncargo: (archivo: File, dominio: string) =>
     json<{ id: string }>(`/api/encargos?dominio=${encodeURIComponent(dominio)}&nombre=${encodeURIComponent(archivo.name)}`, { method: "POST", headers: { "content-type": "application/pdf" }, body: archivo }),
   ejecutar: (id: string) => json<{ estado: string }>(`/api/corridas/${encodeURIComponent(id)}/ejecutar`, { method: "POST" }),
+  paquete: (id: string) => `/api/corridas/${encodeURIComponent(id)}/paquete`,
+  importar: async (id: string, archivos: File[]) => {
+    const lista = await Promise.all(archivos.map(async (f) => {
+      let contenido: unknown;
+      try { contenido = JSON.parse(await f.text()); } catch { throw new ErrorApi(400, `${f.name} no es JSON válido`); }
+      return { nombre: f.name, contenido };
+    }));
+    return json<ResultadoImportacion>(`/api/corridas/${encodeURIComponent(id)}/importar`, {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ archivos: lista }),
+    });
+  },
   exportar: (id: string, que: "matriz.xlsx" | "informe.docx") => `/api/corridas/${encodeURIComponent(id)}/exportar/${que}`,
   revisar: (corrida: string, clave: string, estado: Revision["estado"], nota = "") =>
     json<Revision>(`/api/corridas/${encodeURIComponent(corrida)}/revisiones`, {

@@ -3,6 +3,7 @@ import { mkdtempSync, cpSync, existsSync, readFileSync } from "node:fs";
 import type { Llamador } from "@vf/agentes";
 import { borradoresHallazgos } from "@vf/core";
 import { tmpdir } from "node:os";
+import { inflateRawSync } from "node:zlib";
 import { join } from "node:path";
 import { crearApp } from "../src/app.js";
 
@@ -118,6 +119,100 @@ describe("encargo nuevo → agentes → revisión → exportes", () => {
     const a = crearApp({ dirWeb: null });
     expect((await a.inject({ method: "GET", url: "/api/config" })).json().agentes.disponible).toBe(false);
     expect((await a.inject({ method: "POST", url: `/api/corridas/${CORRIDA}/ejecutar` })).statusCode).toBe(409);
+  });
+});
+
+/** Lector mínimo de ZIP (directorio central) para revisar el paquete. */
+function leerZip(buf: Buffer): Map<string, Buffer> {
+  const fin = buf.lastIndexOf(Buffer.from([0x50, 0x4b, 0x05, 0x06]));
+  const n = buf.readUInt16LE(fin + 10);
+  let p = buf.readUInt32LE(fin + 16);
+  const m = new Map<string, Buffer>();
+  for (let i = 0; i < n; i++) {
+    expect(buf.readUInt32LE(p)).toBe(0x02014b50);
+    const metodo = buf.readUInt16LE(p + 10), tam = buf.readUInt32LE(p + 20), ln = buf.readUInt16LE(p + 28), lx = buf.readUInt16LE(p + 30), lc = buf.readUInt16LE(p + 32);
+    const nombre = buf.subarray(p + 46, p + 46 + ln).toString("utf8");
+    const loc = buf.readUInt32LE(p + 42);
+    const ini = loc + 30 + buf.readUInt16LE(loc + 26) + buf.readUInt16LE(loc + 28);
+    const datos = buf.subarray(ini, ini + tam);
+    m.set(nombre, metodo === 8 ? inflateRawSync(datos) : datos);
+    p += 46 + ln + lx + lc;
+  }
+  return m;
+}
+
+describe("revisión en Claude Code: paquete → importar", () => {
+  const DIR = "data/corridas/2026-12-21-iape-austral/agentes";
+  const archivo = (f: string) => ({ nombre: f, contenido: JSON.parse(readFileSync(`${DIR}/${f}`, "utf8")) });
+  const SALIDAS = ["salida-A.json", "salida-B.json", "salida-C.json", "salida-D.json", "salida-coherencia.json"];
+  const pdf = readFileSync("data/fixtures/iape-austral/iape-banco-austral-demo.pdf");
+  const nuevo = async () => {
+    const a = crearApp({ dirCorridas: mkdtempSync(join(tmpdir(), "vf-imp-")), dirWeb: null });
+    const id = (await a.inject({ method: "POST", url: "/api/encargos?dominio=cmf-ran-21-13&nombre=IAPE%20Austral.pdf", headers: { "content-type": "application/pdf" }, payload: pdf })).json().id as string;
+    return { a, id };
+  };
+
+  it("el paquete trae documento, requisitos por familia, guías e instrucciones", async () => {
+    const { a, id } = await nuevo();
+    const r = await a.inject({ method: "GET", url: `/api/corridas/${id}/paquete` });
+    expect(r.statusCode).toBe(200);
+    expect(r.headers["content-type"]).toBe("application/zip");
+    expect(r.headers["content-disposition"]).toContain(`paquete-${id}.zip`);
+    const z = leerZip(r.rawPayload);
+    expect(z.get("documento.pdf")!.equals(pdf)).toBe(true);
+    expect(z.get("documento.txt")!.toString()).toContain("La PD estresada se calcula con un factor de 1,35");
+    const familias = [...z.keys()].filter((k) => k.startsWith("requisitos/"));
+    const reqs = familias.flatMap((k) => JSON.parse(z.get(k)!.toString()) as { id: string; exigencia: string }[]);
+    expect(reqs).toHaveLength(168);
+    expect(new Set(reqs.map((x) => x.id)).size).toBe(168);
+    for (const k of familias) expect(z.has(k.replace(/^requisitos\/requisitos-(.+)\.json$/, "especialistas/$1.md"))).toBe(true);
+    expect(z.get("INSTRUCCIONES.md")!.toString()).toMatch(/salida-coherencia\.json/);
+    expect(JSON.parse(z.get("manifiesto.json")!.toString())).toMatchObject({ corridaId: id, documentoId: "doc-4fc2789b29dc" });
+    expect((await a.inject({ method: "GET", url: "/api/corridas/no-existe/paquete" })).statusCode).toBe(404);
+  });
+
+  it("importar las salidas de la corrida de ejemplo deja la corrida lista con matriz y hallazgos", async () => {
+    const { a, id } = await nuevo();
+    const r = await a.inject({ method: "POST", url: `/api/corridas/${id}/importar`, payload: { archivos: SALIDAS.map(archivo) } });
+    expect(r.statusCode).toBe(200);
+    expect(r.json()).toMatchObject({ veredictos: 168, citasFallidas: 0, coherencia: true, conteo: { No: 134, "Sí, con observaciones": 20, Sí: 7, "No aplica": 7 } });
+    const c = (await a.inject({ method: "GET", url: `/api/corridas/${id}` })).json();
+    expect(c.estado).toBe("lista");
+    expect(c.ejecutor).toMatch(/Claude Code/);
+    expect(c.grupos).toEqual(["A", "B", "C", "D"]);
+    expect(c.consolidado.incoherencias.every((i: { citasVerificadas: boolean }) => i.citasVerificadas)).toBe(true);
+    expect(borradoresHallazgos(c).length).toBe(77);
+    // la evidencia importada resalta en el PDF del encargo
+    const ev = c.consolidado.veredictos.find((v: { requisitoId: string }) => v.requisitoId === "II.3-02").evidencias[0];
+    expect((await a.inject({ method: "GET", url: `/api/documentos/${ev.documentoId}/resaltado?pagina=${ev.pagina}&cita=${encodeURIComponent(ev.cita)}` })).json().cajas.length).toBeGreaterThan(0);
+    expect((await a.inject({ method: "GET", url: `/api/corridas/${id}/exportar/matriz.xlsx` })).statusCode).toBe(200);
+    // no se reimporta ni se descarga el paquete de una corrida lista
+    expect((await a.inject({ method: "POST", url: `/api/corridas/${id}/importar`, payload: { archivos: SALIDAS.map(archivo) } })).statusCode).toBe(409);
+    expect((await a.inject({ method: "GET", url: `/api/corridas/${id}/paquete` })).statusCode).toBe(409);
+  });
+
+  it("cita alterada: se importa pero queda marcada como fallida y no genera hallazgo", async () => {
+    const { a, id } = await nuevo();
+    const arch = SALIDAS.map(archivo);
+    const v = (arch[0]!.contenido as { requisitoId: string; evidencias: { cita: string }[] }[]).find((x) => x.evidencias.length)!;
+    v.evidencias[0]!.cita = v.evidencias[0]!.cita.replace(/\d/, (d) => String((Number(d) + 1) % 10)) + " inventado";
+    const r = (await a.inject({ method: "POST", url: `/api/corridas/${id}/importar`, payload: { archivos: arch } })).json();
+    expect(r.citasFallidas).toBe(1);
+    const c = (await a.inject({ method: "GET", url: `/api/corridas/${id}` })).json();
+    expect(c.consolidado.citasFallidas[0].requisitoId).toBe(v.requisitoId);
+  });
+
+  it("rechaza importaciones incompletas o mal formadas sin tocar la corrida", async () => {
+    const { a, id } = await nuevo();
+    const post = (archivos: unknown) => a.inject({ method: "POST", url: `/api/corridas/${id}/importar`, payload: { archivos } });
+    const incompleta = await post([archivo("salida-A.json"), archivo("salida-coherencia.json")]);
+    expect(incompleta.statusCode).toBe(422);
+    expect(incompleta.json().error).toMatch(/faltan \d+ requisitos/);
+    expect((await post([{ nombre: "../x.json", contenido: [] }])).statusCode).toBe(400);
+    expect((await post([{ nombre: "salida-A.json", contenido: { no: "arreglo" } }])).statusCode).toBe(400);
+    expect((await post([archivo("salida-coherencia.json")])).statusCode).toBe(400);
+    expect((await post([archivo("salida-A.json"), archivo("salida-A.json")])).statusCode).toBe(400);
+    expect((await a.inject({ method: "GET", url: `/api/corridas/${id}` })).json().estado).toBe("pendiente");
   });
 });
 

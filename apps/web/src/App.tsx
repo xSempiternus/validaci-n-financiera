@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
-import { api, claseVeredicto, nombreDoc, ErrorApi, ORDEN_VEREDICTOS, type Config, type ResumenCorrida, type Corrida, type DominioApi, type Requisito, type Riesgo, type Veredicto, type Revision } from "./api";
+import { api, claseVeredicto, nombreDoc, ErrorApi, ORDEN_VEREDICTOS, type Config, type ResumenCorrida, type Corrida, type DominioApi, type Requisito, type Riesgo, type Veredicto, type Revision, type ResultadoImportacion } from "./api";
 import { VisorPdf } from "./VisorPdf";
 import { borradoresHallazgos } from "../../../packages/core/src/hallazgos";
 
@@ -173,7 +173,8 @@ export function App() {
         <div className="cuerpo">
           {error && <div className="tarjeta vacio">{error}</div>}
           {!error && !corrida && lista.length === 0 && config && <div className="tarjeta vacio">Aún no hay encargos. <button className="btn pri" onClick={() => setNuevo(true)}>+ Nuevo encargo</button></div>}
-          {corrida && corrida.estado !== "lista" && estado.vista !== "dominios" && <VistaPendiente c={corrida} config={config} ejecutar={async () => { await api.ejecutar(corrida.id); setCorrida(await api.corrida(corrida.id)); }} />}
+          {corrida && corrida.estado !== "lista" && estado.vista !== "dominios" && <VistaPendiente c={corrida} config={config} ejecutar={async () => { await api.ejecutar(corrida.id); setCorrida(await api.corrida(corrida.id)); }}
+            importar={async (fs) => { const r = await api.importar(corrida.id, fs); await cargar(corrida.id); return r; }} />}
           {corrida?.estado === "lista" && estado.vista === "resumen" && <VistaResumen c={corrida} dominio={dominios.find((d) => d.id === corrida.dominio)} ir={ir} />}
           {corrida?.estado === "lista" && estado.vista === "matriz" && <VistaMatriz c={corrida} sel={estado.req} ir={ir} />}
           {corrida?.estado === "lista" && estado.vista === "visor" && <VistaVisor c={corrida} req={sel} v={sel ? vers.get(sel.id) : undefined} ir={ir} />}
@@ -626,7 +627,7 @@ function Guia({ paso, setPaso, ir, cerrar }: { paso: number; setPaso: (n: number
 /* ── Encargos: nuevo, pendiente, acceso ──────────────────────────────────── */
 const ESTADOS: Record<string, string> = { pendiente: "por ejecutar", ejecutando: "agentes trabajando…", lista: "lista", error: "error" };
 
-function VistaPendiente({ c, config, ejecutar }: { c: Corrida; config: Config | null; ejecutar: () => Promise<void> }) {
+function VistaPendiente({ c, config, ejecutar, importar }: { c: Corrida; config: Config | null; ejecutar: () => Promise<void>; importar: (archivos: File[]) => Promise<ResultadoImportacion> }) {
   const [enviando, setEnviando] = useState(false);
   const [err, setErr] = useState<string | null>(null);
   const p = c.progreso;
@@ -652,6 +653,7 @@ function VistaPendiente({ c, config, ejecutar }: { c: Corrida; config: Config | 
         {c.estado === "error" && <p>La ejecución se detuvo: {c.error}. No se guardó ningún veredicto parcial.</p>}
         {err && <p className="nota" style={{ color: "var(--danger)" }}>{err}</p>}
       </div>
+      {(c.estado === "pendiente" || c.estado === "error") && <RevisionClaudeCode c={c} destacado={!disponible} importar={importar} />}
       <div className="tarjeta">
         <div className="rot">Qué hará VALIDA</div>
         <ol className="pasos-lista">
@@ -661,6 +663,37 @@ function VistaPendiente({ c, config, ejecutar }: { c: Corrida; config: Config | 
           <li><b>Tú</b> apruebas o rechazas los hallazgos. Solo lo aprobado va al informe Word.</li>
         </ol>
       </div>
+    </div>
+  );
+}
+
+/** Revisión hecha en Claude Code (sin clave de API): baja el paquete, sube los salida-*.json. */
+function RevisionClaudeCode({ c, destacado, importar }: { c: Corrida; destacado: boolean; importar: (archivos: File[]) => Promise<ResultadoImportacion> }) {
+  const [subiendo, setSubiendo] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+  const subir = async (lista: FileList | null) => {
+    const fs = [...(lista ?? [])].filter((f) => /^salida-.+\.json$/i.test(f.name));
+    if (!fs.length) { setErr("Elige los archivos salida-*.json que dejó Claude Code."); return; }
+    setSubiendo(true); setErr(null);
+    try { await importar(fs); } catch (e) { setErr((e as Error).message); setSubiendo(false); }
+  };
+  return (
+    <div className="tarjeta">
+      <div className="rot">{destacado ? "Sin clave de API" : "Alternativa"} <span>revisión en Claude Code</span></div>
+      <ol className="pasos-lista">
+        <li>Descarga el paquete: documento, requisitos por familia e instrucciones.</li>
+        <li>Descomprímelo, ábrelo en Claude Code y pídele «Sigue INSTRUCCIONES.md».</li>
+        <li>Importa los <span className="mono">salida-*.json</span>: VALIDA verifica cada cita por código y arma la matriz y los hallazgos.</li>
+      </ol>
+      <div className="guia-pie" style={{ justifyContent: "flex-start" }}>
+        <a className={`btn ${destacado ? "pri" : ""}`} href={api.paquete(c.id)} download>Descargar paquete</a>
+        <label className="btn" aria-disabled={subiendo}>
+          {subiendo ? "Verificando citas…" : "Importar revisión"}
+          <input type="file" accept=".json,application/json" multiple hidden disabled={subiendo} onChange={(e) => { void subir(e.target.files); e.target.value = ""; }} />
+        </label>
+      </div>
+      <p className="nota" style={{ marginTop: 10 }}>El paquete incluye el documento: procésalo solo donde tengas autorización para hacerlo.</p>
+      {err && <p className="nota" style={{ color: "var(--danger)" }}>{err}</p>}
     </div>
   );
 }

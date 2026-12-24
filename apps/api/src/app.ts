@@ -5,6 +5,9 @@ import { ingerirPdf, cajasDeRango, ErrorSinTexto, type DocumentoIngerido } from 
 import { verificarCita } from "@vf/verificador";
 import { excelMatriz, wordInforme, SinAprobados, type ContextoX } from "@vf/exportes";
 import { ejecutar, MODELOS, type Llamador } from "@vf/agentes";
+import { consolidar } from "@vf/comparador";
+import { entradasPaquete } from "./paquete.js";
+import { zip } from "./zip.js";
 import { readdirSync, existsSync, readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { isAbsolute, join, resolve } from "node:path";
 import { createHash, timingSafeEqual } from "node:crypto";
@@ -26,6 +29,13 @@ const Revision = z.object({
   clave: z.string().min(1).max(80),
   estado: z.enum(["aprobado", "rechazado", "pendiente"]),
   nota: z.string().max(2000).default(""),
+});
+
+const Importacion = z.object({
+  archivos: z.array(z.object({
+    nombre: z.string().regex(/^salida-[A-Za-z0-9._-]{1,60}\.json$/, "nombre esperado: salida-<grupo>.json"),
+    contenido: z.unknown(),
+  })).min(1).max(50),
 });
 
 const slug = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "documento";
@@ -212,6 +222,67 @@ export function crearApp(op: OpcionesApp = {}) {
       .catch((e) => { c.estado = "error"; c.error = String((e as Error).message).slice(0, 500); guardarCorrida(c); })
       .finally(() => enCurso.delete(c.id));
     return rep.code(202).send({ estado: "ejecutando" });
+  });
+
+  // ── Revisión en Claude Code (sin API): paquete → salidas → importación ──
+  const sinVeredictos = (c: { consolidado: { veredictos: unknown[] } }) => c.consolidado.veredictos.length === 0;
+
+  app.get<{ Params: { id: string } }>("/api/corridas/:id/paquete", async (req, rep) => {
+    const c = leerCorrida(req.params.id);
+    if (!c) return rep.code(404).send({ error: "corrida no existe" });
+    if (!sinVeredictos(c)) return rep.code(409).send({ error: "la corrida ya tiene veredictos" });
+    const d = cargarDominio(join(dirDominios, c.dominio));
+    const doc = await ingerido(c.documento.id)!;
+    const ruta = archivos().get(c.documento.id)!;
+    const buf = zip(entradasPaquete({
+      corridaId: c.id, dominio: d, requisitos: cargarRequisitos(d).requisitos,
+      documento: { id: doc.id, nombre: c.documento.nombre ?? ruta.split(/[\\/]/).pop()!, sha256: c.documento.sha256, paginas: doc.paginas },
+      pdf: readFileSync(ruta),
+    }));
+    return adjunto(rep, `paquete-${c.id}.zip`, "application/zip", buf);
+  });
+
+  /** Importa las salidas de una revisión hecha fuera (Claude Code): se validan, se verifican las citas por código y se consolida. */
+  app.post<{ Params: { id: string } }>("/api/corridas/:id/importar", async (req, rep) => {
+    const c = leerCorrida(req.params.id);
+    if (!c) return rep.code(404).send({ error: "corrida no existe" });
+    if (enCurso.has(c.id)) return rep.code(409).send({ error: "ya se está ejecutando" });
+    if (!sinVeredictos(c)) return rep.code(409).send({ error: "la corrida ya tiene veredictos" });
+    const b = Importacion.safeParse(req.body);
+    if (!b.success) return rep.code(400).send({ error: b.error.issues[0]?.message });
+    const grupoDe = (n: string) => n.replace(/^salida-/, "").replace(/\.json$/, "");
+    const nombres = b.data.archivos.map((a) => a.nombre);
+    if (new Set(nombres).size !== nombres.length) return rep.code(400).send({ error: "hay archivos repetidos" });
+    const noArreglo = b.data.archivos.find((a) => !Array.isArray(a.contenido));
+    if (noArreglo) return rep.code(400).send({ error: `${noArreglo.nombre} no es un arreglo JSON` });
+    const coh = b.data.archivos.find((a) => grupoDe(a.nombre) === "coherencia");
+    const salidas = b.data.archivos.filter((a) => a !== coh).map((a) => ({ grupo: grupoDe(a.nombre), items: a.contenido as unknown[] }));
+    if (!salidas.length) return rep.code(400).send({ error: "falta al menos una salida de especialista (salida-<familia>.json)" });
+
+    const d = cargarDominio(join(dirDominios, c.dominio));
+    const requisitos = cargarRequisitos(d).requisitos;
+    const doc = await ingerido(c.documento.id)!;
+    const consolidado = consolidar(c.documento.id, doc.paginas, requisitos.map((r) => r.id), salidas, (coh?.contenido as unknown[]) ?? []);
+    const resumen = {
+      veredictos: consolidado.veredictos.length, faltantes: consolidado.faltantes, rechazados: consolidado.rechazados,
+      desconocidos: consolidado.desconocidos, duplicados: consolidado.duplicados, citasFallidas: consolidado.citasFallidas.length,
+      incoherencias: consolidado.incoherencias.length, coherencia: !!coh,
+    };
+    // Sin veredicto para todos los requisitos la matriz quedaría incompleta: se pide completar en vez de rellenar en silencio.
+    if (consolidado.faltantes.length) return rep.code(422).send({ error: `faltan ${consolidado.faltantes.length} requisitos sin veredicto válido (p. ej. ${consolidado.faltantes.slice(0, 5).join(", ")})`, ...resumen });
+
+    const conteo: Record<string, number> = {};
+    for (const v of consolidado.veredictos) conteo[v.cumple] = (conteo[v.cumple] ?? 0) + 1;
+    const dir = join(dirCorridas, c.id, "agentes");
+    mkdirSync(dir, { recursive: true });
+    for (const a of b.data.archivos) writeFileSync(join(dir, a.nombre), JSON.stringify(a.contenido, null, 1));
+    writeFileSync(join(dir, "importacion.json"), JSON.stringify({ fecha: new Date().toISOString(), archivos: nombres, ...resumen }, null, 1));
+    Object.assign(c, {
+      estado: "lista", ejecutor: "Claude Code (revisión importada; citas verificadas por VALIDA)",
+      grupos: salidas.map((s) => s.grupo), conteo, consolidado, progreso: undefined, error: undefined,
+    });
+    guardarCorrida(c);
+    return { ...resumen, conteo };
   });
 
   // ── Exportes (fase 7) ─────────────────────────────────────────────────────
