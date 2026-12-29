@@ -34,9 +34,12 @@ cpSync(join(app, "src", "ajustes.js"), join(st, "ajustes.js"));
 const datos = join(st, "datos");
 for (const d of ["dominios", "data/normas", "data/fixtures/iape-austral"]) cpSync(join(repo, d), join(datos, d), { recursive: true });
 cpSync(join(repo, "apps", "web", "dist"), join(datos, "web"), { recursive: true });
-const demo = join(datos, "data", "corridas-demo", "2026-12-21-iape-austral");
-mkdirSync(demo, { recursive: true });
-for (const f of ["corrida.json", "informe.md"]) cpSync(join(repo, "data", "corridas", "2026-12-21-iape-austral", f), join(demo, f));
+// Dos revisiones del mismo IAPE ficticio (original y versión corregida) para que el seguimiento tenga con qué comparar.
+for (const id of ["2026-12-21-iape-austral", "2026-12-29-iape-austral-v2"]) {
+  const demo = join(datos, "data", "corridas-demo", id);
+  mkdirSync(demo, { recursive: true });
+  for (const f of ["corrida.json", "informe.md"]) if (existsSync(join(repo, "data", "corridas", id, f))) cpSync(join(repo, "data", "corridas", id, f), join(demo, f));
+}
 if (existsSync(join(repo, "data", "clientes")) && datos.includes("clientes")) throw new Error("no empaquetar data/clientes");
 
 // 4. package.json de la app empaquetada
