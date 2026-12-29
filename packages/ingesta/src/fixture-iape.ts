@@ -70,6 +70,44 @@ export const PAGINAS_IAPE: Bloque[][] = [
   ],
 ];
 
+/**
+ * Versión 2 (corregida) del mismo IAPE ficticio, para probar el seguimiento entre revisiones.
+ * El banco corrige parte de lo observado, mejora un punto, empeora otro y cambia algo que antes cumplía.
+ * Cada cambio reemplaza un texto que debe aparecer exactamente una vez en su página.
+ * El resultado esperado del seguimiento está escrito a mano en data/fixtures/iape-austral/seguimiento-v2.yaml.
+ */
+export const CAMBIOS_V2: { pagina: number; antes: string; despues: string; motivo: string }[] = [
+  { pagina: 1, antes: "Informe de Autoevaluación de Patrimonio Efectivo (IAPE) 2027", despues: "Informe de Autoevaluación de Patrimonio Efectivo (IAPE) 2027, versión 2 corregida", motivo: "identifica la versión" },
+  { pagina: 1, antes: "a más tardar el 31 de mayo de cada año", despues: "a más tardar el 30 de abril de cada año", motivo: "D02 resuelto (III-01)" },
+  { pagina: 3, antes: "aprobado por el Gerente General y revisado", despues: "aprobado por el Directorio y revisado", motivo: "D12 resuelto (II.3-02)" },
+  { pagina: 4, antes: "1.250.000", despues: "1.230.000", motivo: "D09 resuelto: el total cuadra con las filas" },
+  { pagina: 4, antes: "65,6%", despues: "66,7%", motivo: "D09: porcentajes sobre el total correcto" },
+  { pagina: 4, antes: "11,6%", despues: "11,8%", motivo: "D09" },
+  { pagina: 4, antes: "15,2%", despues: "15,4%", motivo: "D09" },
+  { pagina: 4, antes: "6,0%", despues: "6,1%", motivo: "D09" },
+  { pagina: 5, antes: "La PD estresada se calcula con un factor de 1,35 sobre la PD base.", despues: "La PD estresada se calcula con un factor de 1,35 sobre la PD base. El factor se estimó con un modelo satélite que relaciona la tasa de incumplimiento con el PIB y el desempleo (datos 2010-2026).", motivo: "D10 mejora (II.5.3-17): fundamento declarado, sin validación" },
+  { pagina: 6, antes: "aquellas que superan el 10% de los activos", despues: "aquellas que superan el 5% de los activos", motivo: "D14 mejora (A1-04): umbral corregido" },
+  { pagina: 6, antes: "con datos de los últimos 3 años", despues: "con datos de los últimos 5 años", motivo: "D05 resuelto (A1-15)" },
+  { pagina: 6, antes: "El Directorio fija anualmente los límites", despues: "La Gerencia de Finanzas fija anualmente los límites", motivo: "A1-05 empeora: los límites ya no los fija el Directorio" },
+  { pagina: 6, antes: "se asignan a las 19 bandas temporales definidas en la norma.", despues: "se asignan a 12 bandas temporales internas.", motivo: "A1-12 nuevo: deja de usar las 19 bandas de la norma" },
+];
+
+/** Páginas del IAPE en la versión pedida (1 = original con defectos sembrados; 2 = corregida). */
+export function paginasIape(version: 1 | 2 = 1): Bloque[][] {
+  if (version === 1) return PAGINAS_IAPE;
+  const pags = structuredClone(PAGINAS_IAPE);
+  for (const c of CAMBIOS_V2) {
+    const textos = pags[c.pagina - 1]!.flatMap((b) => (b.t === "fila" ? b.celdas : [b.texto]));
+    const n = textos.reduce((k, t) => k + t.split(c.antes).length - 1, 0);
+    if (n !== 1) throw new Error(`cambio v2 «${c.antes}» aparece ${n} veces en la página ${c.pagina}`);
+    for (const b of pags[c.pagina - 1]!) {
+      if (b.t === "fila") b.celdas = b.celdas.map((x) => x.replace(c.antes, c.despues));
+      else b.texto = b.texto.replace(c.antes, c.despues);
+    }
+  }
+  return pags;
+}
+
 const X0 = 56;
 const ANCHO = 595 - 2 * X0;
 const Y0 = 770;
@@ -91,16 +129,17 @@ function ajustar(texto: string, fuente: PDFFont, ancho: number): string[] {
   return lineas;
 }
 
-export async function generarIapeAustral(): Promise<Uint8Array> {
+export async function generarIapeAustral(version: 1 | 2 = 1): Promise<Uint8Array> {
+  const paginas = paginasIape(version);
   const pdf = await PDFDocument.create();
   pdf.setCreationDate(fechaFija);
   pdf.setModificationDate(fechaFija);
   pdf.setProducer("fixture-iape");
   pdf.setCreator("fixture-iape");
-  pdf.setTitle("IAPE 2027 Banco Austral Demo (ficticio)");
+  pdf.setTitle(version === 1 ? "IAPE 2027 Banco Austral Demo (ficticio)" : "IAPE 2027 v2 corregida Banco Austral Demo (ficticio)");
   const normal = await pdf.embedFont(StandardFonts.Helvetica);
   const negrita = await pdf.embedFont(StandardFonts.HelveticaBold);
-  PAGINAS_IAPE.forEach((bloques, k) => {
+  paginas.forEach((bloques, k) => {
     const pag = pdf.addPage([595, 842]);
     let y = Y0;
     for (const b of bloques) {
@@ -119,7 +158,7 @@ export async function generarIapeAustral(): Promise<Uint8Array> {
       }
       y -= 4;
     }
-    pag.drawText(`Página ${k + 1} de ${PAGINAS_IAPE.length}`, { x: 480, y: 40, size: 8, font: normal, color: rgb(0.3, 0.3, 0.3) });
+    pag.drawText(`Página ${k + 1} de ${paginas.length}`, { x: 480, y: 40, size: 8, font: normal, color: rgb(0.3, 0.3, 0.3) });
   });
   return pdf.save({ useObjectStreams: false });
 }

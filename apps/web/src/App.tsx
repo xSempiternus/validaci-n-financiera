@@ -1,14 +1,16 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
-import { api, claseVeredicto, nombreDoc, ErrorApi, ORDEN_VEREDICTOS, type Config, type ResumenCorrida, type Corrida, type DominioApi, type Requisito, type Riesgo, type Veredicto, type Revision, type ResultadoImportacion } from "./api";
+import { api, claseVeredicto, nombreDoc, ErrorApi, ORDEN_VEREDICTOS, type Config, type ResumenCorrida, type Corrida, type DominioApi, type Requisito, type Riesgo, type Veredicto, type Revision, type ResultadoImportacion, type RespuestaSeguimiento } from "./api";
 import { VisorPdf } from "./VisorPdf";
 import { borradoresHallazgos } from "../../../packages/core/src/hallazgos";
+import { NOMBRE_ESTADO, DESCRIPCION_ESTADO, type EstadoSeguimiento } from "../../../packages/core/src/seguimiento";
 
-type Vista = "resumen" | "matriz" | "visor" | "hallazgos" | "agentes" | "dominios";
+type Vista = "resumen" | "matriz" | "visor" | "hallazgos" | "seguimiento" | "agentes" | "dominios";
 const VISTAS: { id: Vista; titulo: string; corto: string; ayuda: string; icono: ReactNode }[] = [
   { id: "resumen", corto: "Resumen", ayuda: "El estado del encargo de un vistazo: cuánto cumple, cuánto no y qué falta revisar.", titulo: "Resumen", icono: <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg> },
   { id: "matriz", corto: "Matriz", ayuda: "Cada requisito de la norma con su veredicto y evidencia. Filtra y haz clic para ver el detalle.", titulo: "Matriz de cumplimiento", icono: <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M9 5v14"/></svg> },
   { id: "visor", corto: "Visor", ayuda: "La cita exacta resaltada en el documento y en la norma. Si una cita no verifica, no se resalta.", titulo: "Visor de evidencia", icono: <svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/></svg> },
   { id: "hallazgos", corto: "Hallazgos", ayuda: "Tú decides: aprueba o rechaza cada hallazgo. Nada va al informe sin tu aprobación.", titulo: "Hallazgos", icono: <svg viewBox="0 0 24 24"><path d="M12 4l8.5 15h-17z"/><path d="M12 10v4M12 17v.01"/></svg> },
+  { id: "seguimiento", corto: "Seguimiento", ayuda: "Qué pasó con las observaciones de la revisión anterior del mismo marco: resueltas, abiertas, peores o nuevas.", titulo: "Seguimiento", icono: <svg viewBox="0 0 24 24"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.6L19.5 8.5M19.5 4v4.5H15"/><path d="M19.5 13a7.5 7.5 0 0 1-13 4.6L4.5 15.5M4.5 20v-4.5H9"/></svg> },
   { id: "agentes", corto: "Agentes", ayuda: "Qué hizo cada agente especialista y cómo se midió su calidad.", titulo: "Agentes y corrida", icono: <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="8.5" strokeDasharray="3 3"/></svg> },
   { id: "dominios", corto: "Dominios", ayuda: "Contra qué marco se revisa y qué riesgos quedan cubiertos o sin marco.", titulo: "Dominios y riesgos", icono: <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.6 3.6 5.4 3.6 8.5s-1.1 5.9-3.6 8.5c-2.5-2.6-3.6-5.4-3.6-8.5S9.5 6.1 12 3.5z"/></svg> },
 ];
@@ -138,7 +140,7 @@ export function App() {
         <div className="encargos">
           {lista.map((e) => (
             <button key={e.id} className={`encargo ${e.id === corrida?.id ? "on" : ""} e-${e.estado}`} onClick={() => void abrir(e.id)}>
-              <i /><div><span>{nombreDoc(e)}</span><small>{new Date(e.fecha).toLocaleDateString("es-CL")} · {e.estado === "lista" ? e.dominio : ESTADOS[e.estado]}{e.recall != null ? " · demo" : ""}</small></div>
+              <i /><div><span>{nombreDoc(e)}</span><small>{new Date(e.fecha).toLocaleDateString("es-CL")} · {e.estado === "lista" ? e.dominio : ESTADOS[e.estado]}{e.demo ?? e.recall != null ? " · demo" : ""}</small></div>
             </button>
           ))}
         </div>
@@ -149,7 +151,7 @@ export function App() {
         <header className="barra">
           <div className="encargo-movil">
             <select aria-label="Encargo" value={corrida?.id ?? ""} onChange={(e) => void abrir(e.target.value)}>
-              {lista.map((e) => <option key={e.id} value={e.id}>{nombreDoc(e)} · {e.estado === "lista" ? new Date(e.fecha).toLocaleDateString("es-CL") : ESTADOS[e.estado]}{e.recall != null ? " · demo" : ""}</option>)}
+              {lista.map((e) => <option key={e.id} value={e.id}>{nombreDoc(e)} · {e.estado === "lista" ? new Date(e.fecha).toLocaleDateString("es-CL") : ESTADOS[e.estado]}{e.demo ?? e.recall != null ? " · demo" : ""}</option>)}
             </select>
             <button className="btn" onClick={() => setNuevo(true)} aria-label="Nuevo encargo">+</button>
           </div>
@@ -179,6 +181,7 @@ export function App() {
           {corrida?.estado === "lista" && estado.vista === "matriz" && <VistaMatriz c={corrida} sel={estado.req} ir={ir} />}
           {corrida?.estado === "lista" && estado.vista === "visor" && <VistaVisor c={corrida} req={sel} v={sel ? vers.get(sel.id) : undefined} ir={ir} />}
           {corrida?.estado === "lista" && estado.vista === "hallazgos" && <VistaHallazgos c={corrida} reqs={reqs} revisar={revisar} ir={ir} />}
+          {corrida?.estado === "lista" && estado.vista === "seguimiento" && <VistaSeguimiento c={corrida} candidatas={lista} ir={ir} abrir={(id) => void abrir(id)} />}
           {corrida?.estado === "lista" && estado.vista === "agentes" && <VistaAgentes c={corrida} />}
           {estado.vista === "dominios" && <VistaDominios dominios={dominios} taxonomia={taxonomia} />}
         </div>
@@ -492,6 +495,157 @@ function VistaHallazgos({ c, reqs, revisar, ir }: { c: Corrida; reqs: Map<string
   );
 }
 
+/* ── Seguimiento entre revisiones ────────────────────────────────────────── */
+const CLASE_SEG: Record<EstadoSeguimiento, string> = { resuelta: "si", mejoro: "mej", abierta: "obs", empeoro: "no", nueva: "nue", "sin-observacion": "na", "sin-comparacion": "na" };
+const CAMBIOS: EstadoSeguimiento[] = ["resuelta", "mejoro", "empeoro", "nueva"];
+const ORDEN_SEG: EstadoSeguimiento[] = ["resuelta", "mejoro", "abierta", "empeoro", "nueva", "sin-observacion", "sin-comparacion"];
+const fecha = (f: string) => new Date(f).toLocaleDateString("es-CL");
+
+function EstadoSeg({ e }: { e: EstadoSeguimiento }) {
+  return <span className={`ver ${CLASE_SEG[e]}`} title={DESCRIPCION_ESTADO[e]}><i />{NOMBRE_ESTADO[e]}</span>;
+}
+
+function VistaSeguimiento({ c, candidatas, ir, abrir }: { c: Corrida; candidatas: ResumenCorrida[]; ir: (v: Vista, r?: string | null) => void; abrir: (id: string) => void }) {
+  const [contra, setContra] = useState("");
+  const [r, setR] = useState<RespuestaSeguimiento | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [filtro, setFiltro] = useState<EstadoSeguimiento | "cambios" | null>("cambios");
+  const [q, setQ] = useState("");
+  useEffect(() => { setContra(""); setFiltro("cambios"); }, [c.id]);
+  useEffect(() => {
+    let vivo = true;
+    setErr(null);
+    api.seguimiento(c.id, contra || undefined).then((x) => { if (vivo) setR(x); }, (e: Error) => { if (vivo) setErr(e.message); });
+    return () => { vivo = false; };
+  }, [c.id, contra]);
+  const reqs = useMemo(() => new Map(c.requisitos.map((x) => [x.id, x])), [c]);
+  if (err) return <div className="tarjeta vacio">{err}</div>;
+  if (!r) return <div className="tarjeta vacio">Comparando revisiones…</div>;
+  const s = r.seguimiento;
+  const otra = (id: string) => candidatas.find((x) => x.id === id);
+  const selector = r.candidatas.length > 0 && (
+    <select className="campo" aria-label="Revisión anterior" value={s?.anterior.id ?? ""} onChange={(e) => setContra(e.target.value)}>
+      {!s && <option value="">Elige una revisión para comparar</option>}
+      {r.candidatas.map((x) => <option key={x.id} value={x.id}>{otra(x.id) ? nombreDoc(otra(x.id)!) : x.id} · {fecha(x.fecha)}{x.anterior ? "" : " · posterior"}</option>)}
+    </select>
+  );
+  if (!s) return (
+    <div className="tarjeta">
+      <div className="rot">Sin revisión anterior</div>
+      <p className="nota" style={{ marginTop: 0 }}>
+        {r.candidatas.length
+          ? "No hay una revisión del mismo marco anterior a esta. Puedes compararla contra una posterior, pero la lectura va al revés: lo «resuelto» sería lo que la versión nueva empeoró."
+          : "Este es el único encargo con este marco. Cuando revises la versión siguiente del documento (o el del próximo año), aquí verás qué pasó con cada observación."}
+      </p>
+      {r.candidatas.length > 0 && <div className="filtros" style={{ marginTop: 14, marginBottom: 0 }}>
+        {selector}
+        {r.candidatas.map((x) => <button key={x.id} className="btn" onClick={() => abrir(x.id)}>Abrir {otra(x.id) ? nombreDoc(otra(x.id)!) : x.id}</button>)}
+      </div>}
+    </div>
+  );
+  const alReves = !r.candidatas.find((x) => x.id === s.anterior.id)?.anterior;
+  const n = (e: EstadoSeguimiento) => s.conteo[e];
+  const filas = s.filas.filter((f) => {
+    if (filtro === "cambios" && !CAMBIOS.includes(f.estado)) return false;
+    if (filtro && filtro !== "cambios" && f.estado !== filtro) return false;
+    const x = reqs.get(f.requisitoId);
+    if (q && !`${f.requisitoId} ${x?.seccion ?? ""} ${x?.resumen ?? ""} ${f.antes?.observacion ?? ""} ${f.ahora?.observacion ?? ""}`.toLowerCase().includes(q.toLowerCase())) return false;
+    return true;
+  });
+  const tarjeta = (e: EstadoSeguimiento, rot: string, nota: string, color: string, extra = 0) => (
+    <button className={`tarjeta seg-t ${filtro === e ? "on" : ""}`} onClick={() => setFiltro(filtro === e ? "cambios" : e)} aria-pressed={filtro === e}>
+      <div className="rot">{rot}</div><div className="cifra" style={{ color }}>{n(e) + extra}</div><p className="nota">{nota}</p>
+    </button>
+  );
+  return (
+    <>
+      <div className="filtros">
+        <span className="nota" style={{ margin: 0 }}>Comparado contra</span>
+        {selector}
+        <a className="btn" href={api.exportar(c.id, "matriz.xlsx", s.anterior.id)} download title="Matriz con las hojas «Seguimiento» y «Seguimiento hallazgos»">Excel con seguimiento</a>
+      </div>
+      {alReves && <p className="nota" style={{ color: "var(--warn)", marginTop: -4, marginBottom: 12 }}>Esa revisión es posterior a la actual: la comparación va al revés.</p>}
+      <div className="rejilla r5">
+        {tarjeta("resuelta", "Resueltas", "tenían observación y ahora cumplen", "var(--done)")}
+        {tarjeta("mejoro", "Mejoraron", "de «No» a «Sí, con observaciones»", "var(--accent)")}
+        {tarjeta("abierta", "Siguen abiertas", "mismo veredicto con observación", "var(--warn)")}
+        {tarjeta("empeoro", "Empeoraron", "de «Sí, con observaciones» a «No»", "var(--danger)")}
+        {tarjeta("nueva", "Nuevas", "cumplían y ahora tienen observación", "var(--violet)")}
+      </div>
+
+      <div className="filtros" style={{ marginTop: 16 }}>
+        <button className="chip" aria-pressed={filtro === "cambios"} onClick={() => setFiltro("cambios")}>Cambios <b>{CAMBIOS.reduce((k, e) => k + n(e), 0)}</b></button>
+        {ORDEN_SEG.filter((e) => n(e) > 0).map((e) => (
+          <button key={e} className="chip" aria-pressed={filtro === e} onClick={() => setFiltro(filtro === e ? "cambios" : e)}><i className={`k c-seg-${CLASE_SEG[e]}`} />{NOMBRE_ESTADO[e]} <b>{n(e)}</b></button>
+        ))}
+        <button className="chip" aria-pressed={filtro === null} onClick={() => setFiltro(null)}>Todos <b>{s.filas.length}</b></button>
+        <input className="campo" placeholder="Buscar requisito u observación" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar en el seguimiento" />
+      </div>
+      <div className="marco-tabla">
+        <table className="tabla seguimiento">
+          <thead><tr><th>Requisito</th><th>Estado</th><th>Antes · {fecha(s.anterior.fecha)}</th><th>Ahora · {fecha(s.actual.fecha)}</th><th>Qué cambió</th></tr></thead>
+          <tbody>
+            {filas.map((f) => {
+              const x = reqs.get(f.requisitoId);
+              const igual = f.antes?.observacion === f.ahora?.observacion;
+              return (
+                <tr key={f.requisitoId} onClick={() => ir("visor", f.requisitoId)} title="Abrir la evidencia actual en el visor">
+                  <td><span className="mono">{f.requisitoId}</span><div style={{ color: "var(--t3)", fontSize: 12.5, marginTop: 2 }}>{x?.seccion}</div></td>
+                  <td><EstadoSeg e={f.estado} /></td>
+                  <td>{f.antes ? <Veredict c={f.antes.cumple} /> : <span className="ev nada">sin veredicto</span>}</td>
+                  <td>{f.ahora ? <Veredict c={f.ahora.cumple} /> : <span className="ev nada">sin veredicto</span>}</td>
+                  <td className="cambio">
+                    {f.ahora?.observacion && <p className="f">{f.ahora.observacion}</p>}
+                    {f.antes?.observacion && !igual && <p className="antes"><b>Antes:</b> {f.antes.observacion}</p>}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+        {filas.length === 0 && <div className="vacio">Ningún requisito con estos filtros.</div>}
+      </div>
+
+      <h2 className="sec-t">Hallazgos aprobados en la revisión anterior</h2>
+      {s.hallazgos.length === 0
+        ? <div className="tarjeta"><p className="nota" style={{ marginTop: 0 }}>La revisión anterior no tiene hallazgos aprobados. Cuando apruebes hallazgos en un encargo, el siguiente que compares contra él te dirá cuáles se cerraron y cuáles siguen pendientes.</p></div>
+        : <div className="rejilla r2">
+          {s.hallazgos.map((h) => (
+            <div key={h.clave} className={`ins estado-c ${h.estado === "cerrado" ? "done" : h.estado === "pendiente" ? "danger" : "violet"}`}>
+              <div className="q" style={{ justifyContent: "space-between" }}>
+                <span>{h.titulo}</span>
+                <span className={`ver ${h.estado === "cerrado" ? "si" : h.estado === "pendiente" ? "no" : "nue"}`}><i />{h.estado === "por-confirmar" ? "por confirmar" : h.estado}</span>
+              </div>
+              <p>{h.texto}</p>
+              {h.evidenciasAntes.map((e, i) => <blockquote key={i}>«{e.cita}» <span className="mono" style={{ color: "var(--dim)" }}>p. {e.pagina} (antes)</span></blockquote>)}
+              <p style={{ marginTop: 10 }}><b>Ahora:</b> {h.motivo}</p>
+              {h.requisitos[0] && <div className="acc"><button onClick={() => ir("visor", h.requisitos[0])}>Ver evidencia actual</button></div>}
+            </div>
+          ))}
+        </div>}
+
+      {s.incoherencias.length > 0 && <>
+        <h2 className="sec-t">Coherencia interna</h2>
+        <div className="marco-tabla"><table className="tabla">
+          <thead><tr><th>Incoherencia</th><th>Estado</th><th>Qué decía</th></tr></thead>
+          <tbody>{s.incoherencias.map((i) => {
+            const b = i.antes ?? i.ahora!;
+            const e: EstadoSeguimiento = i.estado === "cerrada" ? "resuelta" : i.estado === "sigue" ? "abierta" : i.estado === "nueva" ? "nueva" : "sin-comparacion";
+            return (
+              <tr key={(i.antes?.id ?? "") + (i.ahora?.id ?? "")} style={{ cursor: "default" }}>
+                <td><span className="mono">{i.antes ? i.antes.id : `nueva ${i.ahora!.id}`}</span><div style={{ color: "var(--t3)", fontSize: 12.5, marginTop: 2 }}>{b.tipo.replace(/_/g, " ")}</div></td>
+                <td><span className={`ver ${CLASE_SEG[e]}`}><i />{i.estado === "cerrada" ? "Cerrada" : i.estado === "sigue" ? "Sigue" : i.estado === "nueva" ? "Nueva" : "Por confirmar"}</span></td>
+                <td className="f">{b.descripcion}</td>
+              </tr>
+            );
+          })}</tbody>
+        </table></div>
+        <p className="nota">«Cerrada» significa que el chequeo de coherencia de la revisión actual no encontró una incoherencia de ese tipo. «Sigue» exige que repita al menos una cita.</p>
+      </>}
+    </>
+  );
+}
+
 /* ── Agentes y corrida ───────────────────────────────────────────────────── */
 function VistaAgentes({ c }: { c: Corrida }) {
   const m = c.metricas;
@@ -507,7 +661,7 @@ function VistaAgentes({ c }: { c: Corrida }) {
               <div><div className="cifra">{pct(m.precision)}</div><p className="nota">precisión · {m.falsosPositivos.length} falsos positivos</p></div>
             </div>
             <p className="nota" style={{ marginTop: 16 }}>Los especialistas trabajaron sin acceso a la verdad de terreno. Limitación: el fixture lo diseñó el mismo orquestador; una medición independiente exige un documento sembrado por otra persona.</p>
-          </> : <p className="nota">Corrida sin verdad de terreno (documento real): no hay medición.</p>}
+          </> : <p className="nota">Corrida sin verdad de terreno: no hay medición.{c.ejecutor.startsWith("Demostración") ? ` ${c.ejecutor}` : ""}</p>}
         </div>
       </div>
       {m && <>
@@ -583,9 +737,10 @@ const PASOS: { vista?: Vista; req?: string; titulo: string; texto: ReactNode }[]
   { vista: "matriz", req: "II.3-02", titulo: "2 · Matriz de cumplimiento", texto: <p>Una fila por requisito, con las columnas del entregable: sección, resumen, qué revisar, <b>cumple</b>, evidencia y observaciones. Rojo = No · amarillo = Sí con observaciones · verde = Sí · gris = No aplica. Filtra por veredicto o familia; <b>clic</b> abre el detalle a la derecha y <b>doble clic</b> el visor.</p> },
   { vista: "visor", req: "A1-17", titulo: "3 · Visor de evidencia", texto: <p>La cita aparece <b>resaltada en su página</b>. En la pestaña <b>Norma</b> ves qué exige la regulación, también resaltado. Si una cita no existiera textualmente en esa página, el sistema rechaza el veredicto y no resalta nada: así no hay conclusiones inventadas.</p> },
   { vista: "hallazgos", titulo: "4 · Hallazgos: tú decides", texto: <p>Los agentes proponen; tú apruebas o rechazas cada hallazgo y queda registrado con fecha. La <b>severidad</b> se asigna solo con <b>tu escala</b>: mientras no la cargues, dice «pendiente». El informe solo se genera con hallazgos aprobados.</p> },
-  { vista: "agentes", titulo: "5 · Agentes", texto: <p>Cada familia de requisitos la revisa un especialista distinto (gobernanza, capital, tensión, mercado) y otro agente revisa que las cifras del documento cuadren entre sí. Aquí ves qué hizo cada uno y, en los casos de prueba, contra cuántos errores sembrados se midió.</p> },
+  { vista: "seguimiento", titulo: "5 · Seguimiento", texto: <p>Cuando revisas la versión corregida de un documento, o el del año siguiente, VALIDA lo compara con la revisión anterior del mismo marco: qué observaciones se <b>resolvieron</b>, cuáles <b>siguen abiertas</b>, cuáles <b>empeoraron</b> y cuáles son <b>nuevas</b>, y qué pasó con los hallazgos que ya aprobaste. En el ejemplo, abre el encargo «IAPE Banco Austral Demo v2 (corregido)».</p> },
+  { vista: "agentes", titulo: "6 · Agentes", texto: <p>Cada familia de requisitos la revisa un especialista distinto (gobernanza, capital, tensión, mercado) y otro agente revisa que las cifras del documento cuadren entre sí. Aquí ves qué hizo cada uno y, en los casos de prueba, contra cuántos errores sembrados se midió.</p> },
   {
-    vista: "dominios", titulo: "6 · Cualquier organización", texto: <>
+    vista: "dominios", titulo: "7 · Cualquier organización", texto: <>
       <p>Banco, caja de compensación, hospital, empresa de software o startup: cambia solo el <b>marco</b> contra el que se revisa (una norma, una política interna o los criterios de un inversionista). Los riesgos que ese marco no cubre se muestran como «sin marco», a la vista.</p>
       <p style={{ marginTop: 8 }}>Para un encargo nuevo: elige el marco, sube el documento, corre los agentes, revisa y exporta.</p>
     </>,

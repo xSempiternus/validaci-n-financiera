@@ -1,0 +1,32 @@
+[
+ {
+  "id": "C02",
+  "tipo": "cifra_distinta",
+  "descripcion": "El objetivo interno de patrimonio efectivo sobre APR es 11,0% en el resumen ejecutivo y 10,5% en la Tabla 1.",
+  "evidencias": [
+   {
+    "pagina": 1,
+    "cita": "El objetivo interno de patrimonio efectivo es 11,0% de los activos ponderados por riesgo"
+   },
+   {
+    "pagina": 4,
+    "cita": "Objetivo interno (% de APR) 10,5%"
+   }
+  ]
+ },
+ {
+  "id": "C03",
+  "tipo": "contradiccion",
+  "descripcion": "La sección 3 declara no material el riesgo de tasa de interés del libro de banca, pero la sección 8 describe un marco completo para ese riesgo (límites a NII y EVE, bandas, shocks), y la Tabla 1 no asigna capital a él.",
+  "evidencias": [
+   {
+    "pagina": 2,
+    "cita": "tasa de interés del libro de banca"
+   },
+   {
+    "pagina": 6,
+    "cita": "fija anualmente los límites a la medida de impacto en el margen de intereses"
+   }
+  ]
+ }
+]

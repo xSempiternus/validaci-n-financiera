@@ -5,6 +5,7 @@ import { borradoresHallazgos } from "@vf/core";
 import { tmpdir } from "node:os";
 import { inflateRawSync } from "node:zlib";
 import { join } from "node:path";
+import ExcelJS from "exceljs";
 import { crearApp } from "../src/app.js";
 
 const CORRIDA = "2026-12-21-iape-austral";
@@ -234,5 +235,63 @@ describe("acceso con token (modo servidor)", () => {
     let ultimo = 0;
     for (let i = 0; i < 11; i++) ultimo = (await a.inject({ method: "POST", url: "/api/acceso", payload: { token: "malo" } })).statusCode;
     expect(ultimo).toBe(429);
+  });
+});
+
+describe("seguimiento entre revisiones", () => {
+  const V2 = "2026-12-29-iape-austral-v2";
+  it("elige sola la revisión anterior del mismo marco y compara", async () => {
+    const r = (await app().inject({ method: "GET", url: `/api/corridas/${V2}/seguimiento` })).json();
+    expect(r.candidatas.map((c: { id: string }) => c.id)).toEqual([CORRIDA]);
+    expect(r.seguimiento.anterior.id).toBe(CORRIDA);
+    expect(r.seguimiento.actual.id).toBe(V2);
+    expect(r.seguimiento.filas).toHaveLength(168);
+    expect(r.seguimiento.conteo).toMatchObject({ resuelta: 4, mejoro: 2, empeoro: 1, nueva: 1, "sin-comparacion": 0 });
+  });
+
+  it("los hallazgos aprobados de la revisión anterior se siguen; contra inválido o corrida inexistente, error", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "vf-"));
+    for (const id of [CORRIDA, V2]) cpSync(`data/corridas/${id}`, join(dir, id), { recursive: true });
+    const a = crearApp({ dirCorridas: dir, dirWeb: null });
+    await a.inject({ method: "POST", url: `/api/corridas/${CORRIDA}/revisiones`, payload: { clave: "A1-15", estado: "aprobado", nota: "" } });
+    await a.inject({ method: "POST", url: `/api/corridas/${CORRIDA}/revisiones`, payload: { clave: "A1-17", estado: "aprobado", nota: "" } });
+    const r = (await a.inject({ method: "GET", url: `/api/corridas/${V2}/seguimiento?contra=${CORRIDA}` })).json();
+    expect(Object.fromEntries(r.seguimiento.hallazgos.map((h: { clave: string; estado: string }) => [h.clave, h.estado]))).toEqual({ "A1-15": "cerrado", "A1-17": "pendiente" });
+    expect((await a.inject({ method: "GET", url: `/api/corridas/${V2}/seguimiento?contra=..%2F..` })).statusCode).toBe(400);
+    expect((await a.inject({ method: "GET", url: `/api/corridas/${V2}/seguimiento?contra=${V2}` })).statusCode).toBe(400);
+    expect((await a.inject({ method: "GET", url: `/api/corridas/no-existe/seguimiento` })).statusCode).toBe(404);
+    // La revisión más antigua no tiene una anterior: no compara sola (sería al revés), pero ofrece la posterior.
+    const inv = (await a.inject({ method: "GET", url: `/api/corridas/${CORRIDA}/seguimiento` })).json();
+    expect(inv.candidatas.map((c: { id: string; anterior: boolean }) => [c.id, c.anterior])).toEqual([[V2, false]]);
+    expect(inv.seguimiento).toBeNull();
+    const lista = (await a.inject({ method: "GET", url: "/api/corridas" })).json();
+    expect(lista.every((c: { demo: boolean }) => c.demo)).toBe(true);
+  });
+
+  it("Excel con ?contra suma la hoja de seguimiento; sin contra, no", async () => {
+    const a = app();
+    const con = await a.inject({ method: "GET", url: `/api/corridas/${V2}/exportar/matriz.xlsx?contra=${CORRIDA}` });
+    expect(con.statusCode).toBe(200);
+    expect(con.headers["content-disposition"]).toContain(`matriz-${V2}-vs-${CORRIDA}.xlsx`);
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(con.rawPayload as never);
+    expect(wb.getWorksheet("Seguimiento")!.rowCount).toBe(169);
+    const sin = await a.inject({ method: "GET", url: `/api/corridas/${V2}/exportar/matriz.xlsx` });
+    const wb2 = new ExcelJS.Workbook();
+    await wb2.xlsx.load(sin.rawPayload as never);
+    expect(wb2.getWorksheet("Seguimiento")).toBeUndefined();
+    expect((await a.inject({ method: "GET", url: `/api/corridas/${V2}/exportar/matriz.xlsx?contra=otra` })).statusCode).toBe(400);
+  });
+
+  it("toda cita de la corrida v2 se resalta en el PDF v2", async () => {
+    const a = app();
+    const c = (await a.inject({ method: "GET", url: `/api/corridas/${V2}` })).json();
+    const ev = c.consolidado.veredictos.flatMap((v: { evidencias: { pagina: number; cita: string }[] }) => v.evidencias);
+    let sinCaja = 0;
+    for (const e of ev) {
+      const r = (await a.inject({ method: "GET", url: `/api/documentos/${c.documento.id}/resaltado?pagina=${e.pagina}&cita=${encodeURIComponent(e.cita)}` })).json();
+      if (!r.verificada || r.cajas.length === 0) sinCaja++;
+    }
+    expect(sinCaja).toBe(0);
   });
 });

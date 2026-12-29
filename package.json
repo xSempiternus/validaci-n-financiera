@@ -10,6 +10,7 @@
     "marco": "tsx packages/marco/scripts/informe-marco.ts",
     "cita": "tsx packages/verificador/scripts/verificar-cita.ts",
     "corrida": "tsx packages/comparador/scripts/corrida.ts",
+    "demo-v2": "tsx packages/comparador/scripts/demo-v2.ts",
     "web": "pnpm --filter @vf/web build",
     "app": "pnpm --filter @vf/web build && tsx apps/api/src/server.ts",
     "escritorio": "pnpm --filter @vf/desktop start",
