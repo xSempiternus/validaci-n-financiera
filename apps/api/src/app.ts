@@ -1,5 +1,5 @@
 import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
-import { cargarDominio, coberturaRiesgos, TAXONOMIA, type Dominio } from "@vf/core";
+import { cargarDominio, coberturaRiesgos, compararCorridas, TAXONOMIA, type Dominio, type Seguimiento } from "@vf/core";
 import { cargarRequisitos } from "@vf/marco";
 import { ingerirPdf, cajasDeRango, ErrorSinTexto, type DocumentoIngerido } from "@vf/ingesta";
 import { verificarCita } from "@vf/verificador";
@@ -285,6 +285,33 @@ export function crearApp(op: OpcionesApp = {}) {
     return { ...resumen, conteo };
   });
 
+  // ── Seguimiento entre revisiones del mismo marco ─────────────────────────
+  const lista = (c: { estado?: string; consolidado: { veredictos: unknown[] } }) => (c.estado ?? "lista") === "lista" && c.consolidado.veredictos.length > 0;
+  /**
+   * Revisiones con las que se puede comparar: otras corridas listas del mismo dominio, la más reciente primero.
+   * Por defecto se usa la más reciente anterior a la actual (o la más reciente si ninguna es anterior).
+   */
+  const seguimientoDe = (id: string, contra?: string): { status: number; error?: string; candidatas?: { id: string; fecha: string; documento: unknown; anterior: boolean }[]; seguimiento?: Seguimiento | null } => {
+    const actual = leerCorrida(id);
+    if (!actual) return { status: 404, error: "corrida no existe" };
+    if (!lista(actual)) return { status: 409, error: "la corrida aún no tiene veredictos" };
+    const candidatas = corridaIds().filter((x) => x !== id).map(leerCorrida)
+      .filter((c) => c && c.dominio === actual.dominio && lista(c))
+      .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))
+      .map((c) => ({ id: c.id as string, fecha: c.fecha as string, documento: c.documento, anterior: String(c.fecha) < String(actual.fecha) }));
+    const elegida = contra ? candidatas.find((c) => c.id === contra) : candidatas.find((c) => c.anterior) ?? candidatas[0];
+    if (contra && !elegida) return { status: 400, error: "esa revisión no existe o no es del mismo marco" };
+    if (!elegida) return { status: 200, candidatas, seguimiento: null };
+    const requisitos = cargarRequisitos(cargarDominio(join(dirDominios, actual.dominio))).requisitos.map((r) => r.id);
+    return { status: 200, candidatas, seguimiento: compararCorridas({ ...leerCorrida(elegida.id), revisiones: leerRevisiones(elegida.id) }, actual, requisitos) };
+  };
+
+  app.get<{ Params: { id: string }; Querystring: { contra?: string } }>("/api/corridas/:id/seguimiento", async (req, rep) => {
+    const r = seguimientoDe(req.params.id, req.query.contra || undefined);
+    if (r.error) return rep.code(r.status).send({ error: r.error });
+    return { candidatas: r.candidatas, seguimiento: r.seguimiento };
+  });
+
   // ── Exportes (fase 7) ─────────────────────────────────────────────────────
   const contexto = (id: string): ContextoX | null => {
     const c = leerCorrida(id);
@@ -298,10 +325,16 @@ export function crearApp(op: OpcionesApp = {}) {
   const adjunto = (rep: FastifyReply, nombre: string, tipo: string, buf: Buffer) =>
     rep.type(tipo).header("content-disposition", `attachment; filename="${nombre}"`).send(buf);
 
-  app.get<{ Params: { id: string } }>("/api/corridas/:id/exportar/matriz.xlsx", async (req, rep) => {
+  app.get<{ Params: { id: string }; Querystring: { contra?: string } }>("/api/corridas/:id/exportar/matriz.xlsx", async (req, rep) => {
     const x = contexto(req.params.id);
     if (!x) return rep.code(404).send({ error: "corrida no existe" });
-    return adjunto(rep, `matriz-${x.corrida.id}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", await excelMatriz(x));
+    // Con ?contra=<id>, el Excel suma las hojas de seguimiento contra esa revisión anterior.
+    if (req.query.contra) {
+      const r = seguimientoDe(req.params.id, req.query.contra);
+      if (r.error) return rep.code(r.status).send({ error: r.error });
+      x.seguimiento = r.seguimiento ?? undefined;
+    }
+    return adjunto(rep, `matriz-${x.corrida.id}${x.seguimiento ? `-vs-${x.seguimiento.anterior.id}` : ""}.xlsx`, "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", await excelMatriz(x));
   });
   app.get<{ Params: { id: string } }>("/api/corridas/:id/exportar/informe.docx", async (req, rep) => {
     const x = contexto(req.params.id);

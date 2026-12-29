@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs";
 import { AlignmentType, Document, HeadingLevel, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
-import { borradoresHallazgos, hallazgosAprobados, type Borrador, type IncoherenciaH, type RevisionH, type VeredictoH } from "@vf/core";
+import { borradoresHallazgos, hallazgosAprobados, NOMBRE_ESTADO, type Borrador, type IncoherenciaH, type RevisionH, type Seguimiento, type VeredictoH } from "@vf/core";
 
 export interface RequisitoX { id: string; seccion: string; familia: string; resumen: string; revisar: string }
 export interface VeredictoX extends VeredictoH { busquedaAusencia: string | null; evidencias: { pagina: number; cita: string; verificada?: boolean; metodo?: string }[] }
@@ -14,6 +14,8 @@ export interface ContextoX {
   requisitos: RequisitoX[];
   revisiones: Record<string, RevisionH>;
   dominio: { id: string; nombre: string; emisor: string | null; referencia: string | null; version: string | null; sha256: string | null; escala: { niveles: { nombre: string }[] } | null };
+  /** Si viene, el Excel suma las hojas de seguimiento contra la revisión anterior. */
+  seguimiento?: Seguimiento;
 }
 
 /** Columnas del entregable, en este orden (las pidió el usuario). */
@@ -70,6 +72,8 @@ export async function excelMatriz(x: ContextoX): Promise<Buffer> {
     h.addRow([a.clave, a.tipo, a.requisitos.join(", "), a.texto, a.evidencias.map((e) => `p. ${e.pagina}: «${e.cita}»`).join("\n"), a.severidad, a.nota]).alignment = { vertical: "top", wrapText: true };
   h.getRow(1).font = { bold: true };
 
+  if (x.seguimiento) hojasSeguimiento(wb, x, x.seguimiento);
+
   const t = wb.addWorksheet("Trazabilidad");
   t.columns = [{ header: "Campo", width: 28 }, { header: "Valor", width: 90 }];
   const bs = borradoresHallazgos(x.corrida);
@@ -81,10 +85,47 @@ export async function excelMatriz(x: ContextoX): Promise<Buffer> {
     ["Requisitos", String(x.requisitos.length)], ["Veredictos", String(x.corrida.consolidado.veredictos.length)],
     ["Borradores de hallazgo", `${bs.length} (aprobados ${rev("aprobado")}, rechazados ${rev("rechazado")}, pendientes ${rev("pendiente")})`],
     ["Regla", "Solo hallazgos aprobados por el revisor pasan al informe. Toda evidencia fue verificada por código en su página."],
+    ...(x.seguimiento ? [["Seguimiento contra", `${x.seguimiento.anterior.id} (${x.seguimiento.anterior.fecha.slice(0, 10)})`]] : []),
   ]) t.addRow([k, v]);
   t.getRow(1).font = { bold: true };
 
   return Buffer.from(await wb.xlsx.writeBuffer());
+}
+
+const COLOR_SEG: Record<string, string> = { resuelta: "FFD6F5E6", mejoro: "FFE6F4D0", abierta: "FFFFF3C4", empeoro: "FFFFD9D9", nueva: "FFFFE2C6" };
+const citas = (ev: { pagina: number; cita: string }[]) => ev.map((e) => `p. ${e.pagina}: «${e.cita}»`).join("\n");
+
+/** Hojas «Seguimiento» (una fila por requisito) y «Seguimiento hallazgos» (aprobados antes e incoherencias). */
+function hojasSeguimiento(wb: ExcelJS.Workbook, x: ContextoX, s: Seguimiento) {
+  const req = new Map(x.requisitos.map((r) => [r.id, r]));
+  const h = wb.addWorksheet("Seguimiento", { views: [{ state: "frozen", ySplit: 1 }] });
+  h.columns = [
+    { header: "Requisito", width: 22 }, { header: "Estado", width: 16 }, { header: `Antes (${s.anterior.fecha.slice(0, 10)})`, width: 20 }, { header: `Ahora (${s.actual.fecha.slice(0, 10)})`, width: 20 },
+    { header: "Observación anterior", width: 60 }, { header: "Observación actual", width: 60 }, { header: "Evidencia actual (página)", width: 55 },
+  ];
+  for (const f of s.filas) {
+    const r = req.get(f.requisitoId);
+    const row = h.addRow([`${f.requisitoId}${r ? ` · ${r.seccion}` : ""}`, NOMBRE_ESTADO[f.estado], f.antes?.cumple ?? "Sin veredicto", f.ahora?.cumple ?? "Sin veredicto",
+      f.antes?.observacion ?? "", f.ahora?.observacion ?? "", citas(f.ahora?.evidencias ?? [])]);
+    row.alignment = { vertical: "top", wrapText: true };
+    const c = COLOR_SEG[f.estado];
+    if (c) row.getCell(2).fill = { type: "pattern", pattern: "solid", fgColor: { argb: c } };
+  }
+  h.getRow(1).font = { bold: true };
+  h.autoFilter = { from: "A1", to: "G1" };
+
+  const g = wb.addWorksheet("Seguimiento hallazgos");
+  g.columns = [{ header: "Hallazgo anterior", width: 18 }, { header: "Tipo", width: 16 }, { header: "Estado", width: 16 }, { header: "Descripción anterior", width: 60 }, { header: "Evidencia anterior", width: 50 }, { header: "Ahora", width: 60 }];
+  for (const a of s.hallazgos)
+    g.addRow([a.clave, a.tipo, a.estado.replace("-", " "), a.texto, citas(a.evidenciasAntes), a.motivo]).alignment = { vertical: "top", wrapText: true };
+  if (!s.hallazgos.length) g.addRow(["—", "", "", "La revisión anterior no tiene hallazgos aprobados.", "", ""]);
+  g.addRow([]);
+  g.addRow(["Incoherencia", "Tipo", "Estado", "Descripción", "Evidencia", "Ahora"]).font = { bold: true };
+  for (const i of s.incoherencias) {
+    const b = i.antes ?? i.ahora!;
+    g.addRow([i.antes ? i.antes.id : `nueva ${i.ahora!.id}`, b.tipo, i.estado.replace("-", " "), b.descripcion, citas(b.evidencias), i.ahora && i.antes ? `${i.ahora.id}: ${i.ahora.descripcion}` : ""]).alignment = { vertical: "top", wrapText: true };
+  }
+  g.getRow(1).font = { bold: true };
 }
 
 export class SinAprobados extends Error {

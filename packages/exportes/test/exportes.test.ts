@@ -67,3 +67,30 @@ describe("QA de citas (fase 6)", () => {
     for (const v of conEv) expect(claves.has(v.requisitoId)).toBe(false);
   });
 });
+
+describe("exportes con seguimiento", () => {
+  it("con revisión anterior suma las hojas «Seguimiento» y «Seguimiento hallazgos»", async () => {
+    const { compararCorridas } = await import("@vf/core");
+    const v2 = JSON.parse(readFileSync("data/corridas/2026-12-29-iape-austral-v2/corrida.json", "utf8"));
+    const s = compararCorridas({ ...corrida, revisiones: { "III-01": { estado: "aprobado", nota: "" } } }, v2, base.requisitos.map((r) => r.id));
+    const buf = await excelMatriz({ ...base, corrida: v2, revisiones: {}, seguimiento: s });
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load(buf as never);
+    const h = wb.getWorksheet("Seguimiento")!;
+    expect(h.rowCount).toBe(1 + 168);
+    const estados = h.getColumn(2).values.slice(2) as string[];
+    expect(estados.filter((e) => e === "Resuelta")).toHaveLength(4);
+    expect(estados.filter((e) => e === "Empeoró")).toHaveLength(1);
+    const fila = h.getRows(2, 168)!.find((r) => String(r.getCell(1).value).startsWith("III-01 "))!;
+    expect([fila.getCell(2).value, fila.getCell(3).value, fila.getCell(4).value]).toEqual(["Resuelta", "No", "Sí"]);
+    const g = wb.getWorksheet("Seguimiento hallazgos")!;
+    expect(g.getRow(2).values).toContain("cerrado");
+    expect(wb.getWorksheet("Trazabilidad")!.getColumn(1).values).toContain("Seguimiento contra");
+  });
+
+  it("sin revisión anterior el Excel queda igual que antes", async () => {
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load((await excelMatriz({ ...base, revisiones: {} })) as never);
+    expect(wb.getWorksheet("Seguimiento")).toBeUndefined();
+  });
+});
