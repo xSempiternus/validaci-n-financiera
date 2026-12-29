@@ -1,0 +1,72 @@
+# Corrida de DEMOSTRACIÓN del IAPE ficticio v2 (versión corregida), para probar el seguimiento entre revisiones.
+# No es una corrida de agentes: parte de las salidas de la revisión 2026-12-21-iape-austral y aplica:
+#   1. Los mismos reemplazos de texto del documento (CAMBIOS_V2 en packages/ingesta/src/fixture-iape.ts) a cada cita.
+#   2. Los ajustes escritos a mano de abajo, para los requisitos cuyo veredicto u observación cambia con el texto nuevo.
+# Toda cita se vuelve a verificar por código contra el PDF v2 (pnpm demo-v2 falla si alguna no verifica).
+# Escrito a mano. Entidad y cifras inventadas.
+
+veredictos:
+  # ── Resueltos ────────────────────────────────────────────────────────────
+  III-01:
+    cumple: "Sí"
+    evidencias: [{ pagina: 1, cita: "el IAPE se remite a la CMF a más tardar el 30 de abril de cada año." }]
+    observacion: "La norma exige remitir el IAPE a más tardar el 30 de abril de cada año. La versión corregida fija ese mismo plazo en la política interna."
+  II.3-02:
+    cumple: "Sí"
+    evidencias: [{ pagina: 3, cita: "El marco de apetito por riesgo es aprobado por el Directorio y revisado cada dos años." }]
+    observacion: "La norma exige que el marco de apetito por riesgo sea aprobado por el directorio. La versión corregida indica que lo aprueba el Directorio."
+  II.5.1-07:
+    cumple: "Sí"
+    observacion: "La norma permite calcular las necesidades totales por simple adición del capital de cada riesgo. En la versión corregida la Tabla 1 suma 820.000 + 145.000 + 190.000 + 75.000 = 1.230.000, igual al total informado, y los porcentajes (66,7 + 11,8 + 15,4 + 6,1) suman 100,0%."
+  A1-15:
+    cumple: "Sí"
+    observacion: "La norma exige estimar la parte estable de los depósitos a la vista con datos de al menos los últimos 5 años. La versión corregida usa 5 años, el mínimo exigido."
+
+  # ── Mejoran (de «No» a «Sí, con observaciones») ──────────────────────────
+  II.5.3-17:
+    cumple: "Sí, con observaciones"
+    evidencias:
+      - { pagina: 5, cita: "La PD estresada se calcula con un factor de 1,35 sobre la PD base." }
+      - { pagina: 5, cita: "El factor se estimó con un modelo satélite que relaciona la tasa de incumplimiento con el PIB y el desempleo (datos 2010-2026)." }
+    observacion: "La norma exige fundamentos empíricos y/o juicio experto sólido para los impactos en PD y/o LGD. La versión corregida declara que el factor 1,35 sale de un modelo satélite con PIB y desempleo (2010-2026), pero no presenta su especificación, ajuste ni validación, y la LGD sigue sin tratarse."
+  A1-04:
+    cumple: "Sí, con observaciones"
+    observacion: "La norma define moneda significativa como la que representa más del 5% de los activos o pasivos del libro de banca. La versión corregida usa ese umbral. Falta indicar el tratamiento de la moneda local reajustable como UR."
+
+  # ── Empeora (de «Sí, con observaciones» a «No») ──────────────────────────
+  A1-05:
+    cumple: "No"
+    observacion: "La norma exige que el directorio establezca anualmente el límite a la medida (ΔNII % del margen, ΔEVE % del capital nivel 1). La versión corregida asigna esa decisión a la Gerencia de Finanzas y no al directorio: contradicción. Tampoco informa los valores de los límites ni su base de cálculo."
+
+  # ── Nuevo (cumplía y ya no) ──────────────────────────────────────────────
+  A1-12:
+    cumple: "No"
+    observacion: "La norma exige asignar todos los flujos sensibles a tasa en las 19 bandas temporales que define, según fecha de repricing. La versión corregida los asigna a 12 bandas internas: contradicción."
+
+  # ── Mismo veredicto, observación actualizada al texto nuevo ──────────────
+  III.4-01:
+    observacion: "La norma exige describir procedimientos de gobernanza del marco de apetito (diseño, implementación, comunicación, seguimiento, vigilancia), fecha de aprobación y límites por riesgo material. Se indica aprobación por el Directorio y revisión bienal, pero no hay fecha de aprobación, procedimientos de comunicación/seguimiento ni límites cuantificados."
+  II-07:
+    observacion: "La norma exige definiciones en al menos seis elementos: modelo de negocio, riesgos materiales, apetito, gobierno, fortaleza patrimonial y control interno. El documento cubre los seis con secciones breves, pero con debilidades: la fortaleza patrimonial tiene horizonte de 2 años y el control interno se limita a una revisión de Auditoría Interna."
+  I-01:
+    observacion: "La norma exige un proceso de autoevaluación que valore los riesgos relevantes y estime resguardos para todos los riesgos materiales más una holgura. El documento identifica riesgos materiales y estima capital por cada uno (total 1.230.000), pero no define una holgura explícita ni vincula el cálculo al cumplimiento previo del art. 66; además el objetivo interno aparece con dos cifras distintas (11,0% en pág. 1 y 10,5% en pág. 4)."
+  II.4.2.2-06:
+    observacion: "La norma exige documentar sistemas y procedimientos de seguimiento y recuperación de activos deteriorados y deudas no cobradas. No se mencionan, pese a que el riesgo de crédito es el principal (66,7% del capital necesario)."
+  III.6-04:
+    observacion: "La norma exige conciliar las cifras de capital interno y regulatorio. No existe conciliación entre ambas."
+  A2-05:
+    evidencias:
+      - { pagina: 5, cita: "La PD estresada se calcula con un factor de 1,35 sobre la PD base." }
+      - { pagina: 5, cita: "El factor se estimó con un modelo satélite que relaciona la tasa de incumplimiento con el PIB y el desempleo" }
+    observacion: "La norma exige modelos y metodologías apropiadas para evaluar el impacto de los escenarios. Para la PD ahora se menciona un modelo satélite con PIB y desempleo, pero sin describirlo; no hay metodología para mercado, operacional ni concentración."
+  A1-09:
+    observacion: "La norma indica que los modelos internos de RMLB no requieren aprobación previa pero son examinados en el IAPE y evaluaciones de gestión. El documento usa un modelo interno (parte estable de depósitos a la vista), pero no lo documenta ni presenta su validación; solo menciona la ventana de 5 años de datos."
+  A1-16:
+    observacion: "La norma exige asignar los depósitos no estables a la banda temporal más corta y estimar el vencimiento de los estables con un proceso adecuado. El documento solo indica que la parte estable se estima con datos de 5 años; no indica a qué banda se asignan los no estables ni cómo se distribuye el vencimiento de los estables."
+
+coherencia:
+  # C01 (la Tabla 1 no cuadra) desaparece: la versión corregida la arregló.
+  quitar: [C01]
+  ajustar:
+    C03:
+      descripcion: "La sección 3 declara no material el riesgo de tasa de interés del libro de banca, pero la sección 8 describe un marco completo para ese riesgo (límites a NII y EVE, bandas, shocks), y la Tabla 1 no asigna capital a él."

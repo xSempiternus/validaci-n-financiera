@@ -1,0 +1,18 @@
+# Resultado ESPERADO del seguimiento entre la revisión del IAPE ficticio original (2026-12-21-iape-austral)
+# y la de su versión corregida (2026-12-29-iape-austral-v2). Escrito a mano a partir de CAMBIOS_V2.
+# Todo requisito que no aparece aquí debe quedar «Sigue abierta» o «Sin observación».
+anterior: 2026-12-21-iape-austral
+actual: 2026-12-29-iape-austral-v2
+requisitos:
+  III-01: resuelta      # D02: plazo de remisión 31 de mayo → 30 de abril
+  II.3-02: resuelta     # D12: apetito aprobado por el Directorio
+  II.5.1-07: resuelta   # D09: la Tabla 1 cuadra
+  A1-15: resuelta       # D05: 5 años de datos
+  II.5.3-17: mejoro     # D10: modelo satélite declarado, sin validación
+  A1-04: mejoro         # D14: umbral 5%, falta tratamiento de UR
+  A1-05: empeoro        # límites NII/EVE ya no los fija el Directorio
+  A1-12: nueva          # 12 bandas internas en vez de las 19 de la norma
+incoherencias:
+  C01: cerrada          # D09
+  C02: sigue            # D08: objetivo interno 11,0% vs 10,5%, sin corregir
+  C03: sigue
