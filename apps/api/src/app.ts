@@ -146,7 +146,10 @@ export function crearApp(op: OpcionesApp = {}) {
   app.get("/api/corridas", async () =>
     corridaIds().map((id) => {
       const c = leerCorrida(id);
-      return { id, fecha: c.fecha, dominio: c.dominio, documento: c.documento, conteo: c.conteo, estado: c.estado ?? "lista", recall: c.metricas?.recall ?? null, precision: c.metricas?.precision ?? null };
+      return {
+        id, fecha: c.fecha, dominio: c.dominio, documento: c.documento, conteo: c.conteo, estado: c.estado ?? "lista", recall: c.metricas?.recall ?? null, precision: c.metricas?.precision ?? null,
+        demo: !!c.metricas || String(c.ejecutor ?? "").startsWith("Demostración"),
+      };
     }),
   );
 
@@ -289,7 +292,8 @@ export function crearApp(op: OpcionesApp = {}) {
   const lista = (c: { estado?: string; consolidado: { veredictos: unknown[] } }) => (c.estado ?? "lista") === "lista" && c.consolidado.veredictos.length > 0;
   /**
    * Revisiones con las que se puede comparar: otras corridas listas del mismo dominio, la más reciente primero.
-   * Por defecto se usa la más reciente anterior a la actual (o la más reciente si ninguna es anterior).
+   * Por defecto se usa la más reciente anterior a la actual. Si ninguna es anterior, no se compara sola:
+   * comparar contra una posterior va al revés y hay que pedirlo con ?contra=.
    */
   const seguimientoDe = (id: string, contra?: string): { status: number; error?: string; candidatas?: { id: string; fecha: string; documento: unknown; anterior: boolean }[]; seguimiento?: Seguimiento | null } => {
     const actual = leerCorrida(id);
@@ -299,7 +303,7 @@ export function crearApp(op: OpcionesApp = {}) {
       .filter((c) => c && c.dominio === actual.dominio && lista(c))
       .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))
       .map((c) => ({ id: c.id as string, fecha: c.fecha as string, documento: c.documento, anterior: String(c.fecha) < String(actual.fecha) }));
-    const elegida = contra ? candidatas.find((c) => c.id === contra) : candidatas.find((c) => c.anterior) ?? candidatas[0];
+    const elegida = contra ? candidatas.find((c) => c.id === contra) : candidatas.find((c) => c.anterior);
     if (contra && !elegida) return { status: 400, error: "esa revisión no existe o no es del mismo marco" };
     if (!elegida) return { status: 200, candidatas, seguimiento: null };
     const requisitos = cargarRequisitos(cargarDominio(join(dirDominios, actual.dominio))).requisitos.map((r) => r.id);

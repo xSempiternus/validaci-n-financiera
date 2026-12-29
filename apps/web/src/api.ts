@@ -1,3 +1,6 @@
+import type { Seguimiento } from "../../../packages/core/src/seguimiento";
+export type { Seguimiento };
+
 export type Cumple = "Sí" | "Sí, con observaciones" | "No" | "No aplica";
 
 export interface Requisito { id: string; seccion: string; familia: string; pagina: number; cita: string; resumen: string; revisar: string }
@@ -32,7 +35,9 @@ export interface Corrida {
   marcoDocId: string | null;
   especialistas: { id: string; nombre: string }[];
 }
-export interface ResumenCorrida { id: string; fecha: string; dominio: string; estado: EstadoCorrida; documento: Corrida["documento"]; conteo: Record<string, number>; recall: number | null; precision: number | null }
+export interface ResumenCorrida { id: string; fecha: string; dominio: string; estado: EstadoCorrida; documento: Corrida["documento"]; conteo: Record<string, number>; recall: number | null; precision: number | null; demo?: boolean }
+export interface CandidataSeguimiento { id: string; fecha: string; documento: Corrida["documento"]; anterior: boolean }
+export interface RespuestaSeguimiento { candidatas: CandidataSeguimiento[]; seguimiento: Seguimiento | null }
 export interface DominioApi {
   id: string; nombre: string; sector: string; escala: string;
   especialistas: { id: string; nombre: string }[];
@@ -90,7 +95,9 @@ export const api = {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ archivos: lista }),
     });
   },
-  exportar: (id: string, que: "matriz.xlsx" | "informe.docx") => `/api/corridas/${encodeURIComponent(id)}/exportar/${que}`,
+  exportar: (id: string, que: "matriz.xlsx" | "informe.docx", contra?: string) => `/api/corridas/${encodeURIComponent(id)}/exportar/${que}${contra ? `?contra=${encodeURIComponent(contra)}` : ""}`,
+  seguimiento: (id: string, contra?: string) =>
+    json<RespuestaSeguimiento>(`/api/corridas/${encodeURIComponent(id)}/seguimiento${contra ? `?contra=${encodeURIComponent(contra)}` : ""}`),
   revisar: (corrida: string, clave: string, estado: Revision["estado"], nota = "") =>
     json<Revision>(`/api/corridas/${encodeURIComponent(corrida)}/revisiones`, {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ clave, estado, nota }),

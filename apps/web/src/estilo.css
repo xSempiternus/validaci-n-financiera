@@ -77,7 +77,18 @@ input,select{font:inherit;color:inherit}
 .cuerpo{flex:1;min-height:0;overflow:auto;padding:20px 24px 40px}
 .tarjeta{border-radius:var(--radius);background:var(--card);border:1px solid var(--line);padding:20px 22px}
 .rejilla{display:grid;gap:14px}
-.r4{grid-template-columns:repeat(4,minmax(0,1fr))}.r2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.r4{grid-template-columns:repeat(4,minmax(0,1fr))}.r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r5{grid-template-columns:repeat(5,minmax(0,1fr))}
+
+/* seguimiento entre revisiones */
+.seg-t{text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.seg-t:hover{border-color:var(--line2)}
+.seg-t.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 7%,var(--card))}
+.c-seg-si{background:var(--done)}.c-seg-mej{background:var(--accent)}.c-seg-obs{background:var(--warn)}.c-seg-no{background:var(--danger)}.c-seg-nue{background:var(--violet)}.c-seg-na{background:var(--dim2)}
+.seguimiento td.cambio{min-width:420px;width:55%}
+.seguimiento td.cambio p{margin:0}
+.seguimiento td.cambio p.f{color:#ededed}
+.seguimiento td.cambio p.antes{margin-top:6px;color:var(--dim2);font-size:12.5px}
+.seguimiento td.cambio p.antes b{color:var(--dim);font-weight:500}
 .rot{font-size:11px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:10px;display:flex;justify-content:space-between;gap:8px}
 .cifra{font-size:40px;font-weight:600;line-height:1;letter-spacing:-.03em}
 .cifra small{font-size:14px;font-weight:400;color:var(--dim);letter-spacing:0;margin-left:4px}
@@ -113,7 +124,7 @@ input,select{font:inherit;color:inherit}
 
 .ver{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:500;white-space:nowrap;--t:var(--dim2);color:var(--t);background:color-mix(in srgb,var(--t) 14%,transparent)}
 .ver i{width:6px;height:6px;border-radius:50%;background:currentColor}
-.ver.si{--t:var(--done)}.ver.obs{--t:var(--warn)}.ver.no{--t:var(--danger)}.ver.na{--t:#9aa6b6}
+.ver.si{--t:var(--done)}.ver.obs{--t:var(--warn)}.ver.no{--t:var(--danger)}.ver.na{--t:#9aa6b6}.ver.mej{--t:var(--accent)}.ver.nue{--t:var(--violet)}
 .ev{display:inline-flex;align-items:center;gap:6px;font:12.5px var(--mono);color:var(--accent)}
 .ev.mal{color:var(--danger)}.ev.nada{color:var(--dim2)}
 
@@ -187,7 +198,13 @@ select.campo{min-width:0;appearance:none;padding-right:30px;background-image:lin
   .app.panel-movil .panel{display:flex;position:fixed;inset:0 0 62px 0;z-index:20;background:var(--bg)}
   .barra{padding:14px 16px}.barra .estado{gap:8px;margin-left:0}.barra .estado .pil{display:none}.barra .estado .btn{height:34px;padding:0 14px;font-size:13px}
   .cuerpo{padding:14px 12px 24px}
-  .r4{grid-template-columns:repeat(2,minmax(0,1fr))}.r2{grid-template-columns:minmax(0,1fr)}
+  .r4{grid-template-columns:repeat(2,minmax(0,1fr))}.r2{grid-template-columns:minmax(0,1fr)}.r5{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .seguimiento thead{display:none}
+  .seguimiento,.seguimiento tbody{display:block}
+  .seguimiento tbody tr{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px 10px;padding:14px;border-bottom:1px solid #222;align-items:center}
+  .seguimiento td{padding:0;border:0}
+  .seguimiento td:nth-child(1),.seguimiento td.cambio{grid-column:1/-1;min-width:0;width:auto}
+  .seguimiento td:nth-child(4)::before{content:"→ ";color:var(--dim2)}
   .cifra{font-size:32px}
   .campo{min-width:0;flex:1 1 100%}
   .marco-tabla,.hoja-marco{max-height:none}

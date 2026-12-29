@@ -135,7 +135,7 @@ export function compararCorridas(
     const ahora = h.requisitos.map((r) => ({ requisitoId: r, cumple: vb.get(r)?.cumple ?? null }));
     const estado: EstadoHallazgoSeguido = ahora.some((x) => x.cumple === null) ? "por-confirmar"
       : ahora.every((x) => !conObservacion(x.cumple!)) ? "cerrado" : "pendiente";
-    const motivo = estado === "cerrado" ? `Ahora: ${ahora.map((x) => `${x.requisitoId} «${x.cumple}»`).join(", ")}.`
+    const motivo = estado === "cerrado" ? `${ahora.map((x) => `${x.requisitoId} «${x.cumple}»`).join(", ")}.`
       : estado === "pendiente" ? `Sigue con observación: ${ahora.filter((x) => conObservacion(x.cumple!)).map((x) => `${x.requisitoId} «${x.cumple}»`).join(", ")}.`
       : "La revisión actual no tiene veredicto para ese requisito.";
     return { ...base, estado, motivo, ahora };

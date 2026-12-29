@@ -260,9 +260,12 @@ describe("seguimiento entre revisiones", () => {
     expect((await a.inject({ method: "GET", url: `/api/corridas/${V2}/seguimiento?contra=..%2F..` })).statusCode).toBe(400);
     expect((await a.inject({ method: "GET", url: `/api/corridas/${V2}/seguimiento?contra=${V2}` })).statusCode).toBe(400);
     expect((await a.inject({ method: "GET", url: `/api/corridas/no-existe/seguimiento` })).statusCode).toBe(404);
-    // La revisión más antigua no tiene una anterior: se ofrece la nueva para comparar al revés.
+    // La revisión más antigua no tiene una anterior: no compara sola (sería al revés), pero ofrece la posterior.
     const inv = (await a.inject({ method: "GET", url: `/api/corridas/${CORRIDA}/seguimiento` })).json();
     expect(inv.candidatas.map((c: { id: string; anterior: boolean }) => [c.id, c.anterior])).toEqual([[V2, false]]);
+    expect(inv.seguimiento).toBeNull();
+    const lista = (await a.inject({ method: "GET", url: "/api/corridas" })).json();
+    expect(lista.every((c: { demo: boolean }) => c.demo)).toBe(true);
   });
 
   it("Excel con ?contra suma la hoja de seguimiento; sin contra, no", async () => {
