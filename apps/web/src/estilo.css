@@ -302,3 +302,5 @@ a.btn{text-decoration:none;display:inline-flex;align-items:center}
 .mapa-req{padding:4px 6px 14px}
 .mapa-sec.nx .t{color:var(--dim)}
 @media (max-width:700px){.mapa-fila{grid-template-columns:minmax(0,1fr) 70px}.mapa-fila .apilada{grid-column:1/-1;order:3}}
+.mapa-foco .chip{height:auto;min-height:32px;padding:6px 13px;text-align:left;line-height:1.35}
+.mapa-sec{scroll-margin-top:16px}

@@ -344,6 +344,13 @@ function VistaMapa({ c, ir }: { c: Corrida; ir: Ir }) {
   const [m, setM] = useState<MapaNorma | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [abierta, setAbierta] = useState<string | null>(null);
+  const [irA, setIrA] = useState<string | null>(null);
+  // Desde «Dónde se concentran»: abre la sección y la trae a la vista.
+  useEffect(() => {
+    if (!irA) return;
+    document.querySelector(`[data-seccion="${CSS.escape(irA)}"]`)?.scrollIntoView({ block: "start" });
+    setIrA(null);
+  }, [irA]);
   useEffect(() => {
     let vivo = true;
     setErr(null); setM(null); setAbierta(null);
@@ -357,7 +364,7 @@ function VistaMapa({ c, ir }: { c: Corrida; ir: Ir }) {
   const Seccion = ({ s, titulo }: { s: FilaMapa; titulo: string }) => {
     const on = abierta === s.seccion;
     return (
-      <div className={`mapa-sec ${on ? "on" : ""} ${s.estado === "no exigible" ? "nx" : ""}`}>
+      <div className={`mapa-sec ${on ? "on" : ""} ${s.estado === "no exigible" ? "nx" : ""}`} data-seccion={s.seccion}>
         <button className="mapa-fila" aria-expanded={on} disabled={!s.total} onClick={() => setAbierta(on ? null : s.seccion)}>
           <span className="t">{titulo}<small>{pags(s.paginas)}{s.estado === "no exigible" ? " · no exigible" : ""}</small></span>
           <Franja conteo={s.conteo} total={s.total} />
@@ -380,8 +387,8 @@ function VistaMapa({ c, ir }: { c: Corrida; ir: Ir }) {
     <>
       <div className="tarjeta">
         <div className="rot">Dónde se concentran los «No»</div>
-        <div className="filtros" style={{ marginBottom: 0 }}>
-          {foco.map((s) => <button key={s.seccion} className="chip" style={{ ["--c" as string]: "var(--danger)" }} onClick={() => setAbierta(s.seccion)}><i className="k c-no" />{s.seccion} <b>{s.conteo.No}</b></button>)}
+        <div className="filtros mapa-foco" style={{ marginBottom: 0 }}>
+          {foco.map((s) => <button key={s.seccion} className="chip" style={{ ["--c" as string]: "var(--danger)" }} onClick={() => { setAbierta(s.seccion); setIrA(s.seccion); }}><i className="k c-no" />{s.seccion} <b>{s.conteo.No}</b></button>)}
           {!foco.length && <span className="nota" style={{ marginTop: 0 }}>Ninguna sección tiene requisitos con «No».</span>}
         </div>
         <div className="leyenda" style={{ marginTop: 14 }}>{CLASES_MAPA.filter((k) => k !== "Sin veredicto" || m.conteo[k]).map((k) => <span key={k}><i className={`k c-${clase(k)}`} />{k} <b>{m.conteo[k]}</b></span>)}</div>
