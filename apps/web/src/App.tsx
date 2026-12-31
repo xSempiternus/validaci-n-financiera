@@ -1,13 +1,15 @@
 import { useEffect, useId, useMemo, useState, type ReactNode } from "react";
-import { api, claseVeredicto, nombreDoc, ErrorApi, ORDEN_VEREDICTOS, type Config, type ResumenCorrida, type Corrida, type DominioApi, type Requisito, type Riesgo, type Veredicto, type Revision, type ResultadoImportacion, type RespuestaSeguimiento } from "./api";
+import { api, claseVeredicto, nombreDoc, ErrorApi, ORDEN_VEREDICTOS, type Config, type ResumenCorrida, type Corrida, type DominioApi, type Requisito, type Riesgo, type Veredicto, type Revision, type ResultadoImportacion, type RespuestaSeguimiento, type MapaNorma } from "./api";
 import { VisorPdf } from "./VisorPdf";
 import { borradoresHallazgos } from "../../../packages/core/src/hallazgos";
 import { NOMBRE_ESTADO, DESCRIPCION_ESTADO, type EstadoSeguimiento } from "../../../packages/core/src/seguimiento";
+import { CLASES_MAPA, type ClaseMapa, type FilaMapa } from "../../../packages/core/src/cobertura";
 
-type Vista = "resumen" | "matriz" | "visor" | "hallazgos" | "seguimiento" | "agentes" | "dominios";
+type Vista = "resumen" | "matriz" | "mapa" | "visor" | "hallazgos" | "seguimiento" | "agentes" | "dominios";
 const VISTAS: { id: Vista; titulo: string; corto: string; ayuda: string; icono: ReactNode }[] = [
   { id: "resumen", corto: "Resumen", ayuda: "El estado del encargo de un vistazo: cuánto cumple, cuánto no y qué falta revisar.", titulo: "Resumen", icono: <svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg> },
   { id: "matriz", corto: "Matriz", ayuda: "Cada requisito de la norma con su veredicto y evidencia. Filtra y haz clic para ver el detalle.", titulo: "Matriz de cumplimiento", icono: <svg viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16M9 5v14"/></svg> },
+  { id: "mapa", corto: "Mapa", ayuda: "Los veredictos por sección de la norma: dónde se concentran los incumplimientos. Toca una sección para ver sus requisitos.", titulo: "Mapa de la norma", icono: <svg viewBox="0 0 24 24"><rect x="3.5" y="4" width="17" height="3.5" rx="1.2"/><rect x="3.5" y="10.25" width="11" height="3.5" rx="1.2"/><rect x="3.5" y="16.5" width="14" height="3.5" rx="1.2"/></svg> },
   { id: "visor", corto: "Visor", ayuda: "La cita exacta resaltada en el documento y en la norma. Si una cita no verifica, no se resalta.", titulo: "Visor de evidencia", icono: <svg viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/></svg> },
   { id: "hallazgos", corto: "Hallazgos", ayuda: "Tú decides: aprueba o rechaza cada hallazgo. Nada va al informe sin tu aprobación.", titulo: "Hallazgos", icono: <svg viewBox="0 0 24 24"><path d="M12 4l8.5 15h-17z"/><path d="M12 10v4M12 17v.01"/></svg> },
   { id: "seguimiento", corto: "Seguimiento", ayuda: "Qué pasó con las observaciones de la revisión anterior del mismo marco: resueltas, abiertas, peores o nuevas.", titulo: "Seguimiento", icono: <svg viewBox="0 0 24 24"><path d="M4.5 11a7.5 7.5 0 0 1 13-4.6L19.5 8.5M19.5 4v4.5H15"/><path d="M19.5 13a7.5 7.5 0 0 1-13 4.6L4.5 15.5M4.5 20v-4.5H9"/></svg> },
@@ -33,12 +35,15 @@ export function Veredict({ c }: { c: string }) {
   return <span className={`ver ${claseVeredicto(c)}`}><i />{c}</span>;
 }
 
-/** Estado de URL mínimo: #/vista?req=ID */
-function leerHash(): { vista: Vista; req: string | null } {
+/** Estado de URL mínimo: #/vista?req=ID&sec=SECCIÓN (sec filtra la matriz por sección del marco). */
+function leerHash(): { vista: Vista; req: string | null; sec: string | null } {
   const [v, q] = location.hash.replace(/^#\/?/, "").split("?");
   const vista = (VISTAS.find((x) => x.id === v)?.id ?? "resumen") as Vista;
-  return { vista, req: new URLSearchParams(q ?? "").get("req") };
+  const p = new URLSearchParams(q ?? "");
+  return { vista, req: p.get("req"), sec: p.get("sec") };
 }
+
+type Ir = (v: Vista, r?: string | null, sec?: string | null) => void;
 
 export function App() {
   const [estado, setEstado] = useState(leerHash);
@@ -86,8 +91,11 @@ export function App() {
     return () => clearInterval(t);
   }, [corrida?.id, corrida?.estado]);
 
-  const ir = (vista: Vista, req?: string | null) => {
-    location.hash = `/${vista}${req ? `?req=${encodeURIComponent(req)}` : ""}`;
+  const ir: Ir = (vista, req, sec) => {
+    const q = new URLSearchParams();
+    if (req) q.set("req", req);
+    if (sec) q.set("sec", sec);
+    location.hash = `/${vista}${q.size ? `?${q}` : ""}`;
     if (req) setPanelMovil(true);
   };
   const reqs = useMemo(() => new Map((corrida?.requisitos ?? []).map((r) => [r.id, r])), [corrida]);
@@ -178,7 +186,8 @@ export function App() {
           {corrida && corrida.estado !== "lista" && estado.vista !== "dominios" && <VistaPendiente c={corrida} config={config} ejecutar={async () => { await api.ejecutar(corrida.id); setCorrida(await api.corrida(corrida.id)); }}
             importar={async (fs) => { const r = await api.importar(corrida.id, fs); await cargar(corrida.id); return r; }} />}
           {corrida?.estado === "lista" && estado.vista === "resumen" && <VistaResumen c={corrida} dominio={dominios.find((d) => d.id === corrida.dominio)} ir={ir} />}
-          {corrida?.estado === "lista" && estado.vista === "matriz" && <VistaMatriz c={corrida} sel={estado.req} ir={ir} />}
+          {corrida?.estado === "lista" && estado.vista === "matriz" && <VistaMatriz c={corrida} sel={estado.req} sec={estado.sec} ir={ir} />}
+          {corrida?.estado === "lista" && estado.vista === "mapa" && <VistaMapa c={corrida} ir={ir} />}
           {corrida?.estado === "lista" && estado.vista === "visor" && <VistaVisor c={corrida} req={sel} v={sel ? vers.get(sel.id) : undefined} ir={ir} />}
           {corrida?.estado === "lista" && estado.vista === "hallazgos" && <VistaHallazgos c={corrida} reqs={reqs} revisar={revisar} ir={ir} />}
           {corrida?.estado === "lista" && estado.vista === "seguimiento" && <VistaSeguimiento c={corrida} candidatas={lista} ir={ir} abrir={(id) => void abrir(id)} />}
@@ -258,7 +267,7 @@ function VistaResumen({ c, dominio, ir }: { c: Corrida; dominio?: DominioApi; ir
 }
 
 /* ── Matriz ──────────────────────────────────────────────────────────────── */
-function VistaMatriz({ c, sel, ir }: { c: Corrida; sel: string | null; ir: (v: Vista, r?: string | null) => void }) {
+function VistaMatriz({ c, sel, sec, ir }: { c: Corrida; sel: string | null; sec: string | null; ir: Ir }) {
   const [filtro, setFiltro] = useState<string | null>(null);
   const [familia, setFamilia] = useState("");
   const [q, setQ] = useState("");
@@ -268,6 +277,7 @@ function VistaMatriz({ c, sel, ir }: { c: Corrida; sel: string | null; ir: (v: V
     const v = vers.get(r.id);
     if (filtro && v?.cumple !== filtro) return false;
     if (familia && r.familia !== familia) return false;
+    if (sec && r.seccion !== sec) return false;
     if (q && !`${r.id} ${r.seccion} ${r.resumen} ${v?.observacion ?? ""}`.toLowerCase().includes(q.toLowerCase())) return false;
     return true;
   });
@@ -284,6 +294,7 @@ function VistaMatriz({ c, sel, ir }: { c: Corrida; sel: string | null; ir: (v: V
           <option value="">Todas las familias</option>
           {familias.map((f) => <option key={f}>{f}</option>)}
         </select>
+        {sec && <button className="chip" aria-pressed="true" onClick={() => ir("matriz", sel)} title="Quitar el filtro de sección">Sección: {sec} ✕</button>}
         <input className="campo" placeholder="Buscar requisito, sección u observación" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Buscar" />
       </div>
       <div className="marco-tabla">
@@ -293,7 +304,7 @@ function VistaMatriz({ c, sel, ir }: { c: Corrida; sel: string | null; ir: (v: V
             {filas.map((r) => {
               const v = vers.get(r.id);
               return (
-                <tr key={r.id} aria-selected={sel === r.id} onClick={() => ir("matriz", r.id)} onDoubleClick={() => ir("visor", r.id)}>
+                <tr key={r.id} aria-selected={sel === r.id} onClick={() => ir("matriz", r.id, sec)} onDoubleClick={() => ir("visor", r.id)}>
                   <td><span className="mono">{r.id}</span><div style={{ color: "var(--t3)", fontSize: 12.5, marginTop: 2 }}>{r.seccion}</div></td>
                   <td className="f">{r.resumen}</td>
                   <td className="ocultar-movil">{r.revisar}</td>
@@ -317,6 +328,76 @@ function Evid({ v }: { v?: Veredicto }) {
   const pags = [...new Set(v.evidencias.map((e) => e.pagina))].join(", ");
   const ok = v.evidencias.every((e) => e.verificada);
   return <span className={`ev ${ok ? "" : "mal"}`}>{ok ? "✓" : "✕"} p. {pags}</span>;
+}
+
+/* ── Mapa de la norma ────────────────────────────────────────────────────── */
+const clase = (k: ClaseMapa) => (k === "Sin veredicto" ? "sv" : claseVeredicto(k));
+const pags = (p: [number, number]) => (p[0] === p[1] ? `p. ${p[0]}` : `pp. ${p[0]}–${p[1]}`);
+
+function Franja({ conteo, total }: { conteo: Record<ClaseMapa, number>; total: number }) {
+  if (!total) return <div className="apilada vacia" aria-hidden="true" />;
+  const txt = CLASES_MAPA.filter((k) => conteo[k]).map((k) => `${k}: ${conteo[k]}`).join(" · ");
+  return <div className="apilada" role="img" aria-label={txt} title={txt}>{CLASES_MAPA.map((k) => conteo[k] ? <i key={k} className={`c-${clase(k)}`} style={{ width: `${(100 * conteo[k]) / total}%` }} /> : null)}</div>;
+}
+
+function VistaMapa({ c, ir }: { c: Corrida; ir: Ir }) {
+  const [m, setM] = useState<MapaNorma | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [abierta, setAbierta] = useState<string | null>(null);
+  useEffect(() => {
+    let vivo = true;
+    setErr(null); setM(null); setAbierta(null);
+    api.mapa(c.id).then((x) => { if (vivo) setM(x); }, (e: Error) => { if (vivo) setErr(e.message); });
+    return () => { vivo = false; };
+  }, [c.id]);
+  if (err) return <div className="tarjeta vacio">{err}</div>;
+  if (!m) return <div className="tarjeta vacio">Armando el mapa…</div>;
+  const secciones = m.partes.flatMap((p) => p.secciones);
+  const foco = [...secciones].filter((s) => s.conteo.No).sort((a, b) => b.conteo.No - a.conteo.No || b.conObservacion - a.conObservacion).slice(0, 3);
+  const Seccion = ({ s, titulo }: { s: FilaMapa; titulo: string }) => {
+    const on = abierta === s.seccion;
+    return (
+      <div className={`mapa-sec ${on ? "on" : ""} ${s.estado === "no exigible" ? "nx" : ""}`}>
+        <button className="mapa-fila" aria-expanded={on} disabled={!s.total} onClick={() => setAbierta(on ? null : s.seccion)}>
+          <span className="t">{titulo}<small>{pags(s.paginas)}{s.estado === "no exigible" ? " · no exigible" : ""}</small></span>
+          <Franja conteo={s.conteo} total={s.total} />
+          <span className="n"><b className={s.conteo.No ? "rojo" : ""}>{s.conteo.No}</b> No · {s.total}</span>
+        </button>
+        {on && (
+          <div className="mapa-req">
+            <div className="filtros" style={{ marginBottom: 8 }}>
+              {s.requisitos.map((r) => <button key={r.id} className="chip" title={`${r.cumple}. Abre la cita en el visor`} onClick={() => ir("visor", r.id)}><i className={`k c-${clase(r.cumple)}`} />{r.id}</button>)}
+            </div>
+            <button className="btn" onClick={() => ir("matriz", null, s.seccion)}>Ver estos {s.total} en la matriz</button>
+            {s.nota && <p className="nota">{s.nota}</p>}
+          </div>
+        )}
+        {!on && s.estado === "no exigible" && s.nota && <p className="nota" style={{ margin: "0 0 6px" }}>{s.nota}</p>}
+      </div>
+    );
+  };
+  return (
+    <>
+      <div className="tarjeta">
+        <div className="rot">Dónde se concentran los «No»</div>
+        <div className="filtros" style={{ marginBottom: 0 }}>
+          {foco.map((s) => <button key={s.seccion} className="chip" style={{ ["--c" as string]: "var(--danger)" }} onClick={() => setAbierta(s.seccion)}><i className="k c-no" />{s.seccion} <b>{s.conteo.No}</b></button>)}
+          {!foco.length && <span className="nota" style={{ marginTop: 0 }}>Ninguna sección tiene requisitos con «No».</span>}
+        </div>
+        <div className="leyenda" style={{ marginTop: 14 }}>{CLASES_MAPA.filter((k) => k !== "Sin veredicto" || m.conteo[k]).map((k) => <span key={k}><i className={`k c-${clase(k)}`} />{k} <b>{m.conteo[k]}</b></span>)}</div>
+        {m.sinSeccion.length > 0 && <p className="nota" style={{ color: "var(--at)" }}>Requisitos cuya sección no está en la cobertura del marco: {m.sinSeccion.join(", ")}.</p>}
+      </div>
+      {m.partes.map((p) => (
+        <section key={p.parte} className="mapa-parte">
+          <h2 className="sec-t"><span className="mono">{p.parte}</span> {p.titulo} <small>{pags(p.paginas)} · {p.total} requisitos{p.total ? ` · ${Math.round((100 * p.conObservacion) / p.total)}% con observación` : ""}</small></h2>
+          <div className="tarjeta mapa-lista">
+            {p.secciones.length > 1 && <Franja conteo={p.conteo} total={p.total} />}
+            {p.secciones.map((s) => <Seccion key={s.seccion} s={s} titulo={p.secciones.length > 1 ? s.seccion : "Toda la sección"} />)}
+          </div>
+        </section>
+      ))}
+    </>
+  );
 }
 
 /* ── Visor ───────────────────────────────────────────────────────────────── */
@@ -735,12 +816,13 @@ const PASOS: { vista?: Vista; req?: string; titulo: string; texto: ReactNode }[]
   },
   { vista: "resumen", titulo: "1 · Resumen", texto: <p>Parte aquí. Ves cuántos requisitos cumplen, cuántos no y cuántas cifras del documento no cuadran entre sí. En el encargo de ejemplo (un banco ficticio) la mayoría de los «No» son ausencias: el documento tiene 6 páginas y la norma 168 requisitos.</p> },
   { vista: "matriz", req: "II.3-02", titulo: "2 · Matriz de cumplimiento", texto: <p>Una fila por requisito, con las columnas del entregable: sección, resumen, qué revisar, <b>cumple</b>, evidencia y observaciones. Rojo = No · amarillo = Sí con observaciones · verde = Sí · gris = No aplica. Filtra por veredicto o familia; <b>clic</b> abre el detalle a la derecha y <b>doble clic</b> el visor.</p> },
-  { vista: "visor", req: "A1-17", titulo: "3 · Visor de evidencia", texto: <p>La cita aparece <b>resaltada en su página</b>. En la pestaña <b>Norma</b> ves qué exige la regulación, también resaltado. Si una cita no existiera textualmente en esa página, el sistema rechaza el veredicto y no resalta nada: así no hay conclusiones inventadas.</p> },
-  { vista: "hallazgos", titulo: "4 · Hallazgos: tú decides", texto: <p>Los agentes proponen; tú apruebas o rechazas cada hallazgo y queda registrado con fecha. La <b>severidad</b> se asigna solo con <b>tu escala</b>: mientras no la cargues, dice «pendiente». El informe solo se genera con hallazgos aprobados.</p> },
-  { vista: "seguimiento", titulo: "5 · Seguimiento", texto: <p>Cuando revisas la versión corregida de un documento, o el del año siguiente, VALIDA lo compara con la revisión anterior del mismo marco: qué observaciones se <b>resolvieron</b>, cuáles <b>siguen abiertas</b>, cuáles <b>empeoraron</b> y cuáles son <b>nuevas</b>, y qué pasó con los hallazgos que ya aprobaste. En el ejemplo, abre el encargo «IAPE Banco Austral Demo v2 (corregido)».</p> },
-  { vista: "agentes", titulo: "6 · Agentes", texto: <p>Cada familia de requisitos la revisa un especialista distinto (gobernanza, capital, tensión, mercado) y otro agente revisa que las cifras del documento cuadren entre sí. Aquí ves qué hizo cada uno y, en los casos de prueba, contra cuántos errores sembrados se midió.</p> },
+  { vista: "mapa", titulo: "3 · Mapa de la norma", texto: <p>La misma matriz, vista por <b>sección de la norma</b> (I a V y anexos, con sus páginas): cada franja se colorea con sus veredictos y arriba ves dónde se concentran los «No». Toca una sección para ver sus requisitos: cada uno abre su cita en el visor, o los ves todos juntos en la matriz. También va como hoja en el Excel.</p> },
+  { vista: "visor", req: "A1-17", titulo: "4 · Visor de evidencia", texto: <p>La cita aparece <b>resaltada en su página</b>. En la pestaña <b>Norma</b> ves qué exige la regulación, también resaltado. Si una cita no existiera textualmente en esa página, el sistema rechaza el veredicto y no resalta nada: así no hay conclusiones inventadas.</p> },
+  { vista: "hallazgos", titulo: "5 · Hallazgos: tú decides", texto: <p>Los agentes proponen; tú apruebas o rechazas cada hallazgo y queda registrado con fecha. La <b>severidad</b> se asigna solo con <b>tu escala</b>: mientras no la cargues, dice «pendiente». El informe solo se genera con hallazgos aprobados.</p> },
+  { vista: "seguimiento", titulo: "6 · Seguimiento", texto: <p>Cuando revisas la versión corregida de un documento, o el del año siguiente, VALIDA lo compara con la revisión anterior del mismo marco: qué observaciones se <b>resolvieron</b>, cuáles <b>siguen abiertas</b>, cuáles <b>empeoraron</b> y cuáles son <b>nuevas</b>, y qué pasó con los hallazgos que ya aprobaste. En el ejemplo, abre el encargo «IAPE Banco Austral Demo v2 (corregido)».</p> },
+  { vista: "agentes", titulo: "7 · Agentes", texto: <p>Cada familia de requisitos la revisa un especialista distinto (gobernanza, capital, tensión, mercado) y otro agente revisa que las cifras del documento cuadren entre sí. Aquí ves qué hizo cada uno y, en los casos de prueba, contra cuántos errores sembrados se midió.</p> },
   {
-    vista: "dominios", titulo: "7 · Cualquier organización", texto: <>
+    vista: "dominios", titulo: "8 · Cualquier organización", texto: <>
       <p>Banco, caja de compensación, hospital, empresa de software o startup: cambia solo el <b>marco</b> contra el que se revisa (una norma, una política interna o los criterios de un inversionista). Los riesgos que ese marco no cubre se muestran como «sin marco», a la vista.</p>
       <p style={{ marginTop: 8 }}>Para un encargo nuevo: elige el marco, sube el documento, corre los agentes, revisa y exporta.</p>
     </>,

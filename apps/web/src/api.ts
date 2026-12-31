@@ -1,5 +1,6 @@
 import type { Seguimiento } from "../../../packages/core/src/seguimiento";
-export type { Seguimiento };
+import type { MapaNorma } from "../../../packages/core/src/cobertura";
+export type { Seguimiento, MapaNorma };
 
 export type Cumple = "Sí" | "Sí, con observaciones" | "No" | "No aplica";
 
@@ -98,6 +99,7 @@ export const api = {
   exportar: (id: string, que: "matriz.xlsx" | "informe.docx", contra?: string) => `/api/corridas/${encodeURIComponent(id)}/exportar/${que}${contra ? `?contra=${encodeURIComponent(contra)}` : ""}`,
   seguimiento: (id: string, contra?: string) =>
     json<RespuestaSeguimiento>(`/api/corridas/${encodeURIComponent(id)}/seguimiento${contra ? `?contra=${encodeURIComponent(contra)}` : ""}`),
+  mapa: (id: string) => json<MapaNorma>(`/api/corridas/${encodeURIComponent(id)}/mapa`),
   revisar: (corrida: string, clave: string, estado: Revision["estado"], nota = "") =>
     json<Revision>(`/api/corridas/${encodeURIComponent(corrida)}/revisiones`, {
       method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ clave, estado, nota }),
