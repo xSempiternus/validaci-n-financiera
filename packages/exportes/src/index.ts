@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs";
 import { AlignmentType, Document, HeadingLevel, Packer, Paragraph, Table, TableCell, TableRow, TextRun, WidthType } from "docx";
-import { borradoresHallazgos, hallazgosAprobados, NOMBRE_ESTADO, type Borrador, type IncoherenciaH, type RevisionH, type Seguimiento, type VeredictoH } from "@vf/core";
+import { borradoresHallazgos, hallazgosAprobados, mapaNorma, NOMBRE_ESTADO, type Borrador, type SeccionCobertura, type FilaMapa, type IncoherenciaH, type RevisionH, type Seguimiento, type VeredictoH } from "@vf/core";
 
 export interface RequisitoX { id: string; seccion: string; familia: string; resumen: string; revisar: string }
 export interface VeredictoX extends VeredictoH { busquedaAusencia: string | null; evidencias: { pagina: number; cita: string; verificada?: boolean; metodo?: string }[] }
@@ -12,6 +12,8 @@ export interface CorridaX {
 export interface ContextoX {
   corrida: CorridaX;
   requisitos: RequisitoX[];
+  /** Secciones del marco (cobertura de requisitos.yaml). Si viene, el Excel suma la hoja «Mapa de la norma». */
+  cobertura?: SeccionCobertura[];
   revisiones: Record<string, RevisionH>;
   dominio: { id: string; nombre: string; emisor: string | null; referencia: string | null; version: string | null; sha256: string | null; escala: { niveles: { nombre: string }[] } | null };
   /** Si viene, el Excel suma las hojas de seguimiento contra la revisión anterior. */
@@ -63,6 +65,8 @@ export async function excelMatriz(x: ContextoX): Promise<Buffer> {
   m.getRow(1).font = { bold: true };
   m.autoFilter = { from: "A1", to: "F1" };
 
+  if (x.cobertura) hojaMapa(wb, x, x.cobertura);
+
   const h = wb.addWorksheet("Hallazgos aprobados");
   h.columns = [
     { header: "Clave", width: 14 }, { header: "Tipo", width: 16 }, { header: "Requisitos", width: 18 },
@@ -90,6 +94,40 @@ export async function excelMatriz(x: ContextoX): Promise<Buffer> {
   t.getRow(1).font = { bold: true };
 
   return Buffer.from(await wb.xlsx.writeBuffer());
+}
+
+const CLASES_HOJA = ["No", "Sí, con observaciones", "Sí", "No aplica", "Sin veredicto"] as const;
+
+/** Hoja «Mapa de la norma»: una fila por parte (en negrita) y por sección, con sus veredictos contados. */
+function hojaMapa(wb: ExcelJS.Workbook, x: ContextoX, cobertura: SeccionCobertura[]) {
+  const mapa = mapaNorma(cobertura, x.requisitos, x.corrida.consolidado.veredictos);
+  const h = wb.addWorksheet("Mapa de la norma", { views: [{ state: "frozen", ySplit: 1 }] });
+  h.columns = [
+    { header: `Sección ${x.dominio.emisor ?? "del marco"}`, width: 52 }, { header: "Páginas", width: 10 }, { header: "Requisitos", width: 11 },
+    ...CLASES_HOJA.map((k) => ({ header: k, width: k.length > 6 ? 14 : 8 })),
+    { header: "% con observación", width: 12 }, { header: "Requisitos con «No»", width: 50 }, { header: "Nota", width: 50 },
+  ];
+  const pags = (p: [number, number]) => (p[0] === p[1] ? `${p[0]}` : `${p[0]}–${p[1]}`);
+  const conNo = (s: FilaMapa) => s.requisitos.filter((q) => q.cumple === "No").map((q) => q.id).join(", ");
+  const nota = (s: FilaMapa) => (s.estado === "no exigible" ? `No exigible: ${s.nota}` : s.nota ?? "");
+  const pctObs = (obs: number, total: number) => (total ? Math.round((100 * obs) / total) / 100 : null);
+  for (const p of mapa.partes) {
+    const fila = h.addRow([`${p.parte}. ${p.titulo}`, pags(p.paginas), p.total, ...CLASES_HOJA.map((k) => p.conteo[k]), pctObs(p.conObservacion, p.total), "", ""]);
+    fila.font = { bold: true };
+    fila.getCell(9).numFmt = "0%";
+    if (p.secciones.length === 1) { fila.getCell(10).value = conNo(p.secciones[0]!); fila.getCell(11).value = nota(p.secciones[0]!); continue; }
+    for (const s of p.secciones) {
+      const r = h.addRow([`   ${s.seccion}`, pags(s.paginas), s.total, ...CLASES_HOJA.map((k) => s.conteo[k]), pctObs(s.conObservacion, s.total),
+        conNo(s), nota(s)]);
+      r.getCell(9).numFmt = "0%";
+    }
+  }
+  const t = h.addRow(["Total", "", mapa.total, ...CLASES_HOJA.map((k) => mapa.conteo[k]), pctObs(mapa.conteo.No + mapa.conteo["Sí, con observaciones"], mapa.total), "", mapa.sinSeccion.length ? `Requisitos sin sección en la cobertura: ${mapa.sinSeccion.join(", ")}` : ""]);
+  t.font = { bold: true };
+  t.getCell(9).numFmt = "0%";
+  h.eachRow((r) => { r.alignment = { vertical: "top", wrapText: true }; });
+  h.getRow(1).font = { bold: true };
+  for (const [k, c] of [[4, "No"], [5, "Sí, con observaciones"], [6, "Sí"], [7, "No aplica"]] as const) h.getRow(1).getCell(k).fill = { type: "pattern", pattern: "solid", fgColor: { argb: COLOR[c]! } };
 }
 
 const COLOR_SEG: Record<string, string> = { resuelta: "FFD6F5E6", mejoro: "FFE6F4D0", abierta: "FFFFF3C4", empeoro: "FFFFD9D9", nueva: "FFFFE2C6" };

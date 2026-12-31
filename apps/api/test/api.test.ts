@@ -109,11 +109,24 @@ describe("encargo nuevo → agentes → revisión → exportes", () => {
     const x = await a.inject({ method: "GET", url: `/api/corridas/${id}/exportar/matriz.xlsx` });
     expect(x.statusCode).toBe(200);
     expect(x.headers["content-disposition"]).toContain("matriz-");
+    const xl = new ExcelJS.Workbook();
+    await xl.xlsx.load(x.rawPayload as never);
+    expect(xl.getWorksheet("Mapa de la norma")!.getRow(xl.getWorksheet("Mapa de la norma")!.rowCount).getCell(3).value).toBe(168);
     expect((await a.inject({ method: "GET", url: `/api/corridas/${id}/exportar/informe.docx` })).json().error).toMatch(/Quedan 77/);
     for (const h of borradoresHallazgos(c)) await a.inject({ method: "POST", url: `/api/corridas/${id}/revisiones`, payload: { clave: h.clave, estado: h.clave === "II.3-02" ? "aprobado" : "rechazado" } });
     const w = await a.inject({ method: "GET", url: `/api/corridas/${id}/exportar/informe.docx` });
     expect(w.statusCode).toBe(200);
     expect(w.rawPayload.subarray(0, 2).toString()).toBe("PK");
+  });
+
+  it("/api/corridas/:id/mapa: veredictos de la demo por sección del RAN 21-13", async () => {
+    const r = await app().inject({ method: "GET", url: `/api/corridas/${CORRIDA}/mapa` });
+    expect(r.statusCode).toBe(200);
+    const m = r.json();
+    expect(m.partes.map((p: { parte: string }) => p.parte)).toEqual(["I", "II", "III", "IV", "V", "Anexo 1", "Anexo 2", "Anexo 3"]);
+    expect(m.total).toBe(168);
+    expect(m.conteo).toEqual({ No: 134, "Sí, con observaciones": 20, Sí: 7, "No aplica": 7, "Sin veredicto": 0 });
+    expect((await app().inject({ method: "GET", url: "/api/corridas/no-existe/mapa" })).statusCode).toBe(404);
   });
 
   it("sin llamador no ejecuta (no hay endpoint autorizado)", async () => {

@@ -14,10 +14,10 @@ Por qué así: el motor (agentes, PDFs, verificador) corre en tu equipo; la PWA 
 ## Flujo de trabajo
 1. **+ Nuevo encargo**: arrastra el PDF (con texto, no escaneado) y elige el marco.
 2. **Ejecutar agentes**: especialistas (Opus) por familia → verificador de citas (código; la cita que falla vuelve al especialista una vez) → coherencia (Sonnet). Requiere clave de la Claude API (Ajustes); sin clave el encargo queda creado pero no se ejecuta.
-3. **Matriz / Visor**: cada requisito con veredicto, cita y página resaltada en el documento y en la norma.
+3. **Matriz / Mapa / Visor**: cada requisito con veredicto, cita y página resaltada en el documento y en la norma. El *Mapa de la norma* agrupa los veredictos por sección del marco (en el RAN 21-13: I a V y anexos, con páginas) y muestra dónde se concentran los «No»; al tocar una sección ves sus requisitos, cada uno abre su cita en el visor o todos juntos en la matriz filtrada por esa sección.
 4. **Hallazgos**: aprueba o rechaza cada borrador. El Word se habilita cuando no quedan borradores y hay ≥1 aprobado.
 5. **Seguimiento**: si ya revisaste otra versión del mismo documento o el del año anterior con el mismo marco, compara contra ella. Por requisito ves qué se *resolvió*, qué *mejoró* (de «No» a «Sí, con observaciones»), qué *sigue abierto*, qué *empeoró* y qué es *nuevo*, más qué pasó con los hallazgos que aprobaste en esa revisión y con sus incoherencias. El estado sale solo de los dos veredictos. *Excel con seguimiento* suma las hojas «Seguimiento» y «Seguimiento hallazgos». Ejemplo: el encargo «IAPE Banco Austral Demo v2 (corregido)» contra el original.
-6. **Exportar**: *Excel* (Sección | Resumen | Qué revisar | Cumple | Evidencia (página) | Observaciones + hoja de hallazgos aprobados + trazabilidad) e *Informe Word* (plantilla provisional hasta que entregues la tuya; severidad «pendiente» hasta que entregues la escala).
+6. **Exportar**: *Excel* (Sección | Resumen | Qué revisar | Cumple | Evidencia (página) | Observaciones + hoja «Mapa de la norma» + hoja de hallazgos aprobados + trazabilidad) e *Informe Word* (plantilla provisional hasta que entregues la tuya; severidad «pendiente» hasta que entregues la escala).
 
 ## Clave de la API y privacidad
 - Ajustes → *Agentes*: la clave se guarda cifrada con el llavero del sistema (Keychain / DPAPI / libsecret). Alternativa: variable `ANTHROPIC_API_KEY`.
