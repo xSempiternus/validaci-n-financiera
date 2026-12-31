@@ -29,6 +29,31 @@ describe("exportes", () => {
     expect(f.evidencia).not.toContain("NO VERIFICADA");
   });
 
+  it("hoja «Mapa de la norma»: una fila por parte y por sección, totales que cuadran con la corrida", async () => {
+    const sin = new ExcelJS.Workbook();
+    await sin.xlsx.load((await excelMatriz({ ...base, revisiones: {} })) as never);
+    expect(sin.getWorksheet("Mapa de la norma")).toBeUndefined();
+
+    const cobertura = cargarRequisitos(d).cobertura;
+    const wb = new ExcelJS.Workbook();
+    await wb.xlsx.load((await excelMatriz({ ...base, cobertura, revisiones: {} })) as never);
+    expect(wb.worksheets.map((w) => w.name).slice(0, 2)).toEqual(["Matriz", "Mapa de la norma"]);
+    const h = wb.getWorksheet("Mapa de la norma")!;
+    expect(h.getRow(1).values).toEqual([undefined, "Sección CMF", "Páginas", "Requisitos", "No", "Sí, con observaciones", "Sí", "No aplica", "Sin veredicto", "% con observación", "Requisitos con «No»", "Nota"]);
+    // 8 filas de parte + las secciones de las partes con más de una (II: 11, III: 8) + total.
+    expect(h.rowCount).toBe(1 + 8 + 19 + 1);
+    const filas = Array.from({ length: h.rowCount }, (_, i) => h.getRow(i + 1).values as unknown[]);
+    const total = filas.at(-1)!;
+    expect(total.slice(1, 9)).toEqual(["Total", "", 168, 134, 20, 7, 7, 0]);
+    const ii = filas.find((f) => String(f[1]).startsWith("II. "))!;
+    expect(ii.slice(2, 8)).toEqual(["2–9", 72, 57, 11, 3, 1]);
+    const v = filas.find((f) => String(f[1]).startsWith("V. "))!;
+    expect(v[3]).toBe(0);
+    expect(String(v[11])).toMatch(/^No exigible: No impone obligaciones/);
+    const a1 = filas.find((f) => String(f[1]).startsWith("Anexo 1"))!;
+    expect(String(a1[10]).split(", ")).toHaveLength(24);
+  });
+
   it("solo hallazgos aprobados; sin escala la severidad queda «pendiente»", () => {
     const rev = { "II.3-02": { estado: "aprobado" as const, nota: "ok" }, "A1-17": { estado: "rechazado" as const, nota: "" }, "coh:C01": { estado: "aprobado" as const, nota: "" } };
     const hs = hallazgosParaInforme({ ...base, revisiones: rev });

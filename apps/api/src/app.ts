@@ -1,5 +1,5 @@
 import Fastify, { type FastifyReply, type FastifyRequest } from "fastify";
-import { cargarDominio, coberturaRiesgos, compararCorridas, TAXONOMIA, type Dominio, type Seguimiento } from "@vf/core";
+import { cargarDominio, coberturaRiesgos, compararCorridas, mapaNorma, TAXONOMIA, type Dominio, type Seguimiento } from "@vf/core";
 import { cargarRequisitos } from "@vf/marco";
 import { ingerirPdf, cajasDeRango, ErrorSinTexto, type DocumentoIngerido } from "@vf/ingesta";
 import { verificarCita } from "@vf/verificador";
@@ -316,13 +316,22 @@ export function crearApp(op: OpcionesApp = {}) {
     return { candidatas: r.candidatas, seguimiento: r.seguimiento };
   });
 
+  // ── Mapa de la norma: veredictos por sección del marco ───────────────────
+  app.get<{ Params: { id: string } }>("/api/corridas/:id/mapa", async (req, rep) => {
+    const c = leerCorrida(req.params.id);
+    if (!c) return rep.code(404).send({ error: "corrida no existe" });
+    const a = cargarRequisitos(cargarDominio(join(dirDominios, c.dominio)));
+    return mapaNorma(a.cobertura, a.requisitos, c.consolidado.veredictos);
+  });
+
   // ── Exportes (fase 7) ─────────────────────────────────────────────────────
   const contexto = (id: string): ContextoX | null => {
     const c = leerCorrida(id);
     if (!c) return null;
     const d = cargarDominio(join(dirDominios, c.dominio));
+    const a = cargarRequisitos(d);
     return {
-      corrida: c, requisitos: cargarRequisitos(d).requisitos, revisiones: leerRevisiones(id),
+      corrida: c, requisitos: a.requisitos, cobertura: a.cobertura, revisiones: leerRevisiones(id),
       dominio: { id: d.id, nombre: d.nombre, emisor: d.marco.emisor, referencia: d.marco.referencia, version: d.marco.version, sha256: d.marco.sha256, escala: d.escala },
     };
   };
